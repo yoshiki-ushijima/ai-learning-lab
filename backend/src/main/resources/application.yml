@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: daily-report-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  sql:
+    init:
+      mode: never
+
+server:
+  servlet:
+    session:
+      timeout: 60m
+      cookie:
+        name: DAILYREPORT_SESSION
+        http-only: true
+        secure: true
+        same-site: lax
+
+app:
+  session:
+    business-idle-minutes: 30
+  demo:
+    password: ${APP_DEMO_PASSWORD:}
+  bootstrap-admin:
+    employee-id: ${APP_BOOTSTRAP_ADMIN_EMPLOYEE_ID:}
+    login-id: ${APP_BOOTSTRAP_ADMIN_LOGIN_ID:}
+    name: ${APP_BOOTSTRAP_ADMIN_NAME:}
+    password: ${APP_BOOTSTRAP_ADMIN_PASSWORD:}
+
+logging:
+  file:
+    name: logs/daily-report.log
+  logback:
+    rollingpolicy:
+      file-name-pattern: logs/daily-report.%d{yyyy-MM-dd}.%i.log.gz
+      max-history: 7
+      total-size-cap: 100MB

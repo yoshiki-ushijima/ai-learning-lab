@@ -1,0 +1,116 @@
+﻿{
+    "executedAt":  "2026-12-27T15:10:58+09:00",
+    "target":  "S-006 利用者管理",
+    "environment":  {
+                        "database":  "H2 in-memory for E2E",
+                        "realDatabaseTests":  "PostgreSQL 17.12",
+                        "frontend":  "Vite 8",
+                        "backend":  "Spring Boot 4.2.1"
+                    },
+    "automated":  {
+                      "vitestTests":  25,
+                      "vitestFailures":  0,
+                      "junitTests":  21,
+                      "junitFailures":  0,
+                      "userManagementTests":  4,
+                      "userManagementFailures":  0,
+                      "build":  "PASS",
+                      "markdownlintIssues":  0
+                  },
+    "browser":  {
+                    "cases":  [
+                                  "TC014",
+                                  "TC015",
+                                  "TC016",
+                                  "TC017",
+                                  "TC018",
+                                  "TC019",
+                                  "TC020"
+                              ],
+                    "pass":  7,
+                    "fail":  0,
+                    "normal":  4,
+                    "error":  3,
+                    "captures":  [
+                                     {
+                                         "file":  "TC014_before.png",
+                                         "bytes":  29394,
+                                         "sha256":  "458c78ada37ec746fbd2e19015dec492a3a8c336f16d57b978045394d4323ac8"
+                                     },
+                                     {
+                                         "file":  "TC014_after.png",
+                                         "bytes":  74720,
+                                         "sha256":  "cba64d1010595d2f8b681f6a29ce804964c0759a74ddf5afb22fc3614a66de4c"
+                                     },
+                                     {
+                                         "file":  "TC015_before.png",
+                                         "bytes":  75000,
+                                         "sha256":  "f8e75dc81a67c90978bf0eb98bd58a32f6c685aa4ebaeef75df54a3c9642664e"
+                                     },
+                                     {
+                                         "file":  "TC015_after.png",
+                                         "bytes":  103204,
+                                         "sha256":  "83b342652cc92ba4a1de57c1aff1ddfc3ed45c1a0213480b12d8edb003312bd7"
+                                     },
+                                     {
+                                         "file":  "TC016_before.png",
+                                         "bytes":  74848,
+                                         "sha256":  "11187449d8e43fe2e48836afed13cb6a334a546cb0de37ba1323a09d002e4dce"
+                                     },
+                                     {
+                                         "file":  "TC016_after.png",
+                                         "bytes":  69537,
+                                         "sha256":  "edc68471d7ba9ed9495dcce82f86d8b64f9be605449378bae731f1120657d936"
+                                     },
+                                     {
+                                         "file":  "TC017_before.png",
+                                         "bytes":  83460,
+                                         "sha256":  "0e8cdd096a4fe2ee05f148a6672d7a3ed719155bcdb9c5f598265914a574dba8"
+                                     },
+                                     {
+                                         "file":  "TC017_after.png",
+                                         "bytes":  81998,
+                                         "sha256":  "06044867b76d574b7119026d729509c6e61942d3979f45bc0cd7c3c7a7ac276a"
+                                     },
+                                     {
+                                         "file":  "TC018_before.png",
+                                         "bytes":  72733,
+                                         "sha256":  "bbc5f02941bf7fc76fcf55147edeea0f52de620578129f4a6a76c6532fbf4368"
+                                     },
+                                     {
+                                         "file":  "TC018_after.png",
+                                         "bytes":  85562,
+                                         "sha256":  "db71092801d1f6dc0e29fe2d337ef1a4eb33f966efdf446eec1300f52f1f4163"
+                                     },
+                                     {
+                                         "file":  "TC019_before.png",
+                                         "bytes":  28968,
+                                         "sha256":  "37b73b87bd54fc0d26a21d9cf8aa5b9879e0474a0ca97500650fca58f96fb611"
+                                     },
+                                     {
+                                         "file":  "TC019_after.png",
+                                         "bytes":  65588,
+                                         "sha256":  "57725f64edb708fd071ce04e64416576174c3d37a185c4bd5b69fefc59744ed0"
+                                     },
+                                     {
+                                         "file":  "TC020_before.png",
+                                         "bytes":  78846,
+                                         "sha256":  "691faec1808c707efc0ee0d9366bf1cb1ba04c3aa955cba26bfb4c0213bf34b5"
+                                     },
+                                     {
+                                         "file":  "TC020_after.png",
+                                         "bytes":  78721,
+                                         "sha256":  "e1b0f35b3d52da65423cdc4acb9ca9b5d016dbfa990b24e6870b5c528f9ef587"
+                                     }
+                                 ],
+                    "capturedInputs":  "Input values are visible; passwords remain masked.",
+                    "persistentDatabaseChanged":  false
+                },
+    "regression":  {
+                       "id":  "ISSUE-0004",
+                       "finding":  "Known group name was duplicated when the auto-filled group name was typed again.",
+                       "status":  "resolved",
+                       "fix":  "Known group name is auto-filled as read-only and the API rejects mismatched names."
+                   },
+    "video":  "Stored in the Copilot session files as user-management-evidence.webm"
+}

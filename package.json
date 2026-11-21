@@ -1,0 +1,39 @@
+{
+  "name": "ai-learning-lab",
+  "version": "1.0.0",
+  "description": "日報管理システムのサンプルアプリケーション",
+  "private": true,
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "coverage:frontend": "vitest run --coverage",
+    "coverage:backend": "mvn --batch-mode -f backend/pom.xml verify",
+    "coverage:index": "node scripts/coverage-index.mjs",
+    "coverage": "npm run coverage:frontend && npm run coverage:backend && npm run coverage:index",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yoshiki-ushijima/ai-learning-lab.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/yoshiki-ushijima/ai-learning-lab/issues"
+  },
+  "homepage": "https://github.com/yoshiki-ushijima/ai-learning-lab#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

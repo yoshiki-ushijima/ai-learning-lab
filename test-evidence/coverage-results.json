@@ -1,0 +1,81 @@
+﻿{
+    "generatedAt":  "2026-12-29T11:34:45+09:00",
+    "command":  "npm run coverage",
+    "targets":  {
+                    "frontendLine":  50,
+                    "backendLine":  90
+                },
+    "frontend":  {
+                     "files":  11,
+                     "tests":  80,
+                     "failures":  0,
+                     "lines":  {
+                                   "total":  889,
+                                   "covered":  852,
+                                   "skipped":  0,
+                                   "pct":  95.83
+                               },
+                     "statements":  {
+                                        "total":  928,
+                                        "covered":  880,
+                                        "skipped":  0,
+                                        "pct":  94.82
+                                    },
+                     "branches":  {
+                                      "total":  645,
+                                      "covered":  548,
+                                      "skipped":  0,
+                                      "pct":  84.96
+                                  },
+                     "functions":  {
+                                       "total":  196,
+                                       "covered":  182,
+                                       "skipped":  0,
+                                       "pct":  92.85
+                                   },
+                     "report":  "coverage/frontend/index.html"
+                 },
+    "backend":  {
+                    "testSuites":  12,
+                    "tests":  54,
+                    "passed":  54,
+                    "skipped":  0,
+                    "failures":  0,
+                    "errors":  0,
+                    "lines":  {
+                                  "covered":  1406,
+                                  "missed":  30,
+                                  "total":  1436,
+                                  "pct":  97.91
+                              },
+                    "instructions":  {
+                                         "covered":  6319,
+                                         "missed":  149,
+                                         "total":  6468,
+                                         "pct":  97.7
+                                     },
+                    "branches":  {
+                                     "covered":  398,
+                                     "missed":  86,
+                                     "total":  484,
+                                     "pct":  82.23
+                                 },
+                    "methods":  {
+                                    "covered":  266,
+                                    "missed":  9,
+                                    "total":  275,
+                                    "pct":  96.73
+                                },
+                    "report":  "coverage/backend/index.html"
+                },
+    "thresholds":  {
+                       "frontendPassed":  true,
+                       "backendPassed":  true
+                   },
+    "dashboard":  "coverage/index.html",
+    "screenshot":  {
+                       "path":  "screenshots/coverage-dashboard.png",
+                       "bytes":  163696,
+                       "sha256":  "cdca6504d052c3c36d5c49afbc76f666da073e88a7cdc19e845ae467cec84ec5"
+                   }
+}

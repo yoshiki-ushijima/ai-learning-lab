@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>利用者管理 基本設計</title>
+<style>
+:root{color-scheme:light;--ink:#20324a;--muted:#586c82;--line:#d8e1eb;--accent:#185c95;--bg:#eef2f6;--danger:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 "Yu Gothic UI","Meiryo",sans-serif}.document{max-width:1160px;margin:28px auto;padding:44px 52px;background:white;border:1px solid var(--line);border-radius:12px}header{padding-bottom:22px;border-bottom:3px solid var(--accent)}.eyebrow{margin:0;color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.08em}h1{margin:3px 0;font-size:27px}h2{margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:20px}h3{margin:20px 0 10px;padding:7px 10px;border-left:3px solid var(--accent);background:#edf4fa;font-size:16px}p{margin:8px 0 14px}a{color:var(--accent)}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;border-bottom:1px solid var(--line)}.tab{appearance:none;padding:9px 22px;border:1px solid var(--line);border-bottom:0;border-radius:7px 7px 0 0;background:#f3f6fa;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}.tab[aria-selected=true]{background:var(--accent);color:white;border-color:var(--accent)}.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:30px;margin-top:24px}.toc{position:sticky;top:20px;align-self:start;padding:15px;border:1px solid var(--line);border-radius:8px;background:#f7f9fc}.toc strong{display:block}.toc a{display:block;margin:6px 0;font-size:14px}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:12px 0 22px;font-size:14px}th,td{padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#edf2f7}.group{background:#f8fafc;width:130px}code{padding:2px 4px;border-radius:3px;background:#eef2f6;font:13px/1.5 Consolas,monospace}.screen-nav{display:flex;gap:8px;flex-wrap:wrap}.button{display:inline-block;padding:7px 12px;border:1px solid #aeb8c5;border-radius:5px;background:white;color:var(--ink);font-weight:700}.primary{background:var(--accent);color:white}.mock-shell{margin-top:18px;border:1px solid #bec9d7;border-radius:9px;overflow:hidden;background:#f4f6f8}.mock-top{padding:14px 18px;background:#203047;color:white;font-weight:700}.mock-body{display:grid;grid-template-columns:180px minmax(0,1fr);min-height:520px}.mock-side{padding:16px;background:white;border-right:1px solid var(--line)}.mock-side div{padding:9px;border-radius:5px}.mock-side .active{background:#eaf2ff;color:#174ea6}.mock-main{padding:20px}.mock-panel{margin-bottom:14px;border:1px solid var(--line);border-radius:7px;background:white;overflow:hidden}.mock-panel h3{margin:0;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:#eef2f6}.mock-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px}.mock-field label{display:block;font-size:12px;font-weight:700}.mock-field input{height:34px;border:1px solid #aeb8c5;border-radius:4px;background:#fff}.mock-actions{display:flex;justify-content:flex-end;gap:8px;padding:0 14px 14px}.mock-table{min-width:790px}.note{color:var(--muted)}footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}[hidden]{display:none!important}[role=tabpanel]:focus-visible,.tab:focus-visible{outline:3px solid #e49a20;outline-offset:3px}
+@media(max-width:760px){.document{margin:0;padding:24px 18px;border:0;border-radius:0}.layout{display:block}.toc{position:static;margin-bottom:22px}.mock-body{grid-template-columns:1fr}.mock-side{display:flex;border-right:0;border-bottom:1px solid var(--line)}.mock-grid{grid-template-columns:1fr}}@media print{@page{size:A4;margin:14mm}body{background:white;font-size:10pt}.document{max-width:none;margin:0;padding:0;border:0}.tabs,.toc{display:none}.layout{display:block}.table-scroll{overflow:visible}.mock-shell{break-inside:avoid}}
+</style>
+</head>
+<body>
+<article class="document">
+<header><p class="eyebrow">基本設計 / S-006</p><h1>利用者管理 基本設計</h1><p class="note">管理者だけが利用者一覧を参照し、社員・上長・管理者を新規登録する。</p></header>
+<div class="tabs" role="tablist" aria-label="基本設計の内容">
+<button class="tab" id="tab-spec" role="tab" aria-controls="spec" aria-selected="true">仕様</button>
+<button class="tab" id="tab-input" role="tab" aria-controls="input" aria-selected="false">入力チェック</button>
+<button class="tab" id="tab-rules" role="tab" aria-controls="rules" aria-selected="false">業務ルール</button>
+<button class="tab" id="tab-mock" role="tab" aria-controls="mock" aria-selected="false">モック</button>
+</div>
+<section id="spec" role="tabpanel" aria-labelledby="tab-spec" tabindex="0">
+<div class="layout">
+<aside class="toc"><strong>目次</strong><a href="#purpose">目的</a><a href="#flow">業務の流れ</a><a href="#items">主要項目</a><a href="#transition">遷移</a></aside>
+<main>
+<h2 id="purpose">目的</h2>
+<p>初回サンプルで利用者データを準備するため、管理者が登録済み利用者を確認し、新規利用者の認証情報とロール別設定を保存する。</p>
+<h2 id="flow">業務の流れ</h2>
+<ol>
+<li>管理者が日報カレンダー・一覧のサイドナビゲーションから利用者管理を開く。</li>
+<li>登録済み利用者一覧を確認する。</li>
+<li>社員、上長、管理者のロールを選び、共通項目とロール別項目を入力する。</li>
+<li>初期パスワードを含む要求をCSRF保護されたAPIへ送信する。</li>
+<li>成功時は同画面に成功メッセージと更新後一覧を表示する。</li>
+<li>失敗時は入力を保持し、項目別のエラーまたは安全な通信エラーを表示する。</li>
+</ol>
+<h2 id="items">主要項目</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>区分</th><th>項目</th><th>I/O</th><th>表示方式</th><th>揃え</th></tr></thead>
+<tbody>
+<tr><td class="group">一覧</td><td>社員ID、利用者名、ログインID、ロール</td><td>O</td><td>文字列をそのまま表示し、パスワードとハッシュは表示しない</td><td>左</td></tr>
+<tr><td class="group">一覧</td><td>所属グループ、休憩区分、勤務区分</td><td>O</td><td>社員以外の未設定値は「—」</td><td>左</td></tr>
+<tr><td class="group">一覧</td><td>上長の閲覧対象グループ</td><td>O</td><td>名称を区切って表示。未選択は「閲覧対象なし」</td><td>左</td></tr>
+<tr><td class="group">共通入力</td><td>社員ID、ログインID、利用者名、ロール、初期パスワード、確認</td><td>I</td><td>確認以外をサーバーへ送信。パスワードは伏せ字</td><td>左</td></tr>
+<tr><td class="group">社員入力</td><td>所属グループID・名、休憩区分、勤務区分</td><td>I/O</td><td>社員ロールだけ表示し必須とする。既知グループIDを入力した場合、名称を自動補完して読み取り専用にする</td><td>左</td></tr>
+<tr><td class="group">上長入力</td><td>閲覧対象グループ</td><td>I</td><td>上長ロールだけ表示し、登録済み候補を複数選択する</td><td>左</td></tr>
+</tbody>
+</table></div>
+<h2 id="transition">遷移</h2>
+<ul><li>管理者以外はナビゲーションに表示せず、直接URLでもS-002へ戻す。</li><li>登録成功時もS-006に留まり、登録済み一覧と利用者数を更新する。</li><li>失敗時はS-006に留まり、入力を保持する。</li><li>日報カレンダー・一覧から相互に移動できる。</li></ul>
+</main>
+</div>
+</section>
+<section id="input" role="tabpanel" aria-labelledby="tab-input" tabindex="0" hidden>
+<div class="layout">
+<aside class="toc"><strong>目次</strong><a href="#common-check">共通</a><a href="#role-check">ロール別</a><a href="#error-check">エラー</a></aside>
+<main>
+<h2 id="common-check">共通入力</h2>
+<div class="table-scroll"><table><thead><tr><th>項目</th><th>チェック</th><th>エラー時</th></tr></thead><tbody>
+<tr><td>社員ID</td><td>必須、最大20文字、半角英数字・<code>-</code>・<code>_</code>・<code>.</code>、一意</td><td>項目にエラーを表示し、DBを更新しない</td></tr>
+<tr><td>ログインID</td><td>必須、最大80文字、半角英数字・<code>-</code>・<code>_</code>・<code>.</code>、一意</td><td>項目にエラーを表示し、DBを更新しない</td></tr>
+<tr><td>利用者名</td><td>必須、最大120文字、制御文字を含まない</td><td>項目にエラーを表示する</td></tr>
+<tr><td>所属グループ名</td><td>社員の必須項目。既知グループIDの場合は登録済みの最新名称と一致する</td><td>名称を自動補完して読み取り専用にし、APIでも不一致を400で拒否する</td></tr>
+<tr><td>ロール</td><td><code>EMPLOYEE</code>、<code>MANAGER</code>、<code>ADMIN</code>のいずれか</td><td>不正な要求を400で拒否する</td></tr>
+<tr><td>初期パスワード</td><td>必須、12文字以上、72コードポイント以内、UTF-8で72バイト以内、制御文字なし</td><td>項目にエラーを表示し、平文を保持しない</td></tr>
+<tr><td>確認パスワード</td><td>初期パスワードと完全一致</td><td>画面側で送信せず、確認欄にエラーを表示する</td></tr>
+</tbody></table></div>
+<h2 id="role-check">ロール別入力</h2>
+<ul><li>社員は所属グループID・名、休憩区分、勤務区分を必須とする。休憩区分・勤務区分は有効な登録済みマスタだけを選択できる。</li><li>既知の所属グループIDを入力した場合は、そのグループの最新名称を自動補完し、グループ名を読み取り専用とする。新しいIDの場合だけ名称を入力できる。</li><li>上長は登録済みグループから閲覧対象を複数選択できる。選択なしも許可し、その上長の検索結果は空となる。</li><li>管理者に社員専用・上長専用の値は保存しない。</li></ul>
+<h2 id="error-check">入力・送信エラー</h2>
+<p>画面は補助チェックを行い、同じ値をバックエンドでも必ず検証する。入力エラーは400、社員IDまたはログインIDの重複は409、権限なしは403で返す。応答にはコード、メッセージ、項目別エラーを含め、パスワードを含めない。</p>
+</main>
+</div>
+</section>
+<section id="rules" role="tabpanel" aria-labelledby="tab-rules" tabindex="0" hidden>
+<div class="layout">
+<aside class="toc"><strong>目次</strong><a href="#authorization">認可</a><a href="#security">安全性</a><a href="#transaction">保存</a><a href="#scope">対象外</a></aside>
+<main>
+<h2 id="authorization">認可</h2>
+<ul><li>一覧取得と新規登録は管理者だけが利用できる。</li><li>サイドナビゲーションの表示制御は補助にすぎず、APIでも毎回管理者ロールを確認する。</li><li>未認証は401、社員・上長は403を返す。</li></ul>
+<h2 id="security">安全性</h2>
+<ul><li>平文パスワードはBCryptへ渡した後、ハッシュだけをDBへ保存する。</li><li>一覧・登録応答、ログ、画面にパスワードまたはパスワードハッシュを含めない。</li><li>変更系APIは既存のCSRFトークンを使用する。</li><li>画面表示はHTMLとして解釈せず、文字列としてエスケープする。</li></ul>
+<h2 id="transaction">保存と整合性</h2>
+<ul><li>利用者IDはサーバーで生成し、社員IDとログインIDはDBとAPIで一意にする。</li><li>社員の休憩・勤務区分名は、登録時点のマスタ名をスナップショットとして保存する。</li><li>既知のグループIDへ別名称を直接送信した場合は400として保存しない。</li><li>上長の利用者と上長グループ権限は同一トランザクションで保存する。</li><li>登録後はパスワードを除いたサーバー値を一覧へ反映する。</li></ul>
+<h2 id="scope">対象外</h2>
+<p>初回サンプルでは利用者編集、削除、パスワード再設定、利用停止、アカウントロック、多要素認証、メール通知は対象外とする。</p>
+</main>
+</div>
+</section>
+<section id="mock" role="tabpanel" aria-labelledby="tab-mock" tabindex="0" hidden>
+<h2>管理者向けモック</h2>
+<div class="mock-shell">
+<div class="mock-top">日報管理システム　管理者</div>
+<div class="mock-body">
+<aside class="mock-side"><div>▦ 日報カレンダー・一覧</div><div class="active">♙ 利用者管理</div></aside>
+<div class="mock-main">
+<div class="mock-panel"><h3>利用者登録</h3><div class="mock-grid">
+<div class="mock-field"><label>社員ID</label><input aria-label="社員ID" value="E001"></div>
+<div class="mock-field"><label>ログインID</label><input aria-label="ログインID" value="employee001"></div>
+<div class="mock-field"><label>利用者名</label><input aria-label="利用者名" value="山田 太郎"></div>
+<div class="mock-field"><label>ロール</label><input aria-label="ロール" value="社員"></div>
+<div class="mock-field"><label>初期パスワード</label><input aria-label="初期パスワード" type="password" value="sampleonly"></div>
+<div class="mock-field"><label>初期パスワード（確認）</label><input aria-label="初期パスワード（確認）" type="password" value="sampleonly"></div>
+<div class="mock-field"><label>所属グループID</label><input aria-label="所属グループID" value="GROUP-1"></div>
+<div class="mock-field"><label>所属グループ名</label><input aria-label="所属グループ名" value="第一開発グループ"></div>
+<div class="mock-field"><label>休憩区分 / 勤務区分</label><input aria-label="休憩区分・勤務区分" value="標準休憩 / 標準勤務"></div>
+</div><div class="mock-actions"><span class="button">クリア</span><span class="button primary">登録する</span></div></div>
+<div class="mock-panel"><h3>利用者一覧　2件</h3><div class="table-scroll"><table class="mock-table"><thead><tr><th>社員ID</th><th>利用者名</th><th>ログインID</th><th>ロール</th><th>所属グループ</th><th>登録日時</th></tr></thead><tbody><tr><td>A001</td><td>システム管理者</td><td>admin001</td><td>管理者</td><td>—</td><td>2026/12/27</td></tr><tr><td>E001</td><td>山田 太郎</td><td>employee001</td><td>社員</td><td>第一開発グループ</td><td>2026/12/27</td></tr></tbody></table></div></div>
+</div>
+</div>
+</div>
+<p class="note">モックの値は配置確認用で、実DBの初期管理者パスワードを示すものではない。</p>
+</section>
+<footer><a href="../README.md">基本設計の目次</a> / <a href="../画面遷移図.html">画面遷移図</a></footer>
+</article>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+function selectTab(next){for(const tab of tabs){const active=tab===next;tab.setAttribute('aria-selected',String(active));document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;}}
+for(const tab of tabs){tab.addEventListener('click',()=>selectTab(tab));tab.addEventListener('keydown',event=>{if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return;event.preventDefault();const step=event.key==='ArrowRight'?1:-1;const next=tabs[(tabs.indexOf(tab)+step+tabs.length)%tabs.length];next.focus();selectTab(next);});}
+</script>
+</body>
+</html>

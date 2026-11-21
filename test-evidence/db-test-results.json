@@ -1,0 +1,90 @@
+﻿{
+    "generatedAt":  "2026-12-27T13:58:26+09:00",
+    "profile":  {
+                    "name":  "ai-learning-lab local",
+                    "host":  "127.0.0.1",
+                    "port":  5432,
+                    "database":  "daily_report",
+                    "user":  "daily_report_app",
+                    "authentication":  "PostgreSQL .pgpass / VS Code SecretStorage",
+                    "sslmode":  "disable"
+                },
+    "TC011":  {
+                  "expected":  "PostgreSQL JDBC connection to daily_report as daily_report_app",
+                  "actual":  {
+                                 "database":  "daily_report",
+                                 "user":  "daily_report_app",
+                                 "serverVersion":  "17.12",
+                                 "driver":  "org.postgresql.jdbc.PgConnection",
+                                 "vscodeProfileRecognized":  true
+                             },
+                  "status":  "PASS"
+              },
+    "TC012":  {
+                  "expected":  {
+                                   "tableCount":  10,
+                                   "projects":  1,
+                                   "workCategories":  1,
+                                   "holidayTypes":  5,
+                                   "breakTypes":  1,
+                                   "breakPeriods":  1,
+                                   "workTimeTypes":  1,
+                                   "constraintCount":  92
+                               },
+                  "actual":  {
+                                 "tableCount":  10,
+                                 "tables":  [
+                                                "break_type_periods",
+                                                "break_types",
+                                                "daily_report_work_items",
+                                                "daily_reports",
+                                                "holiday_types",
+                                                "manager_group_permissions",
+                                                "projects",
+                                                "users",
+                                                "work_categories",
+                                                "work_time_types"
+                                            ],
+                                 "projects":  1,
+                                 "workCategories":  1,
+                                 "holidayTypes":  5,
+                                 "breakTypes":  1,
+                                 "breakPeriods":  1,
+                                 "workTimeTypes":  1,
+                                 "users":  0,
+                                 "reports":  0,
+                                 "constraintCount":  92
+                             },
+                  "status":  "PASS"
+              },
+    "TC013":  {
+                  "expected":  "Local profile loads .env.local, starts Spring, queries PostgreSQL on nonexistent login, and returns 401",
+                  "actual":  {
+                                 "profile":  "local",
+                                 "hikariConnection":  "org.postgresql.jdbc.PgConnection",
+                                 "httpStatus":  401,
+                                 "postgresIntegrationTests":  [
+                                                                  {
+                                                                      "name":  "authenticationLookupUsesThePostgresBackend",
+                                                                      "time":  0.967,
+                                                                      "status":  "PASS"
+                                                                  },
+                                                                  {
+                                                                      "name":  "schemaAndMasterDataMatchTheBasicDesign",
+                                                                      "time":  0.232,
+                                                                      "status":  "PASS"
+                                                                  },
+                                                                  {
+                                                                      "name":  "connectsToTheCreatedPostgresDatabase",
+                                                                      "time":  0.017,
+                                                                      "status":  "PASS"
+                                                                  }
+                                                              ],
+                                 "totalTests":  3,
+                                 "failures":  0,
+                                 "errors":  0,
+                                 "skipped":  0
+                             },
+                  "status":  "PASS"
+              }
+}

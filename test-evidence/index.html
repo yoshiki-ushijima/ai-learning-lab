@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>画面テストエビデンス</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1f2933;
+  --muted: #5d6b7a;
+  --line: #d7dde5;
+  --accent: #1f6feb;
+  --accent-dark: #174ea6;
+  --success: #176b3a;
+  --success-bg: #e5f5ec;
+  --danger: #a62b22;
+  --danger-bg: #fff0ee;
+  --page: #eef2f6;
+  --panel: #fff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+  line-height: 1.7;
+}
+a {
+  color: var(--accent-dark);
+  text-underline-offset: 3px;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #e49a20;
+  outline-offset: 3px;
+}
+.document {
+  max-width: 1480px;
+  margin: 24px auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 10px 30px rgb(31 41 51 / 8%);
+}
+.hero {
+  padding: 34px 42px 26px;
+  color: white;
+  background: linear-gradient(120deg, rgb(23 78 166 / 97%), rgb(31 111 235 / 94%));
+}
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  opacity: .86;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 37px);
+  line-height: 1.35;
+}
+.subtitle {
+  max-width: 850px;
+  margin: 8px 0 0;
+  color: rgb(255 255 255 / 88%);
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.overall {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 7px 12px;
+  border: 1px solid rgb(255 255 255 / 48%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 14%);
+  font-weight: 700;
+}
+.overall-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #7ef0ae;
+  box-shadow: 0 0 0 4px rgb(126 240 174 / 18%);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 34px;
+  padding: 32px 42px 44px;
+}
+.toc {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f5f8fb;
+}
+.toc strong {
+  display: block;
+  margin-bottom: 9px;
+}
+.toc a {
+  display: block;
+  padding: 4px 0;
+  font-size: 13px;
+}
+main { min-width: 0; }
+section { scroll-margin-top: 22px; }
+section + section { margin-top: 38px; }
+h2 {
+  margin: 0 0 15px;
+  padding-bottom: 9px;
+  border-bottom: 2px solid var(--line);
+  font-size: 22px;
+}
+h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.summary-card {
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 3px 10px rgb(31 41 51 / 5%);
+}
+.summary-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.summary-value {
+  display: block;
+  margin-top: 4px;
+  color: var(--accent-dark);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.summary-detail {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.notice {
+  padding: 12px 14px;
+  border: 1px solid #efd36e;
+  border-radius: 8px;
+  background: #fff8df;
+  color: #604000;
+}
+.screen-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.screen-table th,
+.screen-table td {
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.screen-table th { background: #edf3fa; }
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.filter-button {
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.filter-button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+.test-list {
+  display: grid;
+  gap: 24px;
+}
+.test-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: white;
+  box-shadow: 0 4px 15px rgb(31 41 51 / 5%);
+}
+.test-card[hidden] { display: none; }
+.test-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 18px;
+  border-bottom: 1px solid var(--line);
+  background: #f7f9fc;
+}
+.test-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tc-id {
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #22334d;
+  color: white;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 800;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eaf2ff;
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+.tag.error {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.status {
+  display: inline-flex;
+  min-width: 58px;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--success-bg);
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.test-body { padding: 18px; }
+.definition-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.definition {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fbfcfe;
+}
+.definition dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.definition dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+.capture-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.capture {
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f4f6f8;
+}
+.capture figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.capture a { font-size: 12px; }
+.capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 720px;
+  object-fit: contain;
+  border: 1px solid #c9d1dc;
+  border-radius: 4px;
+  background: white;
+  cursor: zoom-in;
+}
+.visible-count {
+  margin: -6px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.note-list {
+  margin: 0;
+  padding-left: 23px;
+}
+.note-list li { margin: 5px 0; }
+.document-footer {
+  margin-top: 38px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+dialog {
+  max-width: min(1500px, 96vw);
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #111827;
+  box-shadow: 0 18px 55px rgb(0 0 0 / 45%);
+}
+dialog::backdrop { background: rgb(15 23 42 / 78%); }
+.viewer {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: 94vh;
+}
+.viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  color: white;
+  font-size: 13px;
+}
+.viewer-close {
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 5px;
+  background: transparent;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+.viewer img {
+  display: block;
+  width: min(1480px, 96vw);
+  max-height: calc(94vh - 56px);
+  object-fit: contain;
+  background: #f4f6f8;
+}
+@media (max-width: 1050px) {
+  .document {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .hero { padding: 28px 22px 23px; }
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 24px 18px 36px;
+  }
+  .toc { position: static; }
+  .definition-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .summary-grid,
+  .capture-grid { grid-template-columns: 1fr; }
+  .test-card-header { flex-direction: column; }
+  .hero-meta span { display: block; }
+}
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+@media print {
+  body {
+    background: white;
+    font-size: 8.5pt;
+  }
+  .document {
+    max-width: none;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .hero {
+    padding: 10mm 8mm;
+    print-color-adjust: exact;
+  }
+  .layout {
+    display: block;
+    padding: 8mm 0 0;
+  }
+  .toc,
+  .filter-bar,
+  dialog { display: none !important; }
+  .summary-grid { grid-template-columns: repeat(4, 1fr); }
+  .test-card {
+    break-before: page;
+    box-shadow: none;
+  }
+  .test-card:first-child { break-before: auto; }
+  .capture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .capture img {
+    max-height: 180mm;
+    cursor: default;
+  }
+  .capture a { display: none; }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+</style>
+</head>
+<body>
+<article class="document">
+  <header class="hero">
+    <p class="eyebrow">SCREEN TEST EVIDENCE</p>
+    <h1>画面テストエビデンス</h1>
+    <p class="subtitle">TC001〜TC020の操作前後を実画面から取得し、入力値、エラー、権限制御、レスポンシブ表示、PostgreSQL接続、利用者管理を確認する。</p>
+    <div class="hero-meta">
+      <span>実施日: 2026-12-27〜29</span>
+      <span>対象: S-001〜S-006</span>
+      <span>キャプチャ: 40枚</span>
+      <span>実施環境: Windows / Vite / Spring Boot / H2</span>
+    </div>
+    <div class="overall"><span class="overall-dot" aria-hidden="true"></span>総合判定: PASS（20 / 20）</div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="目次">
+      <strong>目次</strong>
+      <a href="#summary">1. 実行サマリー</a>
+      <a href="#screens">2. 対象画面</a>
+      <a href="#cases">3. ケース別エビデンス</a>
+      <a href="#coverage-evidence">4. HTMLカバレッジ</a>
+      <a href="#notes">5. 実施上の注記</a>
+    </aside>
+
+    <main>
+      <section id="summary">
+        <h2>1. 実行サマリー</h2>
+        <div class="summary-grid">
+          <div class="summary-card"><span class="summary-label">実行ケース</span><span class="summary-value">20</span><div class="summary-detail">正常系13 / 異常系7</div></div>
+          <div class="summary-card"><span class="summary-label">総合判定</span><span class="summary-value">PASS</span><div class="summary-detail">FAIL 0件</div></div>
+          <div class="summary-card"><span class="summary-label">自動テスト</span><span class="summary-value">134</span><div class="summary-detail">Vitest 80 + JUnit 54</div></div>
+          <div class="summary-card"><span class="summary-label">画面証跡</span><span class="summary-value">40</span><div class="summary-detail">実行前後 各20枚</div></div>
+        </div>
+        <p class="notice">各画像は実際に取得したファイルのみを使用し、TC番号とBEFORE / AFTERを画面上に付記している。パスワードは伏せ字で撮影した。</p>
+      </section>
+
+      <section id="screens">
+        <h2>2. 対象画面</h2>
+        <table class="screen-table">
+          <thead><tr><th>画面ID</th><th>画面</th><th>対応ケース</th></tr></thead>
+          <tbody>
+            <tr><td>S-001</td><td>ログイン</td><td>TC001、TC002、TC009</td></tr>
+            <tr><td>S-002</td><td>日報カレンダー・一覧</td><td>TC002、TC003、TC006、TC008、TC009、TC010</td></tr>
+            <tr><td>S-003</td><td>日報登録</td><td>TC003、TC004、TC005、TC006</td></tr>
+            <tr><td>S-004</td><td>日報編集</td><td>TC007</td></tr>
+            <tr><td>S-005</td><td>日報詳細</td><td>TC007</td></tr>
+            <tr><td>S-006</td><td>利用者管理</td><td>TC014〜TC020</td></tr>
+            <tr><td>DB</td><td>PostgreSQL・Spring JDBC</td><td>TC011、TC012、TC013</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="cases">
+        <h2>3. ケース別エビデンス</h2>
+        <div class="filter-bar" role="group" aria-label="ケース絞り込み">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">すべて</button>
+          <button class="filter-button" type="button" data-filter="normal" aria-pressed="false">正常系 13</button>
+          <button class="filter-button" type="button" data-filter="error" aria-pressed="false">異常系 7</button>
+        </div>
+        <p class="visible-count">表示中: <span id="visible-count">20</span>件 / 全20件</p>
+        <div class="test-list" id="test-list"></div>
+      </section>
+
+      <section id="coverage-evidence">
+        <h2>4. HTMLカバレッジ</h2>
+        <p class="notice">2026-12-29にDOM・サービス・リポジトリ・例外処理のテストを追加し、フロント行95.83%、バックエンド行97.91%を確認した。50% / 90%のゲートもPASS。</p>
+        <div class="capture-grid" style="grid-template-columns: 1fr">
+          <figure class="capture">
+            <figcaption><span>COVERAGE / 実行結果</span><a href="../coverage/index.html" target="_blank" rel="noreferrer">HTMLレポート</a></figcaption>
+            <img src="screenshots/coverage-dashboard.png" alt="フロントエンド95.83%、バックエンド97.91%のカバレッジダッシュボード" data-caption="COVERAGE / PASS">
+          </figure>
+        </div>
+        <p><a href="coverage-results.json">カバレッジ実行結果JSON</a> にテスト数、目標値、各指標の実測値を記録した。</p>
+      </section>
+
+      <section id="notes">
+        <h2>5. 実施上の注記</h2>
+        <ul class="note-list">
+          <li>H2を再起動し、社員の日報0件から開始した。</li>
+          <li>自動テストはVitest 80件、JUnit 54件（H2・PostgreSQLを含む）を実行し、失敗0件だった。</li>
+          <li>行カバレッジ目標はVitest 50%、JaCoCo 90%。実測は95.83%、97.91%で両ゲートを通過した。</li>
+          <li>TC014〜TC020は隔離H2のデモ3ロールで実行し、実DBの利用者件数を変更していない。各画像は実際に取得したファイルだけを使用した。</li>
+          <li>TC009は登録権限がない上長の正常な拒否動作を異常系ケースとして確認した。</li>
+          <li>初回TC017で既知グループ名の連結を検出したため、名称の読み取り専用化とAPI不一致拒否を追加し、TC014〜TC020を再取得した。</li>
+          <li>自動テスト証跡: <a href="UserManagementApiIntegrationTest.xml">利用者管理JUnit XML</a>、<a href="user-management-test-results.json">実行結果JSON・キャプチャSHA-256</a>。</li>
+          <li>各画像はクリックすると拡大表示できる。</li>
+        </ul>
+      </section>
+
+      <footer class="document-footer">日報管理システム / Screen Evidence / 2026-12-27〜29</footer>
+    </main>
+  </div>
+</article>
+
+<dialog id="image-dialog" aria-label="画面キャプチャ拡大">
+  <div class="viewer">
+    <div class="viewer-header">
+      <span id="viewer-caption"></span>
+      <button class="viewer-close" type="button">閉じる</button>
+    </div>
+    <img id="viewer-image" alt="">
+  </div>
+</dialog>
+
+<script>
+const cases = [
+  {
+    id: "TC001",
+    type: "error",
+    title: "認証失敗",
+    screen: "S-001 ログイン",
+    operation: "demo.employeeと誤ったパスワードを入力し、Enterでログインする。",
+    expected: "画面に留まり、IDを保持してパスワードを消去し、認証失敗メッセージを表示する。",
+    actual: "「ログインIDまたはパスワードが正しくありません。」を表示。IDは保持され、パスワード欄は空になった。"
+  },
+  {
+    id: "TC002",
+    type: "normal",
+    title: "社員ログイン",
+    screen: "S-001 → S-002",
+    operation: "有効なローカル社員アカウントでログインする。パスワードは画面上で伏せ字表示する。",
+    expected: "S-002へ遷移し、社員ロールを表示する。社員画面にグループ・社員条件を表示しない。",
+    actual: "社員としてS-002へ遷移。グループ条件0件、社員条件0件、初期日報0件。"
+  },
+  {
+    id: "TC003",
+    type: "normal",
+    title: "通常勤務日報登録",
+    screen: "S-003 → S-002",
+    operation: "2026/12/23、09:00〜18:00、サンプル案件・開発・作業8:00、備考「TC003 正常登録」を入力して保存する。",
+    expected: "休憩1:00、実勤務8:00となり、S-002に1件表示する。",
+    actual: "入力時に休憩1:00・実勤務8:00・作業合計8:00を表示。保存後に2026/12/23の下書き1件を表示。"
+  },
+  {
+    id: "TC004",
+    type: "error",
+    title: "作業時間合計不一致",
+    screen: "S-003 日報登録",
+    operation: "実勤務8:00に対して作業時間7:00、2026/12/26、備考「TC004 時間不一致」を入力して保存する。",
+    expected: "400相当の項目エラーを表示し、日付・勤務・作業時間の入力を保持する。",
+    actual: "「作業時間合計が実勤務時間と一致していません。」と480分の説明を表示。日付・7:00を保持。"
+  },
+  {
+    id: "TC005",
+    type: "error",
+    title: "同一日重複登録",
+    screen: "S-003 日報登録",
+    operation: "登録済みの2026/12/23に通常勤務8時間の内容を再入力して保存する。",
+    expected: "409相当の重複エラーを表示し、既存日報を変更せず入力を保持する。",
+    actual: "「同じ社員・同じ日付の日報は既に登録されています。」を表示。日付と8:00を保持。"
+  },
+  {
+    id: "TC006",
+    type: "normal",
+    title: "有給休暇登録",
+    screen: "S-003 → S-002",
+    operation: "2026/12/24を有給休暇にし、備考「TC006 有給休暇」を入力して保存する。",
+    expected: "勤務開始・終了を無効化し、作業明細を非表示にして保存する。",
+    actual: "両勤務時刻が無効、作業明細非表示。保存後の一覧は2件となり、有給休暇の実勤務は「—」。"
+  },
+  {
+    id: "TC007",
+    type: "normal",
+    title: "下書き編集と詳細表示",
+    screen: "S-004 → S-005",
+    operation: "2026/12/23の下書きを編集し、備考を「TC007 編集済み」へ変更して保存後、詳細を開く。",
+    expected: "DRAFTを維持し、詳細へ変更後備考と作業明細1件を表示する。",
+    actual: "詳細に「TC007 編集済み」、承認状態「下書き」、サンプル案件・開発・8:00を表示。"
+  },
+  {
+    id: "TC008",
+    type: "normal",
+    title: "日報検索",
+    screen: "S-002 日報カレンダー・一覧",
+    operation: "期間2026/12/23〜12/25、承認状態DRAFT、休日区分有給休暇を指定して検索する。",
+    expected: "有給休暇の2026/12/24だけを1件表示する。",
+    actual: "2026/12/24・有給休暇の1件を表示。"
+  },
+  {
+    id: "TC009",
+    type: "error",
+    title: "上長の登録権限制御",
+    screen: "S-001 → S-002",
+    operation: "demo.managerでログインし、直接/reports/newへ遷移を試行する。",
+    expected: "S-002へ戻し、登録・編集導線を非表示にして参照範囲だけを表示する。",
+    actual: "上長ロール、グループ・社員条件あり。新規登録0件、編集0件、詳細2件。直接URL後も#/reports。"
+  },
+  {
+    id: "TC010",
+    type: "normal",
+    title: "レスポンシブ表示",
+    screen: "S-002 日報カレンダー・一覧",
+    operation: "社員のS-002をデスクトップ相当から幅360pxへ変更する。",
+    expected: "ページ全体の横スクロールは発生せず、表だけ局所スクロールする。",
+    actual: "ページ横はみ出しなし。表は表示幅319pxに対し内容幅950pxで局所スクロール。"
+  },
+  {
+    id: "TC011",
+    type: "normal",
+    title: "PostgreSQL接続確認",
+    screen: "VS Code PostgreSQL / daily_report",
+    operation: "ai-learning-lab localプロフィールのホスト・ポート・DB・ユーザーを確認し、パスワードなしのpsql接続とVS Code MCP接続を実行する。",
+    expected: "127.0.0.1:5432のdaily_reportへdaily_report_appで接続し、PostgreSQL 17.xとPgConnectionを確認する。",
+    actual: "daily_report / daily_report_app / PostgreSQL 17.12へ接続。JDBC接続はorg.postgresql.jdbc.PgConnection、VS Codeプロフィールも認識済み。"
+  },
+  {
+    id: "TC012",
+    type: "normal",
+    title: "スキーマ・初期マスタ確認",
+    screen: "daily_report / public",
+    operation: "information_schema、projects、work_categories、holiday_types、休憩・勤務マスタ、制約を照会する。",
+    expected: "10テーブル、92制約、案件1件、作業分類1件、休日区分5件、休憩区分1件、休憩時間帯1件、勤務区分1件を確認する。",
+    actual: "10テーブル、92制約、マスタ件数は1・1・5・1・1・1。"
+  },
+  {
+    id: "TC013",
+    type: "normal",
+    title: "Spring JDBCによるPostgreSQL参照",
+    screen: "Spring local profile / DB認証検索",
+    operation: "RUN_POSTGRES_INTEGRATION_TESTS=trueでMaven verifyを実行し、.env.local読込・PgConnection・存在しない利用者のログイン検索を確認する。",
+    expected: "localプロファイルがPostgreSQLへ接続し、認証検索は401、PostgreSQL統合テスト3件は失敗0件になる。",
+    actual: "HikariがPgConnectionを生成。認証検索はHTTP 401。PostgreSQLテスト3件、失敗0、エラー0、スキップ0。"
+  },
+  {
+    id: "TC014",
+    type: "normal",
+    title: "管理者の利用者管理表示",
+    screen: "S-001 → S-002 → S-006",
+    operation: "demo.adminでログインし、管理者ナビゲーションから利用者管理を開く。",
+    expected: "S-006の登録フォームと利用者一覧3件を表示し、利用者管理リンクを選択状態にする。",
+    actual: "デモ社員、デモ上長、デモ管理者の3件、登録フォーム、S-006画面IDと選択状態を表示した。パスワード欄は伏せ字。"
+  },
+  {
+    id: "TC015",
+    type: "error",
+    title: "利用者登録の必須エラー",
+    screen: "S-006 利用者管理",
+    operation: "未入力の社員登録フォームで「登録する」をEnter送信する。",
+    expected: "送信せず、必須9項目のエラーを表示し、最初の社員IDへフォーカスする。",
+    actual: "社員ID、ログインID、利用者名、PW・確認、グループID・名、休憩・勤務区分の9項目にエラーを表示。社員IDへフォーカスした。"
+  },
+  {
+    id: "TC016",
+    type: "normal",
+    title: "ロール別入力切替",
+    screen: "S-006 利用者管理",
+    operation: "ロールを社員から上長へ切り替え、閲覧対象グループをSpaceキーで選択する。",
+    expected: "社員設定を非表示にし、上長の閲覧対象グループ1件を表示して選択できる。",
+    actual: "社員設定は非表示、閲覧対象グループにはデモグループが表示され、チェック済み状態を確認した。"
+  },
+  {
+    id: "TC017",
+    type: "normal",
+    title: "社員利用者登録",
+    screen: "S-006 利用者管理",
+    operation: "QA-EVIDENCE-001を社員として入力し、既知のDEMO-GROUPと標準休憩・標準勤務を選択して登録する。",
+    expected: "グループ名を自動入力して読み取り専用にし、パスワードを伏せたまま利用者4件目を登録する。",
+    actual: "「証跡確認社員を登録しました。」を表示。DEMOグループ名は1回だけ保存され、利用者一覧は4件、パスワード値は表示されなかった。"
+  },
+  {
+    id: "TC018",
+    type: "error",
+    title: "利用者ID重複",
+    screen: "S-006 利用者管理",
+    operation: "TC017で登録済みの社員ID・ログインIDを使い、管理者ロールとして再登録する。",
+    expected: "409の競合メッセージと社員ID・ログインIDの項目エラーを表示し、利用者件数を増やさない。",
+    actual: "「指定された利用者IDは既に登録されています。」と両項目エラーを表示。入力を保持し、利用者一覧は4件のまま。"
+  },
+  {
+    id: "TC019",
+    type: "error",
+    title: "上長の利用者管理権限制御",
+    screen: "S-001 → S-002",
+    operation: "demo.managerでログインし、アドレスハッシュを直接#/usersへ変更する。",
+    expected: "S-002へ戻し、利用者管理ナビゲーションを表示しない。",
+    actual: "上長の日報カレンダー・一覧へ戻り、URLは#/reports。利用者管理リンクは0件だった。"
+  },
+  {
+    id: "TC020",
+    type: "normal",
+    title: "利用者管理のレスポンシブ表示",
+    screen: "S-006 利用者管理",
+    operation: "管理者のS-006を幅1280pxから360pxへ変更する。",
+    expected: "ページ全体は横スクロールせず、横幅のある利用者表だけ局所スクロールする。",
+    actual: "ページ横はみ出し量は0以下。利用者表のスクロール幅は表示幅を上回り、ページ本体は折り返して表示した。"
+  }
+];
+
+const list = document.getElementById("test-list");
+for (const test of cases) {
+  const card = document.createElement("article");
+  card.className = "test-card";
+  card.dataset.type = test.type;
+  card.id = test.id.toLowerCase();
+  const tagLabel = test.type === "error" ? "異常系" : "正常系";
+  card.innerHTML = `
+    <header class="test-card-header">
+      <div>
+        <div class="test-heading">
+          <span class="tc-id">${test.id}</span>
+          <span class="tag ${test.type === "error" ? "error" : ""}">${tagLabel}</span>
+          <h3>${test.title}</h3>
+        </div>
+        <div class="summary-detail">${test.screen}</div>
+      </div>
+      <span class="status">PASS</span>
+    </header>
+    <div class="test-body">
+      <dl class="definition-grid">
+        <div class="definition"><dt>操作内容</dt><dd>${test.operation}</dd></div>
+        <div class="definition"><dt>期待結果</dt><dd>${test.expected}</dd></div>
+        <div class="definition"><dt>実際の結果</dt><dd>${test.actual}</dd></div>
+      </dl>
+      <div class="capture-grid">
+        <figure class="capture">
+          <figcaption><span>BEFORE / 実行前</span><a href="screenshots/${test.id}_before.png" target="_blank" rel="noreferrer">原寸表示</a></figcaption>
+          <img src="screenshots/${test.id}_before.png" alt="${test.id} 実行前の画面" data-caption="${test.id} / BEFORE">
+        </figure>
+        <figure class="capture">
+          <figcaption><span>AFTER / 実行後</span><a href="screenshots/${test.id}_after.png" target="_blank" rel="noreferrer">原寸表示</a></figcaption>
+          <img src="screenshots/${test.id}_after.png" alt="${test.id} 実行後の画面" data-caption="${test.id} / AFTER">
+        </figure>
+      </div>
+    </div>
+  `;
+  list.append(card);
+}
+
+const buttons = [...document.querySelectorAll("[data-filter]")];
+const count = document.getElementById("visible-count");
+for (const button of buttons) {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+    for (const candidate of buttons) {
+      candidate.setAttribute("aria-pressed", String(candidate === button));
+    }
+    let visible = 0;
+    for (const card of list.querySelectorAll(".test-card")) {
+      const show = filter === "all" || card.dataset.type === filter;
+      card.hidden = !show;
+      if (show) visible += 1;
+    }
+    count.textContent = String(visible);
+  });
+}
+
+const dialog = document.getElementById("image-dialog");
+const viewerImage = document.getElementById("viewer-image");
+const viewerCaption = document.getElementById("viewer-caption");
+for (const image of list.querySelectorAll(".capture img")) {
+  image.addEventListener("click", () => {
+    viewerImage.src = image.src;
+    viewerImage.alt = image.alt;
+    viewerCaption.textContent = image.dataset.caption;
+    dialog.showModal();
+  });
+}
+dialog.querySelector(".viewer-close").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (event) => {
+  if (event.target === dialog) dialog.close();
+});
+</script>
+</body>
+</html>

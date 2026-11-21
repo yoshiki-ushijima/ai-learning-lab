@@ -13,15 +13,15 @@
 </head>
 <body><main>
 <h1>画面遷移図</h1>
-<p class="intro">ログインと日報の検索・登録・編集・詳細の5画面を、画面IDと操作の流れで示す。</p>
-<nav aria-label="画面別の基本設計"><a href="ログイン/基本設計.html">S-001 ログイン</a><a href="日報検索/基本設計.html">S-002 日報カレンダー・一覧</a><a href="日報登録/基本設計.html">S-003 日報登録</a><a href="日報編集/基本設計.html">S-004 日報編集</a><a href="日報詳細/基本設計.html">S-005 日報詳細</a></nav>
+<p class="intro">ログイン、日報の検索・登録・編集・詳細、管理者向け利用者管理の6画面を、画面IDと操作の流れで示す。</p>
+<nav aria-label="画面別の基本設計"><a href="ログイン/基本設計.html">S-001 ログイン</a><a href="日報検索/基本設計.html">S-002 日報カレンダー・一覧</a><a href="日報登録/基本設計.html">S-003 日報登録</a><a href="日報編集/基本設計.html">S-004 日報編集</a><a href="日報詳細/基本設計.html">S-005 日報詳細</a><a href="利用者管理/基本設計.html">S-006 利用者管理</a></nav>
 <section aria-labelledby="normal-title">
 <h2 id="normal-title">通常の画面遷移</h2>
 <div class="legend"><span><i class="sample" aria-hidden="true"></i>画面を開く</span><span><i class="sample back" aria-hidden="true"></i>一覧に戻る</span></div>
 <div class="diagram">
 <svg viewBox="0 0 1300 930" role="img" aria-labelledby="flow-title flow-desc">
-<title id="flow-title">ログイン、日報カレンダー・一覧、日報登録・編集・詳細の画面遷移</title>
-<desc id="flow-desc">S-001 ログインに成功すると S-002 日報カレンダー・一覧へ進む。社員はカレンダーの未登録日から S-003 日報登録へ進み、一覧の「編集」から S-004 日報編集へ進む。カレンダーの日報や一覧の日付から S-005 日報詳細を開く。編集可能な日報は詳細の「編集する」からも編集へ進む。登録・編集・詳細からは S-002 の一覧へ戻る。</desc>
+<title id="flow-title">ログイン、日報カレンダー・一覧、日報登録・編集・詳細、利用者管理の画面遷移</title>
+<desc id="flow-desc">S-001 ログインに成功すると S-002 日報カレンダー・一覧へ進む。社員はカレンダーの未登録日から S-003 日報登録へ進み、一覧の「編集」から S-004 日報編集へ進む。カレンダーの日報や一覧の日付から S-005 日報詳細を開く。管理者は S-002 と S-006 利用者管理を相互に開ける。編集可能な日報は詳細の「編集する」からも編集へ進む。登録・編集・詳細からは S-002 の一覧へ戻る。</desc>
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#396ca5"/></marker><marker id="return-arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#688175"/></marker></defs>
 <rect class="card" x="510" y="35" width="280" height="105" rx="12"/>
 <text class="screen-id" x="650" y="51" text-anchor="middle">S-001</text>
@@ -32,6 +32,11 @@
 <text class="screen-id" x="650" y="259" text-anchor="middle">S-002</text>
 <text class="screen" x="650" y="285" text-anchor="middle">日報カレンダー・一覧</text>
 <text class="note" x="650" y="320" text-anchor="middle">権限範囲内の日報を検索</text>
+<path class="arrow" d="M790 285H940"/><text class="label" x="865" y="262" text-anchor="middle">管理者メニュー</text>
+<path class="arrow return" d="M940 320H790"/><text class="label return-label" x="865" y="345" text-anchor="middle">日報へ戻る</text>
+<rect class="card input-card" x="940" y="240" width="280" height="110" rx="12"/>
+<text class="screen-id" x="1080" y="259" text-anchor="middle">S-006</text>
+<text class="screen" x="1080" y="285" text-anchor="middle">利用者管理</text><text class="note" x="1080" y="320" text-anchor="middle">管理者のみ</text>
 <path class="arrow" d="M580 350V405H220V510"/>
 <text class="label" x="115" y="455">未登録の日付を選ぶ</text><text class="label" x="115" y="482">社員本人のみ</text>
 <path class="arrow" d="M650 350V510"/>
@@ -65,7 +70,7 @@
 <div class="diagram auth"><svg viewBox="0 0 1200 240" role="img" aria-labelledby="auth-svg-title auth-desc">
 <title id="auth-svg-title">ログアウトまたはセッション切れからログイン画面へ戻る</title><desc id="auth-desc">日報カレンダー・一覧、登録、編集、詳細からログアウトするとログイン画面へ戻る。セッションの有効期限は最後の成功した認証済み業務APIアクセスから30分。セッション切れを検知した場合もログイン画面へ戻り、再ログイン後は日報カレンダー・一覧へ進む。</desc>
 <defs><marker id="auth-arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a5642e"/></marker></defs>
-<rect class="card" x="30" y="50" width="340" height="140" rx="12"/><text class="screen" x="200" y="90" text-anchor="middle">ログイン後の各画面</text><text class="note" x="200" y="128" text-anchor="middle">S-002 日報カレンダー・一覧</text><text class="note" x="200" y="162" text-anchor="middle">S-003 登録・S-004 編集・S-005 詳細</text>
+<rect class="card" x="30" y="50" width="340" height="140" rx="12"/><text class="screen" x="200" y="90" text-anchor="middle">ログイン後の各画面</text><text class="note" x="200" y="128" text-anchor="middle">S-002 日報カレンダー・一覧</text><text class="note" x="200" y="162" text-anchor="middle">S-003〜S-006 利用者管理まで</text>
 <path class="auth-arrow" d="M370 90H850"/><text class="label" x="610" y="65" text-anchor="middle">ログアウト</text>
 <path class="auth-arrow" d="M370 160H850"/><text class="label" x="610" y="140" text-anchor="middle">セッション切れを検知</text><text class="note" x="610" y="196" text-anchor="middle">成功した業務APIから30分</text>
 <rect class="card" x="850" y="50" width="300" height="140" rx="12"/><text class="screen-id" x="1000" y="84" text-anchor="middle">S-001</text>
@@ -85,8 +90,11 @@
 <tr><td>S-005 日報詳細</td><td>本人の下書き・差戻しの日報で「編集する」を選ぶ</td><td>S-004 日報編集</td></tr>
 <tr><td>S-003 日報登録・S-004 日報編集</td><td>保存成功、または「一覧へ戻る」を選ぶ。元の検索条件で一覧を再取得する</td><td>S-002 日報カレンダー・一覧</td></tr>
 <tr><td>S-005 日報詳細</td><td>「一覧へ戻る」を選ぶ。検索条件・表示月・一覧位置を復元する</td><td>S-002 日報カレンダー・一覧</td></tr>
-<tr><td>S-002〜S-005</td><td>ログアウト成功、またはセッション切れを検知</td><td>S-001 ログイン</td></tr>
-<tr><td>S-002〜S-005</td><td>認証監視でユーザーIDまたはロールの変更を検知。旧画面・未保存入力を破棄する</td><td>最新利用者の S-002 日報カレンダー・一覧</td></tr>
+<tr><td>S-002 日報カレンダー・一覧</td><td>管理者が「利用者管理」を選ぶ</td><td>S-006 利用者管理</td></tr>
+<tr><td>S-006 利用者管理</td><td>管理者が「日報カレンダー・一覧」を選ぶ</td><td>S-002 日報カレンダー・一覧</td></tr>
+<tr><td>S-006 利用者管理</td><td>社員・上長・管理者を登録する。登録成功後も同画面で新しい一覧を表示する</td><td>S-006 利用者管理</td></tr>
+<tr><td>S-002〜S-006</td><td>ログアウト成功、またはセッション切れを検知</td><td>S-001 ログイン</td></tr>
+<tr><td>S-002〜S-006</td><td>認証監視でユーザーIDまたはロールの変更を検知。旧画面・未保存入力を破棄する</td><td>最新利用者の S-002 日報カレンダー・一覧</td></tr>
 </tbody></table></div>
 <ul><li>認証状態確認・CSRF取得とクリック・入力ではセッション期限を延長しない。登録・編集画面で失効を検知した場合は未保存入力を破棄し、期限切れメッセージを表示してログインへ戻る。</li><li>社員は本人の日報、上長は閲覧対象グループの日報、管理者は全社員の日報を参照できる。</li><li>上長・管理者には日報登録・編集への導線を表示しない。</li><li>ログイン失敗時はログイン画面、入力エラーや保存失敗時は登録・編集画面に留まる。</li><li>検索すると S-002 内でカレンダー・一覧の結果を更新する。カレンダーの表示月の変更も S-002 内で行う。</li></ul>
 </section>

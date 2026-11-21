@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>日報管理システム テスト結果報告書</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1f2933;
+  --muted: #5d6b7a;
+  --line: #d7dde5;
+  --accent: #1f6feb;
+  --accent-dark: #174ea6;
+  --success: #176b3a;
+  --success-bg: #e5f5ec;
+  --notice-bg: #fff8df;
+  --notice-border: #efd36e;
+  --panel: #fff;
+  --page: #eef2f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+  line-height: 1.7;
+}
+a {
+  color: var(--accent-dark);
+  text-underline-offset: 3px;
+}
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #e49a20;
+  outline-offset: 3px;
+}
+.report {
+  max-width: 1440px;
+  margin: 24px auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgb(31 41 51 / 8%);
+}
+.report-header {
+  padding: 34px 42px 26px;
+  color: white;
+  background: linear-gradient(120deg, rgb(23 78 166 / 96%), rgb(31 111 235 / 94%));
+  border-radius: 14px 14px 0 0;
+}
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  opacity: .85;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.35;
+}
+.subtitle {
+  max-width: 780px;
+  margin: 8px 0 0;
+  color: rgb(255 255 255 / 88%);
+}
+.header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 7px 12px;
+  border: 1px solid rgb(255 255 255 / 48%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 14%);
+  font-weight: 700;
+}
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #7ef0ae;
+  box-shadow: 0 0 0 4px rgb(126 240 174 / 18%);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 34px;
+  padding: 32px 42px 42px;
+}
+.toc {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  padding: 16px;
+  background: #f5f8fb;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.toc strong {
+  display: block;
+  margin-bottom: 9px;
+}
+.toc a {
+  display: block;
+  padding: 4px 0;
+  font-size: 14px;
+}
+main { min-width: 0; }
+section { scroll-margin-top: 24px; }
+section + section { margin-top: 38px; }
+h2 {
+  margin: 0 0 15px;
+  padding-bottom: 9px;
+  border-bottom: 2px solid var(--line);
+  font-size: 22px;
+}
+h3 {
+  margin: 26px 0 12px;
+  padding-left: 10px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+}
+p { margin: 9px 0 13px; }
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.summary-card {
+  min-height: 122px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(31 41 51 / 5%);
+}
+.summary-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.summary-value {
+  display: block;
+  margin-top: 5px;
+  color: var(--accent-dark);
+  font-size: 30px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.summary-detail {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.notice {
+  padding: 12px 14px;
+  border: 1px solid var(--notice-border);
+  border-radius: 8px;
+  background: var(--notice-bg);
+  color: #604000;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.card {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfe;
+}
+.card strong {
+  display: block;
+  font-size: 15px;
+}
+.card span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.progress {
+  height: 8px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dfe7ef;
+}
+.progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #2a9d62;
+}
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 15px;
+}
+.filter-button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.filter-button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th,
+td {
+  padding: 10px 11px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th:last-child,
+td:last-child { border-right: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #edf3fa;
+  font-weight: 700;
+}
+td:first-child {
+  font-family: Consolas, "Yu Gothic UI", sans-serif;
+  font-weight: 700;
+  white-space: nowrap;
+}
+tr[hidden] { display: none; }
+.status {
+  display: inline-flex;
+  min-width: 54px;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--success-bg);
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.group-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #eaf2ff;
+  color: var(--accent-dark);
+  font-size: 11px;
+  font-weight: 700;
+}
+.note-list,
+.metric-list {
+  margin: 0;
+  padding-left: 24px;
+}
+.note-list li,
+.metric-list li { margin: 4px 0; }
+code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #edf1f5;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+.test-count {
+  color: var(--muted);
+  font-size: 13px;
+}
+.report-footer {
+  margin-top: 38px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (max-width: 980px) {
+  .report {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .report-header {
+    padding: 28px 22px 23px;
+    border-radius: 0;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px 18px 34px;
+  }
+  .toc { position: static; }
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .summary-grid,
+  .card-grid { grid-template-columns: 1fr; }
+  .header-meta { display: block; }
+  .header-meta span { display: block; }
+}
+@page {
+  size: A4 landscape;
+  margin: 10mm;
+}
+@media print {
+  body {
+    background: white;
+    font-size: 9pt;
+  }
+  .report {
+    max-width: none;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .report-header {
+    padding: 12mm 10mm 8mm;
+    border-radius: 0;
+    print-color-adjust: exact;
+  }
+  .layout {
+    display: block;
+    padding: 8mm 0 0;
+  }
+  .toc,
+  .filter-bar { display: none; }
+  .summary-grid { grid-template-columns: repeat(4, 1fr); }
+  .summary-card {
+    min-height: auto;
+    box-shadow: none;
+  }
+  section { break-inside: avoid; }
+  .table-scroll {
+    overflow: visible;
+    border: 0;
+  }
+  table {
+    min-width: 0;
+    font-size: 8pt;
+  }
+  th { position: static; }
+  tr { break-inside: avoid; }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+</style>
+</head>
+<body>
+<article class="report">
+  <header class="report-header">
+    <p class="eyebrow">QUALITY ASSURANCE REPORT</p>
+    <h1>日報管理システム テスト結果報告書</h1>
+    <p class="subtitle">ログインから日報の検索・登録・編集・詳細、管理者向け利用者管理までを、単体・統合・実ブラウザーE2Eで検証した結果をまとめる。</p>
+    <div class="header-meta">
+      <span>実施日: 2026-12-27〜29</span>
+      <span>環境: Windows / Node.js 26 / Java 21</span>
+      <span>対象: S-001〜S-006</span>
+    </div>
+    <div class="status-line"><span class="status-dot" aria-hidden="true"></span>総合判定: 合格（未解決の高重要度0件）</div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="目次">
+      <strong>目次</strong>
+      <a href="#summary">1. 結果サマリー</a>
+      <a href="#coverage">2. 対象範囲</a>
+      <a href="#automation">3. 自動テスト</a>
+      <a href="#e2e">4. 実ブラウザーE2E</a>
+      <a href="#security">5. セキュリティ結果</a>
+      <a href="#cases">6. ケース別結果</a>
+      <a href="#notes">7. 制約と注記</a>
+      <a href="#references">8. 参照資料</a>
+    </aside>
+
+    <main>
+      <section id="summary">
+        <h2>1. 結果サマリー</h2>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span class="summary-label">仕様テストケース</span>
+            <span class="summary-value">53 / 53</span>
+            <div class="summary-detail">失敗 0、対象外 0</div>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">自動テスト</span>
+            <span class="summary-value">134 / 134</span>
+            <div class="summary-detail">Vitest 80 + JUnit 54</div>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">権限E2E</span>
+            <span class="summary-value">4 / 4</span>
+            <div class="summary-detail">3ロール + 利用者管理</div>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">品質ゲート</span>
+            <span class="summary-value">6 / 6</span>
+            <div class="summary-detail">テスト・ビルド・Lint・カバレッジ</div>
+          </div>
+        </div>
+        <p class="notice">判定は合格。認証、権限制御、日報の登録・編集・詳細、利用者登録、入力エラー、重複、休日区分、画面復元、レスポンシブ表示を確認した。</p>
+      </section>
+
+      <section id="coverage">
+        <h2>2. 対象範囲</h2>
+        <div class="card-grid">
+          <div class="card"><strong>認証・セキュリティ</strong><span>8ケース</span><div class="progress"><span></span></div></div>
+          <div class="card"><strong>カレンダー・一覧</strong><span>7ケース</span><div class="progress"><span></span></div></div>
+          <div class="card"><strong>登録・編集・詳細</strong><span>13ケース</span><div class="progress"><span></span></div></div>
+          <div class="card"><strong>UI・互換性</strong><span>4ケース</span><div class="progress"><span></span></div></div>
+          <div class="card"><strong>PostgreSQL接続</strong><span>3ケース</span><div class="progress"><span></span></div></div>
+          <div class="card"><strong>利用者管理</strong><span>12ケース</span><div class="progress"><span></span></div></div>
+          <div class="card"><strong>品質ゲート</strong><span>6ケース</span><div class="progress"><span></span></div></div>
+        </div>
+        <p>実施環境はVite、Spring Boot、H2メモリDB、PostgreSQL 17.12。実運用TLS、30分の実時間経過、長期ブラウザー互換性は対象外とした。</p>
+      </section>
+
+      <section id="automation">
+        <h2>3. 自動テスト</h2>
+        <div class="card-grid">
+          <div class="card"><strong>Vitest</strong><span>11ファイル / 80件合格 / 失敗0</span></div>
+          <div class="card"><strong>JUnit・MockMvc</strong><span>12クラス / 54件合格 / 失敗0</span></div>
+          <div class="card"><strong>PostgreSQL実DB</strong><span>接続・スキーマ・JDBC検索 3件合格</span></div>
+          <div class="card"><strong>TypeScript・Vite</strong><span><code>tsc --noEmit</code> とproduction build成功</span></div>
+          <div class="card"><strong>Maven・Markdownlint</strong><span>JAR作成成功 / Markdown違反0件</span></div>
+          <div class="card"><strong>HTMLカバレッジ</strong><span><a href="../../coverage/index.html">フロント・バックエンドのレポートを開く</a><br>Vitest 行95.83% / JaCoCo 行97.91%</span></div>
+        </div>
+        <h3>実行コマンド</h3>
+        <ul class="metric-list">
+          <li><code>npm test</code></li>
+          <li><code>npm run build</code></li>
+          <li><code>mvn -f backend/pom.xml verify</code></li>
+          <li><code>$env:RUN_POSTGRES_INTEGRATION_TESTS='true'; mvn -f backend/pom.xml verify</code></li>
+          <li><code>npx --yes markdownlint-cli2@0.24.0 "**/*.md"</code></li>
+          <li><code>npm run coverage</code></li>
+        </ul>
+      </section>
+
+      <section id="e2e">
+        <h2>4. 実ブラウザーE2E</h2>
+        <ul class="note-list">
+          <li>社員で通常勤務、有給休暇、作業なし休日の3件を登録した。</li>
+          <li>09:00〜18:00、休憩1時間、実勤務8時間、作業時間8時間を確認した。</li>
+          <li>重複日付は409、不正作業時間は項目エラー、時間合計不一致は400となり入力を保持した。</li>
+          <li>詳細表示でヘッダ・時間内訳・作業明細・備考・承認状態を確認した。</li>
+          <li>下書き日報を編集し、DRAFTを維持したまま備考を更新した。</li>
+          <li>カレンダー表示月と一覧検索期間を独立して変更できることを確認した。</li>
+          <li>詳細・編集からの復帰で、検索条件、表示月、縦位置、表の横位置を復元した。</li>
+          <li>360、640、768、1280pxでページ全体の横スクロールは0で、必要な表・カレンダーだけが局所スクロールした。</li>
+          <li>上長・管理者には登録・編集導線を表示せず、上長は許可グループ、管理者は全体を表示した。</li>
+          <li>PostgreSQLへ初期管理者を1件登録し、S-006の利用者一覧と登録フォームを表示した。</li>
+          <li>S-006の空送信で9項目エラーを表示し、ロール切替、社員登録、既知グループ名の自動入力・読み取り専用、重複409、上長の直接URL拒否を確認した。</li>
+          <li>S-006を360、768、1280pxで確認し、ページ全体の横はみ出しなし、利用者表だけ局所スクロールすることを確認した。</li>
+          <li>ログアウト後は保護画面を再表示しなかった。</li>
+        </ul>
+      </section>
+
+      <section id="security">
+        <h2>5. セキュリティ・異常系結果</h2>
+        <div class="table-scroll">
+          <table aria-label="HTTP異常系確認結果">
+            <thead><tr><th>観点</th><th>実際の応答</th><th>副作用</th><th>判定</th></tr></thead>
+            <tbody>
+              <tr><td>未認証の業務API</td><td>401 / UNAUTHENTICATED</td><td>なし</td><td><span class="status">合格</span></td></tr>
+              <tr><td>セッション期限切れ</td><td>401 / SESSION_EXPIRED</td><td>セッション無効</td><td><span class="status">合格</span></td></tr>
+              <tr><td>CSRF欠落</td><td>403 / FORBIDDEN</td><td>日報件数不変</td><td><span class="status">合格</span></td></tr>
+              <tr><td>未知JSON項目</td><td>400 / INVALID_REQUEST</td><td>日報件数不変</td><td><span class="status">合格</span></td></tr>
+              <tr><td>入力・時間合計不正</td><td>400 / VALIDATION_ERROR</td><td>入力維持、DB不変</td><td><span class="status">合格</span></td></tr>
+              <tr><td>同一社員・同一日重複</td><td>409 / DUPLICATE_REPORT_DATE</td><td>既存日報を変更せず</td><td><span class="status">合格</span></td></tr>
+              <tr><td>権限外登録・参照</td><td>403 / FORBIDDEN</td><td>DB不変、内容非表示</td><td><span class="status">合格</span></td></tr>
+              <tr><td>社員・上長の利用者管理API</td><td>403 / FORBIDDEN</td><td>利用者件数不変</td><td><span class="status">合格</span></td></tr>
+              <tr><td>社員ID・ログインID重複</td><td>409 / USER_CONFLICT</td><td>利用者件数不変</td><td><span class="status">合格</span></td></tr>
+              <tr><td>既知グループIDと名称不一致</td><td>400 / VALIDATION_ERROR</td><td>利用者件数不変</td><td><span class="status">合格</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="cases">
+        <h2>6. ケース別結果</h2>
+        <p class="test-count">表示中: <span id="visible-count">53</span>件 / 全53件（すべて合格）</p>
+        <div class="filter-bar" role="group" aria-label="カテゴリ絞り込み">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">すべて</button>
+          <button class="filter-button" type="button" data-filter="auth" aria-pressed="false">認証</button>
+          <button class="filter-button" type="button" data-filter="list" aria-pressed="false">一覧</button>
+          <button class="filter-button" type="button" data-filter="report" aria-pressed="false">日報</button>
+          <button class="filter-button" type="button" data-filter="ui" aria-pressed="false">UI</button>
+          <button class="filter-button" type="button" data-filter="db" aria-pressed="false">DB</button>
+          <button class="filter-button" type="button" data-filter="users" aria-pressed="false">利用者</button>
+          <button class="filter-button" type="button" data-filter="qa" aria-pressed="false">品質</button>
+        </div>
+        <div class="table-scroll">
+          <table aria-label="全テストケース結果">
+            <thead><tr><th>ID</th><th>分類</th><th>実施</th><th>確認内容</th><th>結果</th></tr></thead>
+            <tbody id="case-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="notes">
+        <h2>7. 制約と実行注記</h2>
+        <h3>対象外</h3>
+        <ul class="note-list">
+          <li>実運用TLSおよびCookie Secure属性の本番確認。</li>
+          <li>実時間30分を待つセッション期限確認。</li>
+          <li>長期運用、負荷試験、バックアップ・復旧。</li>
+        </ul>
+        <h3>再現上の注記</h3>
+        <ul class="note-list">
+          <li>最初のE2E開始時、長時間起動中のH2に日報が残っていたため、バックエンドを再起動して空状態へ戻した。</li>
+          <li>画面外のセルを自動クリックした試行では、ブラウザーがクリック前に表を左端へスクロールした。表示中の操作から再検証し、横位置も復元された。</li>
+          <li>最終E2Eは上記の初期化後に最初から再実行した。</li>
+          <li>2026-12-27にPostgreSQL 17.12へ接続し、10テーブル・92制約と初期マスタを照会した。HikariはPgConnectionを生成し、認証DB検索は401で終了した。</li>
+          <li>初期管理者はローカル用の一時ブートストラップ値から作成し、BCryptハッシュだけをDBへ保存した。実行後はブートストラップ値を<code>.env.local</code>から削除した。</li>
+          <li>初回の利用者管理E2Eで、既知グループ名の入力連結を検出した。名称を読み取り専用化しAPIでも不一致拒否を追加後、TC014〜TC020を再取得した。</li>
+          <li>2026-12-29にカバレッジ向けのDOM・サービス・リポジトリ・例外テストを追加した。Vitest 80件とJUnit 54件が合格し、行カバレッジはフロント95.83%、バックエンド97.91%となった。</li>
+        </ul>
+      </section>
+
+      <section id="references">
+        <h2>8. 参照資料</h2>
+        <ul>
+          <li><a href="../テスト仕様書/テスト仕様書.md">テスト仕様書</a></li>
+          <li><a href="../設計書/基本設計/README.md">基本設計目次</a></li>
+          <li><a href="../../README.md">プロジェクトREADME</a></li>
+          <li><a href="../作業ログ/作業ログ.csv">作業ログ</a></li>
+          <li><a href="../指摘一覧/指摘一覧.csv">指摘一覧</a></li>
+        </ul>
+      </section>
+
+      <footer class="report-footer">
+        <div>日報管理システム / QA Report / 2026-12-27〜29</div>
+        <div>この報告書はローカルH2・PostgreSQL・実ブラウザー環境で取得した結果を記録する。実運用環境の合否を表明しない。</div>
+      </footer>
+    </main>
+  </div>
+</article>
+<script>
+const cases = [
+  ["AUTH-001", "auth", "認証", "統合", "未認証の業務APIを401として拒否"],
+  ["AUTH-002", "auth", "認証", "統合・E2E", "CSRF取得後の正規ログイン"],
+  ["AUTH-003", "auth", "認証", "E2E", "認証失敗でID保持・PW消去"],
+  ["AUTH-004", "auth", "認証", "E2E", "社員ログイン後にS-002へ遷移"],
+  ["AUTH-005", "auth", "認証", "統合・E2E", "ログアウト後に保護画面を非表示"],
+  ["AUTH-006", "auth", "認証", "統合", "31分経過としてセッション失効"],
+  ["AUTH-007", "auth", "認証", "統合・API", "CSRF欠落を403、DB不変"],
+  ["AUTH-008", "auth", "認証", "単体", "不正な利用者成功応答を拒否"],
+  ["LIST-001", "list", "一覧", "E2E", "社員初期表示と社員限定条件"],
+  ["LIST-002", "list", "一覧", "統合・E2E", "社員・上長・管理者の閲覧範囲"],
+  ["LIST-003", "list", "一覧", "統合・E2E", "上長・管理者の登録・編集導線非表示"],
+  ["LIST-004", "list", "一覧", "E2E", "期間・状態・休日区分の検索"],
+  ["LIST-005", "list", "一覧", "E2E", "一覧期間を変えずカレンダー月を変更"],
+  ["LIST-006", "list", "一覧", "E2E", "条件・表示月・縦横位置を復元"],
+  ["LIST-007", "list", "一覧", "統合", "日付・社員・日報IDの並び順"],
+  ["REP-001", "report", "日報", "E2E", "通常勤務8時間を登録"],
+  ["REP-002", "report", "日報", "単体・統合", "休憩・通常・残業・深夜を計算"],
+  ["REP-003", "report", "日報", "単体・E2E", "800→8:00、130→1:30へ整形"],
+  ["REP-004", "report", "日報", "単体", "不正な時間量形式を拒否"],
+  ["REP-005", "report", "日報", "E2E", "有給休暇の入力制御と保存"],
+  ["REP-006", "report", "日報", "E2E", "作業なし休日の入力制御と保存"],
+  ["REP-007", "report", "日報", "統合・E2E", "作業合計不一致を拒否し入力保持"],
+  ["REP-008", "report", "日報", "統合・E2E", "同一社員・同一日を409で拒否"],
+  ["REP-009", "report", "日報", "E2E", "詳細ヘッダ・明細・内訳を表示"],
+  ["REP-010", "report", "日報", "E2E", "下書き状態を維持して編集保存"],
+  ["REP-011", "report", "日報", "統合", "承認待ち日報の更新を409で拒否"],
+  ["REP-012", "report", "日報", "統合", "上長の日報登録を403で拒否"],
+  ["REP-013", "report", "日報", "統合", "日付・時刻・明細の不正値を拒否"],
+  ["UI-001", "ui", "UI", "E2E", "パスワード表示切替と名前更新"],
+  ["UI-002", "ui", "UI", "E2E", "360〜1280pxのレスポンシブ表示"],
+  ["UI-003", "ui", "UI", "E2E", "Tab・Enter、フォーカス、重複送信防止"],
+  ["UI-004", "ui", "UI", "単体", "時間・日付・日本時間の表示形式"],
+  ["DB-001", "db", "DB", "実DB・統合", "PostgreSQL 17.12のdaily_reportへ接続"],
+  ["DB-002", "db", "DB", "実DB・統合", "10テーブル・92制約・初期マスタ件数を照会"],
+  ["DB-003", "db", "DB", "統合・API", "Spring JDBCのPgConnectionと認証DB検索を確認"],
+  ["USER-001", "users", "利用者", "統合", "管理者だけが利用者一覧APIを参照"],
+  ["USER-002", "users", "利用者", "統合", "社員をBCrypt初期パスワード付きで登録しログイン"],
+  ["USER-003", "users", "利用者", "統合", "上長の閲覧対象グループを同時保存"],
+  ["USER-004", "users", "利用者", "統合", "入力不正・マスタ不正・重複IDを拒否"],
+  ["USER-005", "users", "利用者", "実DB・E2E", "S-006の一覧、空送信、ロール切替、レスポンシブ表示"],
+  ["USER-006", "users", "利用者", "E2E", "管理者でS-006の一覧と登録フォームを表示"],
+  ["USER-007", "users", "利用者", "E2E", "空送信で必須9項目と最初フォーカスを確認"],
+  ["USER-008", "users", "利用者", "E2E", "上長ロールへ切り替えて閲覧対象グループを選択"],
+  ["USER-009", "users", "利用者", "E2E", "社員を登録し既知グループ名を読み取り専用で保存"],
+  ["USER-010", "users", "利用者", "E2E", "重複社員ID・ログインIDを409で拒否"],
+  ["USER-011", "users", "利用者", "E2E", "上長の#/users直接アクセスをS-002へ戻す"],
+  ["USER-012", "users", "利用者", "E2E", "360pxでS-006の局所スクロールを確認"],
+  ["QA-001", "qa", "品質", "自動", "Vitest 80件を実行"],
+  ["QA-002", "qa", "品質", "自動", "TypeScriptとVite build"],
+  ["QA-003", "qa", "品質", "自動", "H2 JUnit 51件とMaven verify"],
+  ["QA-004", "qa", "品質", "自動", "Markdownlint 0違反"],
+  ["QA-005", "qa", "品質", "実DB", "JUnit 54件を実行"],
+  ["QA-006", "qa", "品質", "自動・カバレッジ", "行カバレッジ: Vitest 95.83%、JaCoCo 97.91%"]
+];
+const tbody = document.getElementById("case-table-body");
+const fragment = document.createDocumentFragment();
+for (const [id, category, label, method, description] of cases) {
+  const row = document.createElement("tr");
+  row.dataset.category = category;
+  row.dataset.result = "pass";
+  row.innerHTML =
+    "<td>" + id + "</td>" +
+    "<td><span class=\"group-tag\">" + label + "</span></td>" +
+    "<td>" + method + "</td>" +
+    "<td>" + description + "</td>" +
+    "<td><span class=\"status\">合格</span></td>";
+  fragment.append(row);
+}
+tbody.append(fragment);
+
+const count = document.getElementById("visible-count");
+const buttons = [...document.querySelectorAll("[data-filter]")];
+for (const button of buttons) {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+    for (const candidate of buttons) {
+      candidate.setAttribute("aria-pressed", String(candidate === button));
+    }
+    let visible = 0;
+    for (const row of tbody.querySelectorAll("tr")) {
+      const show = filter === "all" || row.dataset.category === filter;
+      row.hidden = !show;
+      if (show) visible += 1;
+    }
+    count.textContent = String(visible);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostgreSQL接続テスト証跡</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1f2933;
+  --muted: #5d6b7a;
+  --line: #d7dde5;
+  --accent: #1f6feb;
+  --accent-dark: #174ea6;
+  --success: #176b3a;
+  --success-bg: #e5f5ec;
+  --panel: #fff;
+  --page: #eef2f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+  line-height: 1.7;
+}
+main {
+  max-width: 1160px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 28px;
+}
+.header {
+  padding: 26px 30px;
+  color: white;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(120deg, #174ea6, #1f6feb);
+}
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  opacity: .85;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 34px);
+}
+.header p {
+  margin: 7px 0 0;
+  color: rgb(255 255 255 / 88%);
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 18px;
+  border-right: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: #f8fafc;
+}
+.case-button {
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.case-button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+.content {
+  min-height: 670px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 0 0 14px 14px;
+  background: white;
+  box-shadow: 0 8px 28px rgb(31 41 51 / 8%);
+}
+.case-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.case-id {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: #22334d;
+  color: white;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 800;
+}
+h2 {
+  margin: 8px 0 3px;
+  font-size: 23px;
+}
+.screen {
+  color: var(--muted);
+  font-size: 13px;
+}
+.status {
+  display: inline-flex;
+  min-width: 60px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--success-bg);
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 800;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+}
+.panel-title {
+  margin: 0;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line);
+  background: #edf3fa;
+  font-size: 14px;
+  font-weight: 800;
+}
+.panel-body { padding: 14px; }
+.meta {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  margin: 0;
+}
+.meta dt,
+.meta dd {
+  margin: 0;
+  padding: 7px 8px;
+  border-bottom: 1px solid #e5e9ef;
+}
+.meta dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.meta dd {
+  overflow-wrap: anywhere;
+  font-family: Consolas, "Yu Gothic UI", sans-serif;
+  font-size: 12px;
+}
+.expected-list,
+.actual-list {
+  margin: 0;
+  padding-left: 22px;
+}
+.expected-list li,
+.actual-list li { margin: 4px 0; }
+.result-placeholder {
+  display: flex;
+  min-height: 270px;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #f8fafc;
+  color: var(--muted);
+  text-align: center;
+}
+.result-content[hidden],
+.result-placeholder[hidden] { display: none; }
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+.run-button {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.code {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #172033;
+  color: #e7edf7;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.table-chip {
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #eaf2ff;
+  color: var(--accent-dark);
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+.error {
+  padding: 10px 12px;
+  border: 1px solid #f2b4ac;
+  border-radius: 6px;
+  background: #fff0ee;
+  color: #a62b22;
+}
+@media (max-width: 760px) {
+  main { padding: 0; }
+  .header { border-radius: 0; }
+  .toolbar,
+  .content {
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+  }
+  .grid { grid-template-columns: 1fr; }
+  .case-heading { flex-direction: column; }
+  .meta { grid-template-columns: 130px minmax(0, 1fr); }
+}
+@media print {
+  body { background: white; }
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  .toolbar,
+  .actions { display: none; }
+  .content { border: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="header">
+    <p class="eyebrow">DATABASE TEST EVIDENCE</p>
+    <h1>PostgreSQL接続テスト証跡</h1>
+    <p>作成済みのdaily_report DBに対する接続、スキーマ、Spring JDBC参照を確認する。</p>
+  </header>
+
+  <nav class="toolbar" aria-label="DBテストケース">
+    <button class="case-button" type="button" data-case="TC011" aria-pressed="true">TC011 接続確認</button>
+    <button class="case-button" type="button" data-case="TC012" aria-pressed="false">TC012 スキーマ確認</button>
+    <button class="case-button" type="button" data-case="TC013" aria-pressed="false">TC013 Spring JDBC</button>
+  </nav>
+
+  <section class="content" aria-live="polite">
+    <div class="case-heading">
+      <div>
+        <span class="case-id" id="case-id">TC011</span>
+        <h2 id="case-title">PostgreSQL接続確認</h2>
+        <div class="screen" id="case-screen">VS Code PostgreSQL / daily_report</div>
+      </div>
+      <span class="status" id="case-status">PASS</span>
+    </div>
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="before-title">
+        <h3 class="panel-title" id="before-title">BEFORE / 設定・実行準備</h3>
+        <div class="panel-body" id="before-content"></div>
+      </section>
+      <section class="panel" aria-labelledby="after-title">
+        <h3 class="panel-title" id="after-title">AFTER / 実行結果</h3>
+        <div class="panel-body">
+          <div class="result-placeholder" id="result-placeholder">実行済みの検証結果を読み込む前の状態です。</div>
+          <div class="result-content" id="result-content" hidden></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="actions">
+      <button class="run-button" id="show-result" type="button">検証結果を表示</button>
+    </div>
+    <div class="error" id="error-message" hidden></div>
+  </section>
+</main>
+
+<script>
+const params = new URLSearchParams(location.search);
+let selected = params.get("tc") || "TC011";
+let evidence = null;
+
+const definitions = {
+  TC011: {
+    title: "PostgreSQL接続確認",
+    screen: "VS Code PostgreSQL / daily_report",
+    expected: [
+      "127.0.0.1:5432 へ接続する",
+      "daily_report DB と daily_report_app ユーザーを使用する",
+      "パスワードを画面・設定へ表示せず、PostgreSQL資格情報ストアを利用する",
+      "PostgreSQL 17.x と JDBC PgConnection を確認する"
+    ],
+    command: "psql -w -h 127.0.0.1 -p 5432 -U daily_report_app -d daily_report"
+  },
+  TC012: {
+    title: "スキーマ・初期マスタ確認",
+    screen: "daily_report / public schema",
+    expected: [
+      "DB定義どおり10テーブルが存在する",
+      "休日区分5件、案件・作業分類・休憩区分・休憩時間帯・勤務区分は各1件",
+      "制約・インデックスを含む定義が適用されている"
+    ],
+    command: "SELECT ... FROM information_schema.tables / projects / holiday_types / information_schema.table_constraints"
+  },
+  TC013: {
+    title: "Spring JDBCによるPostgreSQL参照",
+    screen: "Spring local profile / /api/auth/login",
+    expected: [
+      "localプロファイルが.env.localを自動読み込みする",
+      "Hikariがorg.postgresql.jdbc.PgConnectionを生成する",
+      "存在しない利用者のログイン検索がPostgreSQLへ到達し401を返す",
+      "追加した3件のPostgreSQL統合テストが失敗0件"
+    ],
+    command: "RUN_POSTGRES_INTEGRATION_TESTS=true; mvn -f backend/pom.xml verify"
+  }
+};
+
+function profileMarkup() {
+  const profile = evidence?.profile || {
+    name: "ai-learning-lab local",
+    host: "127.0.0.1",
+    port: 5432,
+    database: "daily_report",
+    user: "daily_report_app",
+    authentication: "PostgreSQL .pgpass / VS Code SecretStorage",
+    sslmode: "disable"
+  };
+  return `
+    <dl class="meta">
+      <dt>接続名</dt><dd>${profile.name}</dd>
+      <dt>ホスト</dt><dd>${profile.host}</dd>
+      <dt>ポート</dt><dd>${profile.port}</dd>
+      <dt>データベース</dt><dd>${profile.database}</dd>
+      <dt>ユーザー</dt><dd>${profile.user}</dd>
+      <dt>認証</dt><dd>${profile.authentication}</dd>
+      <dt>SSL</dt><dd>${profile.sslmode}</dd>
+    </dl>
+  `;
+}
+
+function renderBefore(id) {
+  const definition = definitions[id];
+  const before = document.getElementById("before-content");
+  if (id === "TC011") {
+    before.innerHTML = `
+      ${profileMarkup()}
+      <p>期待結果:</p>
+      <ul class="expected-list">${definition.expected.map(value => `<li>${value}</li>`).join("")}</ul>
+      <code class="code">${definition.command}</code>
+    `;
+    return;
+  }
+  before.innerHTML = `
+    <p>期待結果:</p>
+    <ul class="expected-list">${definition.expected.map(value => `<li>${value}</li>`).join("")}</ul>
+    <code class="code">${definition.command}</code>
+  `;
+}
+
+function renderActual(id) {
+  const content = document.getElementById("result-content");
+  const result = evidence?.[id];
+  if (!result) {
+    throw new Error(`Evidence not found: ${id}`);
+  }
+  let detail = "";
+  if (id === "TC011") {
+    detail = `
+      <dl class="meta">
+        <dt>DB</dt><dd>${result.actual.database}</dd>
+        <dt>ユーザー</dt><dd>${result.actual.user}</dd>
+        <dt>サーバーバージョン</dt><dd>${result.actual.serverVersion}</dd>
+        <dt>JDBC接続</dt><dd>${result.actual.driver}</dd>
+        <dt>VS Codeプロフィール</dt><dd>${result.actual.vscodeProfileRecognized ? "認識済み" : "未認識"}</dd>
+      </dl>
+    `;
+  } else if (id === "TC012") {
+    detail = `
+      <dl class="meta">
+        <dt>テーブル数</dt><dd>${result.actual.tableCount}</dd>
+        <dt>制約数</dt><dd>${result.actual.constraintCount}</dd>
+        <dt>マスタ件数</dt><dd>案件 ${result.actual.projects} / 分類 ${result.actual.workCategories} / 休日 ${result.actual.holidayTypes} / 休憩 ${result.actual.breakTypes} / 時間帯 ${result.actual.breakPeriods} / 勤務 ${result.actual.workTimeTypes}</dd>
+        <dt>業務データ</dt><dd>利用者 ${result.actual.users} / 日報 ${result.actual.reports}</dd>
+      </dl>
+      <div class="tables">${result.actual.tables.map(table => `<span class="table-chip">${table}</span>`).join("")}</div>
+    `;
+  } else {
+    const tests = result.actual.postgresIntegrationTests;
+    detail = `
+      <dl class="meta">
+        <dt>Spring profile</dt><dd>${result.actual.profile}</dd>
+        <dt>Hikari接続</dt><dd>${result.actual.hikariConnection}</dd>
+        <dt>認証検索API</dt><dd>HTTP ${result.actual.httpStatus}</dd>
+        <dt>PostgreSQLテスト</dt><dd>${result.actual.totalTests}件 / 失敗 ${result.actual.failures} / エラー ${result.actual.errors} / スキップ ${result.actual.skipped}</dd>
+      </dl>
+      <ul class="actual-list">${tests.map(test => `<li>${test.name}: <strong>${test.status}</strong> (${test.time}s)</li>`).join("")}</ul>
+    `;
+  }
+  content.innerHTML = `
+    <p><span class="status">${result.status}</span></p>
+    ${detail}
+    <p class="screen">生成日時: ${evidence.generatedAt}</p>
+  `;
+}
+
+function renderCase(id) {
+  selected = id;
+  document.getElementById("case-id").textContent = id;
+  document.getElementById("case-title").textContent = definitions[id].title;
+  document.getElementById("case-screen").textContent = definitions[id].screen;
+  document.getElementById("case-status").textContent = evidence?.[id]?.status || "PASS";
+  for (const button of document.querySelectorAll("[data-case]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.case === id));
+  }
+  renderBefore(id);
+  document.getElementById("result-content").hidden = true;
+  document.getElementById("result-placeholder").hidden = false;
+  document.getElementById("show-result").textContent = "検証結果を表示";
+  document.getElementById("error-message").hidden = true;
+}
+
+async function loadEvidence() {
+  const response = await fetch("./db-test-results.json", { cache: "no-store" });
+  if (!response.ok) throw new Error(`証跡JSONを取得できません: HTTP ${response.status}`);
+  return response.json();
+}
+
+for (const button of document.querySelectorAll("[data-case]")) {
+  button.addEventListener("click", () => {
+    history.replaceState(null, "", `?tc=${button.dataset.case}`);
+    renderCase(button.dataset.case);
+  });
+}
+
+document.getElementById("show-result").addEventListener("click", async () => {
+  const button = document.getElementById("show-result");
+  button.disabled = true;
+  try {
+    evidence ||= await loadEvidence();
+    renderActual(selected);
+    document.getElementById("result-placeholder").hidden = true;
+    document.getElementById("result-content").hidden = false;
+    button.textContent = "検証結果を再表示";
+  } catch (error) {
+    const message = document.getElementById("error-message");
+    message.textContent = error instanceof Error ? error.message : String(error);
+    message.hidden = false;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+renderCase(selected in definitions ? selected : "TC011");
+</script>
+</body>
+</html>

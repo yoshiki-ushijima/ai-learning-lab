@@ -1,4 +1,9 @@
 {
+  "ignores": [
+    "**/node_modules/**",
+    "**/target/**",
+    "**/dist/**"
+  ],
   "config": {
     "default": true,
     // Japanese specification tables commonly exceed 80 characters.
