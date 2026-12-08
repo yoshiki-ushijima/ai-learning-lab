@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "tool": {
+    "name": "Z3",
+    "package": "z3-solver",
+    "packageVersion": "5.0.0.0",
+    "solverVersion": "5.0.0",
+    "python": "3.12.10"
+  },
+  "executedAt": "2026-12-04T06:24:30+09:00",
+  "git": {
+    "commit": "051cf74afc7f5f2b51af7c7e4027eb855b874345",
+    "dirty": true
+  },
+  "sources": {
+    "declared": [
+      {
+        "path": "docs/設計書/基本設計/ログイン/基本設計.html",
+        "sha256": "e501c96c30e0fcdc3911546984540c4aebc836f13a32a245f3c2296e4c05f6d6"
+      },
+      {
+        "path": "docs/設計書/詳細設計/ログイン/index.html",
+        "sha256": "a578968bd903271186d5c0b7e44b36b9114283c0159f4bb02fd68d3fef51b814"
+      },
+      {
+        "path": "docs/設計書/テスト設計/ログイン/cases.json",
+        "sha256": "f6565bc7f3d9134ce775089f7cc773e3492a5c3fa5c38121bae02d281bd998fd"
+      }
+    ],
+    "implementation": [
+      {
+        "path": "backend/src/main/java/com/example/ailearninglab/auth/application/LoginService.java",
+        "sha256": "72dbb7c7d6bee5956f36adf058d06f6d7447053c644370ea5565263c4bbb0ca0"
+      },
+      {
+        "path": "backend/src/main/java/com/example/ailearninglab/auth/application/SessionActivityPolicy.java",
+        "sha256": "4c64bd56d1ef6411d3e6668c650260f1cd48839a9dd2b445fdc8fcc5da57b755"
+      },
+      {
+        "path": "backend/src/main/java/com/example/ailearninglab/auth/infrastructure/SessionExpiryFilter.java",
+        "sha256": "1054ff135082731af1f91621ee9b8ecd8dd6c252ace006dd614c883c28a6b0db"
+      }
+    ],
+    "models": [
+      {
+        "path": "formal/login/domain.py",
+        "sha256": "026d118f60f79c8c35f04c9862df17176be40e19c24f2e2336a812a834f54aee"
+      },
+      {
+        "path": "formal/login/spec_model.py",
+        "sha256": "f12ad1af21538aafefd0eeb310e12b5104a41d9b2acc526429fc1cf7fdf24550"
+      },
+      {
+        "path": "formal/login/impl_model.py",
+        "sha256": "c4c9a0676ecd4b0a7acd4c637111ed21a2871209e8166953aae0e336085c9489"
+      },
+      {
+        "path": "formal/login/checks.py",
+        "sha256": "cb0c5f621419e25b26a937396d9b1a325b6fb6c447a46af134b54206b6b72e57"
+      }
+    ]
+  },
+  "assumptions": [
+    "入力はUnicodeスカラー値の列として扱い、UTF-16コード単位や不正サロゲートの例外は扱わない。",
+    "入力長はコードポイント数、時刻はミリ秒整数で扱う。",
+    "セッション期限の検査は認証済みセッションが存在する場合を対象とする。",
+    "HTTPステータスは100〜599の範囲だけを検査する。",
+    "BCrypt、DB、HTTP、セッションID再生成、同時要求、画面はモデル外である。",
+    "文字種regexは基本設計の範囲を写したもので、Java regexとの差は単体テストで確認する。"
+  ],
+  "bounds": {
+    "loginId": "任意のUnicodeスカラー文字列（コードポイント数で判定）",
+    "password": "任意のUnicodeスカラー文字列（コードポイント数で判定）",
+    "sessionTime": "任意の整数ミリ秒。30分=1800000ミリ秒",
+    "httpStatus": "100〜599",
+    "path": "任意の文字列。認証APIは/api/auth/接頭辞",
+    "solverTimeoutMs": 30000
+  },
+  "checks": [
+    {
+      "id": "validation_matches_declared_spec",
+      "kind": "equivalence",
+      "description": "入力検査の実装結果が、必須→長さ→文字種の宣言結果と常に一致する",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "unsat",
+      "actual": "unsat",
+      "result": "passed"
+    },
+    {
+      "id": "validation_no_invalid_input_accepted",
+      "kind": "safety",
+      "description": "空・長さ超過・禁止文字を含む入力が受理されない",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "unsat",
+      "actual": "unsat",
+      "result": "passed"
+    },
+    {
+      "id": "validation_every_valid_input_accepted",
+      "kind": "completeness",
+      "description": "宣言上の有効入力が入力検査で必ず受理される",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "unsat",
+      "actual": "unsat",
+      "result": "passed"
+    },
+    {
+      "id": "validation_witness_accept_boundary_80_72",
+      "kind": "witness",
+      "description": "80コードポイントのログインIDと72のパスワードが受理される",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n login_is_null = False,\n password = \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_witness_login_required",
+      "kind": "witness",
+      "description": "空のログインIDがLOGIN_ID_REQUIREDになる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"\",\n login_is_null = False,\n password = \"secret\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_witness_login_null",
+      "kind": "witness",
+      "description": "nullのログインIDがLOGIN_ID_REQUIREDになる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"\",\n login_is_null = True,\n password = \"secret\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_witness_login_81",
+      "kind": "witness",
+      "description": "81コードポイントのログインIDがLOGIN_ID_TOO_LONGになる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n login_is_null = False,\n password = \"secret\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_witness_login_bad_char",
+      "kind": "witness",
+      "description": "空白を含むログインIDがLOGIN_ID_INVALID_CHARACTERSになる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"user 01\",\n login_is_null = False,\n password = \"secret\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_witness_password_required",
+      "kind": "witness",
+      "description": "空のパスワードがPASSWORD_REQUIREDになる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_witness_password_73",
+      "kind": "witness",
+      "description": "73コードポイントのパスワードがPASSWORD_TOO_LONGになる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_witness_password_control",
+      "kind": "witness",
+      "description": "改行を含むパスワードがPASSWORD_INVALID_CHARACTERSになる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"pass\nword\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_witness_login_error_precedes_password_error",
+      "kind": "witness",
+      "description": "ログインID長さ違反とパスワード長さ違反が同時でもログインIDの違反を返す",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n login_is_null = False,\n password = \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_witness_password_length_precedes_character_error",
+      "kind": "witness",
+      "description": "パスワードの長さ違反が文字種違反より先に返る",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_witness_non_ascii_login_rejected",
+      "kind": "witness",
+      "description": "全角英数字のログインIDが文字種違反になる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"\\u{ff55}\\u{ff53}\\u{ff45}\\u{ff52}\\u{ff10}\\u{ff11}\",\n login_is_null = False,\n password = \"secret\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_witness_spaces_preserved_in_password",
+      "kind": "witness",
+      "description": "前後空白を含むパスワードが入力検査で受理される",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \" secret \",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_allowed_login_01",
+      "kind": "mapping",
+      "description": "基本設計のログインID許可例「employee001」が受理される",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"secret\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_allowed_login_02",
+      "kind": "mapping",
+      "description": "基本設計のログインID許可例「user-01」が受理される",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"user-01\",\n login_is_null = False,\n password = \"secret\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_allowed_login_03",
+      "kind": "mapping",
+      "description": "基本設計のログインID許可例「user_01」が受理される",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"user_01\",\n login_is_null = False,\n password = \"secret\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_allowed_login_04",
+      "kind": "mapping",
+      "description": "基本設計のログインID許可例「user.01」が受理される",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"user.01\",\n login_is_null = False,\n password = \"secret\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_rejected_login_01",
+      "kind": "mapping",
+      "description": "基本設計のログインID禁止例「user 01」が文字種違反になる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"user 01\",\n login_is_null = False,\n password = \"secret\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_rejected_login_02",
+      "kind": "mapping",
+      "description": "基本設計のログインID禁止例「ｕｓｅｒ０１」が文字種違反になる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"\\u{ff55}\\u{ff53}\\u{ff45}\\u{ff52}\\u{ff10}\\u{ff11}\",\n login_is_null = False,\n password = \"secret\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_rejected_login_03",
+      "kind": "mapping",
+      "description": "基本設計のログインID禁止例「user@example.com」が文字種違反になる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"user@example.com\",\n login_is_null = False,\n password = \"secret\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_forbidden_password_codepoint_0000",
+      "kind": "mapping",
+      "description": "禁止コードポイントU+0000を含むパスワードが文字種違反になる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"a\\u{0}b\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_forbidden_password_codepoint_0009",
+      "kind": "mapping",
+      "description": "禁止コードポイントU+0009を含むパスワードが文字種違反になる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"a\tb\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_forbidden_password_codepoint_000A",
+      "kind": "mapping",
+      "description": "禁止コードポイントU+000Aを含むパスワードが文字種違反になる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"a\nb\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_forbidden_password_codepoint_000D",
+      "kind": "mapping",
+      "description": "禁止コードポイントU+000Dを含むパスワードが文字種違反になる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"a\rb\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_forbidden_password_codepoint_001F",
+      "kind": "mapping",
+      "description": "禁止コードポイントU+001Fを含むパスワードが文字種違反になる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"a\u001fb\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_forbidden_password_codepoint_007F",
+      "kind": "mapping",
+      "description": "禁止コードポイントU+007Fを含むパスワードが文字種違反になる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"ab\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_forbidden_password_codepoint_0080",
+      "kind": "mapping",
+      "description": "禁止コードポイントU+0080を含むパスワードが文字種違反になる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"ab\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_forbidden_password_codepoint_009F",
+      "kind": "mapping",
+      "description": "禁止コードポイントU+009Fを含むパスワードが文字種違反になる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"ab\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_forbidden_password_codepoint_2028",
+      "kind": "mapping",
+      "description": "禁止コードポイントU+2028を含むパスワードが文字種違反になる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"a\\u{2028}b\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_forbidden_password_codepoint_2029",
+      "kind": "mapping",
+      "description": "禁止コードポイントU+2029を含むパスワードが文字種違反になる",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"a\\u{2029}b\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_allowed_password_01",
+      "kind": "mapping",
+      "description": "基本設計のパスワード許可例「DailyReport123!」が受理される",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"DailyReport123!\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_allowed_password_02",
+      "kind": "mapping",
+      "description": "基本設計のパスワード許可例「 secret 」が受理される",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \" secret \",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_allowed_password_03",
+      "kind": "mapping",
+      "description": "基本設計のパスワード許可例「日報#123」が受理される",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"\\u{65e5}\\u{5831}#123\",\n password_is_null = False]"
+    },
+    {
+      "id": "validation_mapping_allowed_password_04",
+      "kind": "mapping",
+      "description": "基本設計のパスワード許可例「😀」が受理される",
+      "source": "C-102/IO-102; LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"\\u{1f600}\",\n password_is_null = False]"
+    },
+    {
+      "id": "session_expiry_matches_declared_spec",
+      "kind": "equivalence",
+      "description": "経過ミリ秒から求めた期限判定が、最終アクセスと現在時刻から求めた実装判定と一致する",
+      "source": "C-109/IO-105; SessionActivityPolicy.isExpired",
+      "expected": "unsat",
+      "actual": "unsat",
+      "result": "passed"
+    },
+    {
+      "id": "session_expiry_is_monotonic",
+      "kind": "property",
+      "description": "期限切れは時間の経過で解除されない",
+      "source": "C-109/IO-105; SessionActivityPolicy.isExpired",
+      "expected": "unsat",
+      "actual": "unsat",
+      "result": "passed"
+    },
+    {
+      "id": "session_expiry_no_early_expiry",
+      "kind": "safety",
+      "description": "30分未満の経過時間で期限切れにならない",
+      "source": "C-109/IO-105; SessionActivityPolicy.isExpired",
+      "expected": "unsat",
+      "actual": "unsat",
+      "result": "passed"
+    },
+    {
+      "id": "session_expiry_no_late_expiry",
+      "kind": "safety",
+      "description": "30分以上の経過時間で期限切れになる",
+      "source": "C-109/IO-105; SessionActivityPolicy.isExpired",
+      "expected": "unsat",
+      "actual": "unsat",
+      "result": "passed"
+    },
+    {
+      "id": "session_expiry_before_last_access_not_expired",
+      "kind": "safety",
+      "description": "最終アクセスより前の現在時刻を期限切れにしない",
+      "source": "C-109/IO-105; SessionActivityPolicy.isExpired",
+      "expected": "unsat",
+      "actual": "unsat",
+      "result": "passed"
+    },
+    {
+      "id": "session_expiry_witness_1799999_not_expired",
+      "kind": "witness",
+      "description": "30分の1ミリ秒前は期限切れでない",
+      "source": "C-109/IO-105; SessionActivityPolicy.isExpired",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[elapsed_ms = 1799999,\n last_business_access_ms = 0,\n now_ms = 1799999]"
+    },
+    {
+      "id": "session_expiry_witness_1800000_expired",
+      "kind": "witness",
+      "description": "ちょうど30分は期限切れである",
+      "source": "C-109/IO-105; SessionActivityPolicy.isExpired",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[elapsed_ms = 1800000,\n last_business_access_ms = 0,\n now_ms = 1800000]"
+    },
+    {
+      "id": "extension_matches_declared_spec",
+      "kind": "equivalence",
+      "description": "認証済み・成功・業務APIだけ延長する規則が宣言と一致する",
+      "source": "C-109/IO-105; SessionActivityPolicy.extendsSession and SessionExpiryFilter.doFilterInternal",
+      "expected": "unsat",
+      "actual": "unsat",
+      "result": "passed"
+    },
+    {
+      "id": "extension_requires_authentication",
+      "kind": "safety",
+      "description": "未認証の要求は延長しない",
+      "source": "C-109/IO-105; SessionActivityPolicy.extendsSession and SessionExpiryFilter.doFilterInternal",
+      "expected": "unsat",
+      "actual": "unsat",
+      "result": "passed"
+    },
+    {
+      "id": "extension_never_for_auth_api",
+      "kind": "safety",
+      "description": "認証APIの成功応答は延長しない",
+      "source": "C-109/IO-105; SessionActivityPolicy.extendsSession and SessionExpiryFilter.doFilterInternal",
+      "expected": "unsat",
+      "actual": "unsat",
+      "result": "passed"
+    },
+    {
+      "id": "extension_never_for_failure",
+      "kind": "safety",
+      "description": "4xx以上の業務API応答は延長しない",
+      "source": "C-109/IO-105; SessionActivityPolicy.extendsSession and SessionExpiryFilter.doFilterInternal",
+      "expected": "unsat",
+      "actual": "unsat",
+      "result": "passed"
+    },
+    {
+      "id": "extension_witness_success_business_api",
+      "kind": "witness",
+      "description": "認証済みの成功した業務APIは延長する",
+      "source": "C-109/IO-105; SessionActivityPolicy.extendsSession and SessionExpiryFilter.doFilterInternal",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[authenticated = True, path = \"/api/reports\", status = 200]"
+    },
+    {
+      "id": "extension_witness_status_399_extends",
+      "kind": "witness",
+      "description": "399は成功扱いで延長する",
+      "source": "C-109/IO-105; SessionActivityPolicy.extendsSession and SessionExpiryFilter.doFilterInternal",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[authenticated = True, path = \"/api/reports\", status = 399]"
+    },
+    {
+      "id": "extension_witness_status_400_does_not_extend",
+      "kind": "witness",
+      "description": "400は延長しない",
+      "source": "C-109/IO-105; SessionActivityPolicy.extendsSession and SessionExpiryFilter.doFilterInternal",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[authenticated = True, path = \"/api/reports\", status = 400]"
+    },
+    {
+      "id": "extension_witness_auth_prefix_excluded",
+      "kind": "witness",
+      "description": "/api/auth/me は認証APIとして延長しない",
+      "source": "C-109/IO-105; SessionActivityPolicy.extendsSession and SessionExpiryFilter.doFilterInternal",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[authenticated = True, path = \"/api/auth/me\", status = 200]"
+    },
+    {
+      "id": "extension_witness_non_auth_prefix_extends",
+      "kind": "witness",
+      "description": "/api/authx は認証APIではないため業務APIとして延長する",
+      "source": "C-109/IO-105; SessionActivityPolicy.extendsSession and SessionExpiryFilter.doFilterInternal",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[authenticated = True, path = \"/api/authx\", status = 200]"
+    },
+    {
+      "id": "negative_control_login_max_79",
+      "kind": "negative-control",
+      "description": "ログインID上限を79へ変えた変異を検出できる",
+      "source": "intentional mutant of LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n login_is_null = False,\n password = \"secret\",\n password_is_null = False]",
+      "counterexample": "[login_id = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n login_is_null = False,\n password = \"secret\",\n password_is_null = False]"
+    },
+    {
+      "id": "negative_control_password_control_allowed",
+      "kind": "negative-control",
+      "description": "パスワード禁止文字の検査を外した変異を検出できる",
+      "source": "intentional mutant of LoginService.validate",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"pass\nword\",\n password_is_null = False]",
+      "counterexample": "[login_id = \"employee001\",\n login_is_null = False,\n password = \"pass\nword\",\n password_is_null = False]"
+    },
+    {
+      "id": "negative_control_session_strict_gt",
+      "kind": "negative-control",
+      "description": "期限境界を「30分超」に変えた変異を検出できる",
+      "source": "intentional mutant of SessionActivityPolicy.isExpired",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[elapsed_ms = 1800000,\n last_business_access_ms = 0,\n now_ms = 1800000]",
+      "counterexample": "[elapsed_ms = 1800000,\n last_business_access_ms = 0,\n now_ms = 1800000]"
+    },
+    {
+      "id": "negative_control_auth_api_allowed",
+      "kind": "negative-control",
+      "description": "認証APIの除外を外した変異を検出できる",
+      "source": "intentional mutant of SessionActivityPolicy.extendsSession",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[authenticated = True, path = \"/api/auth/me\", status = 200]",
+      "counterexample": "[authenticated = True, path = \"/api/auth/me\", status = 200]"
+    },
+    {
+      "id": "negative_control_failure_extends",
+      "kind": "negative-control",
+      "description": "400も延長する変異を検出できる",
+      "source": "intentional mutant of SessionActivityPolicy.extendsSession",
+      "expected": "sat",
+      "actual": "sat",
+      "result": "passed",
+      "model": "[authenticated = True, path = \"/api/reports\", status = 400]",
+      "counterexample": "[authenticated = True, path = \"/api/reports\", status = 400]"
+    }
+  ],
+  "summary": {
+    "total": 57,
+    "passed": 57,
+    "failed": 0,
+    "unsat": 12,
+    "sat": 45,
+    "unknown": 0
+  }
+}

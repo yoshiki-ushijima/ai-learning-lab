@@ -1,0 +1,4 @@
+interface:
+  display_name: "画面の品質確認用資料"
+  short_description: "画面ごとの事実と証跡を整理"
+  default_prompt: "$screen-quality-facts を使い、対象画面の設計、ケース、実行結果、証跡を出典付きで整理し、人が品質を判断するための資料を作成してください。"

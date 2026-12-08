@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>機能名・詳細設計</title>
+  <style>
+    :root{font:16px/1.8 "Yu Gothic",Meiryo,sans-serif;color:#263747;background:#f3f6f8}*{box-sizing:border-box}body{margin:0}main{max-width:1000px;margin:auto;padding:24px}h1{font-size:27px}h2{font-size:21px}h3{font-size:17px}a{color:#175b92}.guide{padding:12px 16px;background:#e8f2ed;border-left:4px solid #52796b}.muted{font-size:14px;color:#5a7080}.flow{padding-left:24px}.flow li{padding:8px 0}nav{display:flex;gap:16px;flex-wrap:wrap}section{margin:28px 0}details{background:white;border:1px solid #d3dfe5;border-radius:7px;margin:12px 0}summary{padding:13px 16px;font-weight:bold;cursor:pointer}.content{padding:8px 16px 16px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:white;font-size:14px}th,td{padding:10px 12px;text-align:left;vertical-align:top;border:1px solid #d3dfe5}th{background:#edf3f7}code{overflow-wrap:anywhere;font-size:13px}.diagram{display:block;width:100%;min-width:640px;height:auto}.pending{padding:12px 16px;background:#fff7e7;border-left:4px solid #b88228}a:focus-visible,summary:focus-visible{outline:3px solid #9b601b;outline-offset:3px}[id]{scroll-margin-top:16px}@media(max-width:600px){main{padding:16px}h1{font-size:23px}table{min-width:680px}}@media print{body{background:white}main{max-width:none;padding:0}.scroll{overflow:visible}.diagram{min-width:0}table{font-size:11px}details{break-inside:avoid}}
+  </style>
+</head>
+<body><main>
+  <header><h1>機能名・詳細設計</h1><p class="guide">最初は、この一操作の流れを確認してください。ファイル・図・入出力は必要な箇所だけ開けます。</p><p class="muted">実装の有無と、この資料が提案か現行設計かを記載する。</p></header>
+  <section id="flow"><h2>処理の流れと担当</h2><ol class="flow"><li><strong>未入力の担当：</strong>未入力の具体的な処理。対象に合わせて段階を追加する。</li></ol></section>
+  <nav aria-label="読む場所"><a href="#frontend">画面側</a><a href="#backend">サーバー側</a><a href="#questions">未決事項</a></nav>
+  <!-- 関係する技術側だけ残し、必要なら担当別の小さな節へ分ける。クラスの数はテンプレートへ固定しない。 -->
+  <section id="frontend"><h2>画面側</h2><p>未入力の具体的な処理と、他の担当へ渡す情報。</p>
+    <details><summary>構造とファイルを見る</summary><div class="content"><p class="muted">関数・モジュールとクラスを区別する。以下の枠を対象に合わせて置き換える。</p><div class="scroll"><svg class="diagram" viewBox="0 0 720 180" role="img" aria-label="画面側の構造・未入力"><rect x="20" y="20" width="680" height="140" rx="7" fill="#edf5f0" stroke="#799b8d"/><text x="40" y="70">未入力：対象のファイル・型またはモジュール</text><text x="40" y="110">必要な参照だけを、交差しない配置で描く</text></svg></div><table><thead><tr><th>ID</th><th>ファイル・型</th><th>具体的な処理・統合/分離の理由</th><th>入出力</th></tr></thead><tbody><tr id="C-001"><td>C-001</td><td>未入力</td><td>未入力</td><td><a href="#IO-001">IO-001</a></td></tr></tbody></table></div></details>
+    <details><summary>項目別入出力を見る</summary><div class="content"><h3 id="IO-001">IO-001 未入力</h3><div class="scroll"><table><thead><tr><th>方向</th><th>項目・意味</th><th>型</th><th>必須・未指定/NULL/空</th><th>形式・制約・単位</th><th>既定値・変換</th></tr></thead><tbody><tr><td>未入力</td><td>未入力</td><td>未入力</td><td>未入力</td><td>未入力</td><td>未入力</td></tr></tbody></table></div></div></details>
+  </section>
+  <section id="backend"><h2>サーバー側</h2><p>未入力の具体的な処理、公開契約と失敗時の扱い。</p>
+    <details><summary>クラス図とファイルを見る</summary><div class="content"><p class="muted">外枠＝ファイル。入れ子型は内側、private処理はクラスと区別して描く。標準部品と独自クラス、型参照と設定による接続を区別する。</p><div class="scroll"><svg class="diagram" viewBox="0 0 720 180" role="img" aria-label="サーバー側のクラス図・未入力"><rect x="20" y="20" width="680" height="140" rx="7" fill="#edf5f0" stroke="#799b8d"/><text x="40" y="70">未入力：対象のファイル・型</text><text x="40" y="110">局所処理のためだけに独立クラスを増やさない</text></svg></div><table><thead><tr><th>ID</th><th>ファイル・型</th><th>具体的な処理・統合/分離の理由</th><th>入出力</th></tr></thead><tbody><tr id="C-101"><td>C-101</td><td>未入力</td><td>未入力</td><td><a href="#IO-101">IO-101</a></td></tr></tbody></table></div></details>
+    <details><summary>項目別入出力を見る</summary><div class="content"><h3 id="IO-101">IO-101 未入力</h3><div class="scroll"><table><thead><tr><th>方向</th><th>項目・意味</th><th>型</th><th>必須・未指定/NULL/空</th><th>形式・制約・単位</th><th>既定値・変換</th></tr></thead><tbody><tr><td>未入力</td><td>未入力</td><td>未入力</td><td>未入力</td><td>未入力</td><td>未入力</td></tr></tbody></table></div></div></details>
+  </section>
+  <section id="questions"><h2>未決事項</h2><div class="pending"><p id="Q-001">未入力。未確定の内容・判断理由・選択肢と影響・関連するC/IO-IDを記載する。未決がなければ「なし」に置き換える。</p></div></section>
+  <section id="references"><h2>正本資料</h2><p>未入力。仕様・共通方式への必要なリンクだけを記載する。</p></section>
+</main><script>
+function revealTarget(){const e=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!e)return;for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;e.scrollIntoView();}
+addEventListener('hashchange',revealTarget);addEventListener('DOMContentLoaded',revealTarget);
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.printOpen=d.open?'1':'0';d.open=true;}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.printOpen==='1';delete d.dataset.printOpen;}));
+</script></body></html>

@@ -1,0 +1,127 @@
+{
+ "planId": "TP-LOGIN-000",
+ "version": 1,
+ "title": "S-001 ログイン テスト計画",
+ "scope": "S-001ログインの入力検証、認証結果、画面操作・表示、セッション、認証監視、ログ、性質テスト",
+ "outOfScope": [
+  "S-002以降の業務機能",
+  "実運用の資格情報・実データ",
+  "負荷・可用性・災害復旧試験"
+ ],
+ "referencePolicy": "計画は基本設計・詳細設計・受入条件から作り、実装の期待値を逆算しない。計画項目と確認ケースを双方向に対応づけ、実装・実行・合否は別の状態として扱う。",
+ "obligations": [
+  {
+   "id": "TP-LOGIN-001",
+   "title": "ログインIDの入力検証",
+   "description": "必須、文字種、長さ、前後空白、大小文字の照合をAPIと画面で確認する。",
+   "viewpointIds": [
+    "VP-INPUT",
+    "VP-AUTH"
+   ],
+   "level": "API・画面",
+   "risk": "高",
+   "minCases": 6
+  },
+  {
+   "id": "TP-LOGIN-002",
+   "title": "パスワードの入力検証",
+   "description": "必須、制御文字、コードポイント長、UTF-8バイト長、前後空白の保持を確認する。",
+   "viewpointIds": [
+    "VP-INPUT",
+    "VP-AUTH"
+   ],
+   "level": "API・画面",
+   "risk": "高",
+   "minCases": 5
+  },
+  {
+   "id": "TP-LOGIN-003",
+   "title": "JSON要求形式の検証",
+   "description": "文字列型以外の項目と未知項目を拒否することを確認する。",
+   "viewpointIds": [
+    "VP-INPUT"
+   ],
+   "level": "API",
+   "risk": "中",
+   "minCases": 2
+  },
+  {
+   "id": "TP-LOGIN-004",
+   "title": "認証結果の分類",
+   "description": "資格情報不一致、利用者不在、全ロール成功、DB障害の非変換を確認する。",
+   "viewpointIds": [
+    "VP-AUTH",
+    "VP-LOG"
+   ],
+   "level": "API・画面",
+   "risk": "高",
+   "minCases": 4
+  },
+  {
+   "id": "TP-LOGIN-005",
+   "title": "画面操作と復旧",
+   "description": "キーボード操作、エラー非表示、二重送信防止、表示切替、通信失敗、不正応答を確認する。",
+   "viewpointIds": [
+    "VP-UI"
+   ],
+   "level": "API・画面",
+   "risk": "中",
+   "minCases": 6
+  },
+  {
+   "id": "TP-LOGIN-006",
+   "title": "画面表示の一致",
+   "description": "3状態のモック一致と360/768/1280px・200%拡大での表示を確認する。",
+   "viewpointIds": [
+    "VP-UI"
+   ],
+   "level": "API・画面",
+   "risk": "中",
+   "minCases": 2
+  },
+  {
+   "id": "TP-LOGIN-007",
+   "title": "セッションと保護",
+   "description": "再ログイン、ログアウト、30分期限と境界、未認証拒否、セッションID再発行を確認する。",
+   "viewpointIds": [
+    "VP-SESSION"
+   ],
+   "level": "API・画面",
+   "risk": "高",
+   "minCases": 6
+  },
+  {
+   "id": "TP-LOGIN-008",
+   "title": "認証監視",
+   "description": "利用者ID・ロール変更時の画面破棄と同一利用者時の維持を確認する。",
+   "viewpointIds": [
+    "VP-MONITOR"
+   ],
+   "level": "API・画面",
+   "risk": "高",
+   "minCases": 2
+  },
+  {
+   "id": "TP-LOGIN-009",
+   "title": "ログと監査",
+   "description": "秘密情報の非出力と認証イベントの記録を確認する。",
+   "viewpointIds": [
+    "VP-LOG"
+   ],
+   "level": "API・画面",
+   "risk": "中",
+   "minCases": 2
+  },
+  {
+   "id": "TP-LOGIN-010",
+   "title": "性質テスト",
+   "description": "入力検証・セッション境界の代表例だけでなく、生成入力に対する性質を確認する。",
+   "viewpointIds": [
+    "VP-PROP"
+   ],
+   "level": "API",
+   "risk": "中",
+   "minCases": 5
+  }
+ ]
+}

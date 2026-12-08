@@ -1,0 +1,801 @@
+{
+  "schemaVersion": "screen-quality-facts/1",
+  "collection": {
+    "collectedAt": "2026-12-02T22:03:56.099Z",
+    "source": {
+      "path": "docs/設計書/テスト設計/ログイン/cases.json",
+      "sha256": "f6565bc7f3d9134ce775089f7cc773e3492a5c3fa5c38121bae02d281bd998fd"
+    },
+    "requestedScreen": "ログイン画面",
+    "scopeNotice": "ケースは機能単位。各画面との対応は未確認。",
+    "omissionsNotice": "前提・入力・期待値・操作手順・コマンド等は自動収集していない。必要な場合は原資料を確認する。",
+    "workspace": {
+      "description": "収集実行時点の作業ツリー。出典作成時点ではない。",
+      "commit": "051cf74afc7f5f2b51af7c7e4027eb855b874345",
+      "dirty": true
+    }
+  },
+  "cases": [
+    {
+      "pointer": "/cases/0",
+      "fields": {
+        "id": "LOGIN-TC-001",
+        "title": "ログインID未入力は必須違反となる",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-0",
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-errors"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F02"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#rejectsMissingLoginIdBeforeLookingUpUser; backend/src/test/java/com/example/ailearninglab/auth/presentation/LoginControllerTest#returnsFieldErrorForMissingLoginId; frontend/tests/login-page.test.ts#shows a field error; frontend/tests/e2e/login.spec.ts#shows a field error",
+        "resultEvidence": "2026-11-27: 空文字・未指定・nullの400と項目表示を確認。E2EでログインID配下のエラーとパスワード消去を確認。証跡: docs/作業ログ/証跡/ログイン/S-001-field-error-1280.png",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/1",
+      "fields": {
+        "id": "LOGIN-TC-002",
+        "title": "ログインIDの長さ境界は80文字である",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-0",
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-errors"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F02",
+          "AC-LOGIN-Q04"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#acceptsEightyLoginIdCharactersWithoutConvertingThem; backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#rejectsLoginIdLongerThanEightyCodePoints; backend/src/test/java/com/example/ailearninglab/auth/application/LoginServicePropertyTest#anyLoginIdLongerThanEightyCodePointsIsRejectedForLength",
+        "resultEvidence": "2026-11-27: 80コードポイントの成功経路と81のTOO_LONG、任意長のプロパティを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/2",
+      "fields": {
+        "id": "LOGIN-TC-003",
+        "title": "ログインIDは許可文字のみで構成された値を受理する",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-characters"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F02",
+          "AC-LOGIN-Q04"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/LoginServicePropertyTest#anyValidLoginIdReachesCredentialCheckInsteadOfInputValidation; backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#returnsEveryDefinedRoleAndNameOnSuccessfulLogin",
+        "resultEvidence": "2026-11-27: 許可文字の生成値が入力検査を通過して照合へ進むことを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/3",
+      "fields": {
+        "id": "LOGIN-TC-004",
+        "title": "ログインIDの禁止文字は文字種違反となる",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-characters",
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-errors"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F02",
+          "AC-LOGIN-Q04"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#rejectsLoginIdWithWhitespaceOrUnsupportedCharacters; backend/src/test/java/com/example/ailearninglab/auth/application/LoginServicePropertyTest#anyAsciiLoginIdWithADisallowedCharacterIsRejectedForCharacters; frontend/tests/e2e/login.spec.ts#shows a field error",
+        "resultEvidence": "2026-11-27: 空白・記号・全角・スラッシュのINVALID_CHARACTERSと画面表示を確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/4",
+      "fields": {
+        "id": "LOGIN-TC-005",
+        "title": "ログインIDは登録値と大小文字を区別して照合する",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-errors"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F02",
+          "AC-LOGIN-F03"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/infrastructure/UserCredentialRepositoryTest#findsCredentialByExactLoginId; backend/src/test/java/com/example/ailearninglab/auth/infrastructure/UserCredentialRepositoryTest#doesNotTrimOrCaseFoldTheLoginId; backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#unknownUserAndWrongPasswordShareTheSameRejection",
+        "resultEvidence": "2026-11-27: DBの完全一致・大小文字区別・前後空白非除去を実DBで確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/5",
+      "fields": {
+        "id": "LOGIN-TC-006",
+        "title": "パスワード未入力は必須違反となる",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-0",
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-errors"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F02"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#rejectsMissingOrControlCharacterPassword; backend/src/test/java/com/example/ailearninglab/auth/presentation/LoginControllerTest#returnsFieldErrorForMissingLoginId",
+        "resultEvidence": "2026-11-27: nullと空文字のPASSWORD_REQUIREDを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/6",
+      "fields": {
+        "id": "LOGIN-TC-007",
+        "title": "パスワードの長さ境界は72コードポイントである",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-characters"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F02",
+          "AC-LOGIN-Q04"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#acceptsExactlySeventyTwoAsciiPasswordCodePoints; backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#rejectsPasswordLongerThanSeventyTwoCodePoints; backend/src/test/java/com/example/ailearninglab/auth/application/LoginServicePropertyTest#anyPasswordLongerThanSeventyTwoCodePointsIsRejectedForLength",
+        "resultEvidence": "2026-11-27: 72コードポイント成功、73のTOO_LONG、任意長のプロパティを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/7",
+      "fields": {
+        "id": "LOGIN-TC-008",
+        "title": "パスワードの制御文字は禁止文字違反となる",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-characters",
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-errors"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F02"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#rejectsEveryForbiddenControlCodePointInThePassword",
+        "resultEvidence": "2026-11-27: NUL/TAB/LF/CR/DEL/C1/U+2028/U+2029の10種でINVALID_CHARACTERSを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/8",
+      "fields": {
+        "id": "LOGIN-TC-009",
+        "title": "パスワードの前後の空白は認証情報の一部として保持される",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-errors",
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-characters"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F02",
+          "AC-LOGIN-F03"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#keepsSurroundingSpacesAsPartOfThePassword",
+        "resultEvidence": "2026-11-27: 前後空白付きパスワードがそのまま照合され成功することを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/9",
+      "fields": {
+        "id": "LOGIN-TC-010",
+        "title": "UTF-8で72バイトを超えるパスワードは認証できない",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-errors"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F02",
+          "AC-LOGIN-F03"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#treatsPasswordLongerThanSeventyTwoUtf8BytesAsInvalidCredentialsWithoutUsingStoredHash",
+        "resultEvidence": "2026-11-27: 日本語25文字（75バイト）がハッシュ照合前にINVALID_CREDENTIALSとなることを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/10",
+      "fields": {
+        "id": "LOGIN-TC-011",
+        "title": "JSON要求は文字列型以外のloginId/passwordを拒否する",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-errors"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F02"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/presentation/LoginControllerTest#rejectsNumericOrBooleanJsonTypesInsteadOfCoercing",
+        "resultEvidence": "2026-11-27: 数値・真偽値のloginId/passwordが400 VALIDATION_ERRORとなり、文字列へ変換されないことを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/11",
+      "fields": {
+        "id": "LOGIN-TC-012",
+        "title": "JSON要求の未知項目は拒否される",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-errors"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F02"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/presentation/LoginControllerTest#rejectsUnknownJsonField",
+        "resultEvidence": "2026-11-27: 未知項目付きJSONが400 VALIDATION_ERRORとなることを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/12",
+      "fields": {
+        "id": "LOGIN-TC-013",
+        "title": "資格情報不一致は認証失敗として扱われる",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#rules-0",
+          "docs/設計書/基本設計/ログイン/基本設計.html#agreed-login-ui",
+          "docs/設計書/基本設計/非機能要件.md#ログ・監査"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F03"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#unknownUserAndWrongPasswordShareTheSameRejection; backend/src/test/java/com/example/ailearninglab/auth/presentation/LoginControllerTest#returnsInvalidCredentialsWithoutSessionCookie; frontend/tests/login-api.test.ts#returns the credential failure message",
+        "resultEvidence": "2026-11-27: 不一致が401 INVALID_CREDENTIALSとなり、セッションCookieを発行しないことを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/13",
+      "fields": {
+        "id": "LOGIN-TC-014",
+        "title": "利用者が存在しない場合も資格情報不一致と同じ扱いになる",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#rules-0",
+          "docs/設計書/詳細設計/ログイン/index.html#IO-101"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F03"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#unknownUserAndWrongPasswordShareTheSameRejection",
+        "resultEvidence": "2026-11-27: 不在ユーザーと誤パスワードが同一の拒否・監査結果になることを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/14",
+      "fields": {
+        "id": "LOGIN-TC-015",
+        "title": "全ロールの認証成功でS-002へ遷移する",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#rules-0",
+          "docs/設計書/基本設計/画面遷移図.html#conditions-title"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F01"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#returnsEveryDefinedRoleAndNameOnSuccessfulLogin; frontend/tests/app.test.ts#moves to S-002 after a successful login; frontend/tests/e2e/login.spec.ts#moves to the S-002 placeholder after login",
+        "resultEvidence": "2026-11-27: EMPLOYEE/MANAGER/ADMINの3ロールの成功と、S-002への遷移・ロール表示を確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/15",
+      "fields": {
+        "id": "LOGIN-TC-016",
+        "title": "DB障害・データ不整合は認証失敗に変換しない",
+        "designSources": [
+          "docs/設計書/詳細設計/ログイン/index.html#C-103",
+          "docs/設計書/詳細設計/ログイン/index.html#IO-003"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F04"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#databaseInconsistencyIsNotConvertedToInvalidCredentials",
+        "resultEvidence": "2026-11-27: IncorrectResultSizeDataAccessExceptionが401へ変換されず、LOGIN_REJECTEDも記録されないことを確認。",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [
+        "scope",
+        "agreement"
+      ],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/16",
+      "fields": {
+        "id": "LOGIN-TC-017",
+        "title": "Enterで送信でき、Tabで全操作部品へ到達しフォーカスが見える",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#agreed-login-ui"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-S02"
+        ],
+        "testImplementationId": "frontend/tests/e2e/login.spec.ts#reaches every control by Tab; frontend/tests/login-page.test.ts#shows a field error under the field",
+        "resultEvidence": "2026-11-27: Tab順、focus-visible、Enter送信、失敗後フォーカスを確認。証跡: docs/作業ログ/証跡/ログイン/S-001-keyboard-focus-1280.png",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/17",
+      "fields": {
+        "id": "LOGIN-TC-018",
+        "title": "入力操作で該当項目のエラーが非表示になる",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#agreed-login-ui"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-S03"
+        ],
+        "testImplementationId": "frontend/tests/login-page.test.ts#clears the field error when the user edits that field",
+        "resultEvidence": "2026-11-27: 項目編集で該当エラーが消えることを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/18",
+      "fields": {
+        "id": "LOGIN-TC-019",
+        "title": "送信中は重複送信できない",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#agreed-login-ui"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-S03"
+        ],
+        "testImplementationId": "frontend/tests/login-page.test.ts#does not send twice while the first request is pending",
+        "resultEvidence": "2026-11-27: 保留中にAPI呼び出しが1回だけであることを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/19",
+      "fields": {
+        "id": "LOGIN-TC-020",
+        "title": "パスワードの表示操作は入力値をそのまま表示する",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#login-section-2",
+          "docs/設計書/基本設計/画面表示共通ルール.html#empty"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-S04"
+        ],
+        "testImplementationId": "frontend/tests/login-page.test.ts#toggles password visibility",
+        "resultEvidence": "2026-11-27: type切替とアクセシブル名の同期を確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/20",
+      "fields": {
+        "id": "LOGIN-TC-021",
+        "title": "通信失敗ではログイン画面に留まり復旧できる",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#agreed-login-ui"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-S05"
+        ],
+        "testImplementationId": "frontend/tests/login-api.test.ts#uses the safe network message when fetch rejects; frontend/tests/login-page.test.ts#shows the safe form error when the API promise rejects; frontend/tests/app.test.ts#shows S-001 with the safe communication message when /me is unavailable",
+        "resultEvidence": "2026-11-27: 通信失敗でS-001に留まり固定文言を表示することを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/21",
+      "fields": {
+        "id": "LOGIN-TC-022",
+        "title": "不正な成功応答を認証成功として扱わない",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#agreed-login-ui",
+          "docs/設計書/詳細設計/ログイン/index.html#IO-003"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-S05"
+        ],
+        "testImplementationId": "frontend/tests/login-api.property.test.ts#never treats a non-contract success body as success",
+        "resultEvidence": "2026-11-27: 契約外の200本文を成功にしないことを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/22",
+      "fields": {
+        "id": "LOGIN-TC-023",
+        "title": "ログインパネルの3状態がモックに一致する",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#login-visual-agreement",
+          "docs/設計書/基本設計/ログイン/基本設計.html#mock-login"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-S01"
+        ],
+        "testImplementationId": "frontend/tests/e2e/login.spec.ts#shows S-001; frontend/tests/e2e/login.spec.ts#shows an authentication error",
+        "resultEvidence": "2026-11-27: 初期・項目エラー・認証エラーを目視確認。証跡: docs/作業ログ/証跡/ログイン/S-001-initial-1280.png、S-001-initial-390.png、S-001-field-error-1280.png、S-001-auth-error-1280.png",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/23",
+      "fields": {
+        "id": "LOGIN-TC-024",
+        "title": "幅360/768/1280pxと200%拡大で切れ・重なりがない",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#agreed-login-ui"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-S06"
+        ],
+        "testImplementationId": "frontend/tests/e2e/login.spec.ts#reflows without horizontal scrolling",
+        "resultEvidence": "2026-11-27: 360/640/768/1280pxで横スクロールなしを確認。証跡: docs/作業ログ/証跡/ログイン/S-001-responsive-360.png、S-001-responsive-768.png",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/24",
+      "fields": {
+        "id": "LOGIN-TC-025",
+        "title": "再ログインは新しい認証となり旧CSRFは無効になる",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#agreed-login-ui"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F06"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/infrastructure/LoginSessionRegistrarTest#rotatesTheSessionAndStoresOnlyTheApprovedAuthenticationState; backend/src/test/java/com/example/ailearninglab/auth/infrastructure/SessionCsrfTokenRepositoryTest#storesTheTokenInSession",
+        "resultEvidence": "2026-11-27: 新セッションのCSRFトークンが旧トークンと異なることを確認。実ブラウザの並行再ログインは未確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/25",
+      "fields": {
+        "id": "LOGIN-TC-026",
+        "title": "ログアウト後の戻る・再読み込みで保護画面を再表示しない",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#agreed-login-ui",
+          "docs/設計書/基本設計/ログイン/基本設計.html#rules-0"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F07"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/presentation/AuthControllerTest#logoutInvalidatesSessionClearsContextAndDeletesTheCsrfCookie; frontend/tests/app.test.ts#returns to S-001 after logout; frontend/tests/e2e/login.spec.ts#moves to the S-002 placeholder after login",
+        "resultEvidence": "2026-11-27: ログアウトでS-001へ戻り、再読み込み後もS-002が出ないことを確認。ブラウザ履歴の戻るは未確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/26",
+      "fields": {
+        "id": "LOGIN-TC-027",
+        "title": "セッション期限は最後の成功した認証済み業務APIから30分である",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#rules-0",
+          "docs/設計書/基本設計/非機能要件.md#ローカルhttp開発時の補足2026-09-24"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F05"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/SessionActivityPolicyTest#onlySuccessfulBusinessApisExtendTheSession; backend/src/test/java/com/example/ailearninglab/auth/infrastructure/SessionExpiryFilterTest#successfulBusinessApiUpdatesLastBusinessAccessAt; backend/src/test/java/com/example/ailearninglab/auth/infrastructure/SessionExpiryFilterTest#authenticationApiDoesNotExtendTheSession",
+        "resultEvidence": "2026-11-27: 成功業務APIのみ延長し、認証APIは延長しないことを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/27",
+      "fields": {
+        "id": "LOGIN-TC-028",
+        "title": "未認証での保護されたAPI呼び出しは拒否される",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#spec-3",
+          "docs/設計書/基本設計/非機能要件.md#認証・セッション"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F07"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/presentation/AuthSecurityTest#unauthenticatedApiReturnsTheCommon401; backend/src/test/java/com/example/ailearninglab/auth/presentation/AuthSecurityTest#deletedUserReturnsUnauthenticatedAndInvalidatesTheSession",
+        "resultEvidence": "2026-11-27: 未認証APIが401 UNAUTHENTICATEDになること、ログイン後に利用者が削除された場合はセッションを破棄して401になることを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/28",
+      "fields": {
+        "id": "LOGIN-TC-029",
+        "title": "認証監視でユーザーIDまたはロールの変更を検知した場合は画面を破棄する",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#current-user-and-session-change",
+          "docs/設計書/基本設計/画面遷移図.html#conditions-title"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F08"
+        ],
+        "testImplementationId": "未作成",
+        "resultEvidence": "未作成",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "未実行",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/29",
+      "fields": {
+        "id": "LOGIN-TC-030",
+        "title": "認証監視で同一利用者の場合は画面と入力を維持する",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#current-user-and-session-change"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F08"
+        ],
+        "testImplementationId": "未作成",
+        "resultEvidence": "未作成",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "未実行",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/30",
+      "fields": {
+        "id": "LOGIN-TC-031",
+        "title": "レスポンスとログに秘密情報を出さない",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/非機能要件.md#webセキュリティ",
+          "docs/設計書/基本設計/非機能要件.md#ログ・監査",
+          "docs/設計書/詳細設計/例外処理・ログ方式.md"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-Q05"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/presentation/LoginControllerTest#returnsOnlyTheAuthenticatedUserContract; backend/src/test/java/com/example/ailearninglab/shared/infrastructure/logging/ApplicationEventLoggerTest#fixedEventsAndLevelsIncludeOnlySafeUserId",
+        "resultEvidence": "2026-11-27: 成功応答がuserId/userRole/userNameのみで、共通監査ログが改行・秘密値様文字列を無害化することを確認。ログ集約基盤は未確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/31",
+      "fields": {
+        "id": "LOGIN-TC-032",
+        "title": "ログインIDの前後空白は除去されず文字種違反となる",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-characters",
+          "docs/設計書/基本設計/ログイン/基本設計.html#input-errors",
+          "docs/設計書/詳細設計/ログイン/index.html#IO-102"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F02"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/LoginServiceTest#rejectsLoginIdWithWhitespaceOrUnsupportedCharacters; backend/src/test/java/com/example/ailearninglab/auth/infrastructure/UserCredentialRepositoryTest#doesNotTrimOrCaseFoldTheLoginId",
+        "resultEvidence": "2026-11-27: 前後空白付きIDがINVALID_CHARACTERSとなり、DBでもtrimされないことを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/32",
+      "fields": {
+        "id": "LOGIN-TC-033",
+        "title": "セッション期限の境界は30分ちょうどである",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/基本設計/ログイン/基本設計.html#rules-0",
+          "docs/設計書/詳細設計/ログイン/index.html#IO-105"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F05",
+          "AC-LOGIN-Q04"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/application/SessionActivityPolicyTest#expiresExactlyThirtyMinutesAfterTheLastBusinessAccess; backend/src/test/java/com/example/ailearninglab/auth/application/SessionActivityPolicyPropertyTest#aBoundaryExampleIsKeptAsAConcreteRegression; backend/src/test/java/com/example/ailearninglab/auth/infrastructure/SessionExpiryFilterTest#rejectsARequestAtExactlyThirtyMinutes",
+        "resultEvidence": "2026-11-27: 30分ちょうどで期限切れ、1ミリ秒前は有効であることを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    },
+    {
+      "pointer": "/cases/33",
+      "fields": {
+        "id": "LOGIN-TC-034",
+        "title": "ログイン成功時にセッションIDを再発行し旧セッションを引き継がない",
+        "scope": "ログイン",
+        "designSources": [
+          "docs/設計書/詳細設計/ログイン/index.html#C-108",
+          "docs/設計書/詳細設計/ログイン/index.html#IO-104"
+        ],
+        "acceptanceIds": [
+          "AC-LOGIN-F06"
+        ],
+        "testImplementationId": "backend/src/test/java/com/example/ailearninglab/auth/infrastructure/LoginSessionRegistrarTest#rotatesTheSessionAndStoresOnlyTheApprovedAuthenticationState",
+        "resultEvidence": "2026-11-27: セッションID再発行と旧属性の非引き継ぎを確認。",
+        "agreement": "合意済み（検証目的・2026-11-26）",
+        "execution": "実行済み",
+        "verdict": "未判定",
+        "selectionStatus": "選定"
+      },
+      "missingFields": [],
+      "excludedFields": []
+    }
+  ]
+}

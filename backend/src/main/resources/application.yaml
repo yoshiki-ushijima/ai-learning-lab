@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: ai-learning-lab-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  sql:
+    init:
+      mode: never
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+
+server:
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: ALSESSION
+        http-only: true
+        secure: ${APP_AUTH_SECURE_COOKIE:false}
+        same-site: lax
+        path: /
+
+app:
+  auth:
+    secure-cookie: ${APP_AUTH_SECURE_COOKIE:false}

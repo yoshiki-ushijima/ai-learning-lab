@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+  <springProperty scope="context" name="LOG_DIRECTORY" source="app.logging.directory" defaultValue="logs"/>
+  <springProperty scope="context" name="LOG_FORMAT" source="app.logging.format" defaultValue="logstash"/>
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+      <charset>UTF-8</charset>
+      <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX,Asia/Tokyo} %level %logger{60} requestId=%X{requestId} %kvp %msg%n</pattern>
+    </encoder>
+  </appender>
+  <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${LOG_DIRECTORY}/application.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_DIRECTORY}/application.%d{yyyy-MM-dd,Asia/Tokyo}.log.gz</fileNamePattern>
+      <maxHistory>7</maxHistory>
+      <cleanHistoryOnStart>true</cleanHistoryOnStart>
+    </rollingPolicy>
+    <encoder class="org.springframework.boot.logging.logback.StructuredLogEncoder">
+      <charset>UTF-8</charset>
+      <format>${LOG_FORMAT}</format>
+    </encoder>
+  </appender>
+  <logger name="org.hibernate.SQL" level="OFF"/>
+  <logger name="org.hibernate.orm.jdbc.bind" level="OFF"/>
+  <logger name="org.springframework.jdbc.core" level="OFF"/>
+  <logger name="org.hibernate.engine.jdbc.spi.SqlExceptionHelper" level="OFF"/>
+  <root level="INFO"><appender-ref ref="CONSOLE"/><appender-ref ref="FILE"/></root>
+</configuration>

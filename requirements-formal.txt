@@ -1,0 +1,5 @@
+# S-001 login formal verification toolchain.
+# Python 3.12 is provided by the development environment; keep this file
+# compatible with a future dependency analysis of the formal package.
+z3-solver==5.0.0.0
+PyYAML==6.0.3

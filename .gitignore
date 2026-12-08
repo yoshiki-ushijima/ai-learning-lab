@@ -15,6 +15,23 @@ secrets.json
 /secrets/
 /.credentials/
 
+# Build outputs
+**/target/
+**/logs/
+**/node_modules/
+**/dist/
+**/coverage/
+**/reports/mutation/
+**/playwright-report/
+**/test-results/
+**/blob-report/
+**/.stryker-tmp/
+
+# Python caches and local formal-verification environment
+**/__pycache__/
+**/*.pyc
+/.venv-formal/
+
 # Operating system files
 .DS_Store
 Thumbs.db

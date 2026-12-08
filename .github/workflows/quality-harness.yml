@@ -1,0 +1,237 @@
+name: Deterministic quality harness
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - name: Run JUnit tests and collect JaCoCo data
+        shell: pwsh
+        run: ./scripts/test-backend.ps1
+      - name: Upload JUnit and JaCoCo reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-reports
+          path: |
+            backend/target/surefire-reports/
+            backend/target/site/jacoco/
+          if-no-files-found: warn
+
+  backend-static-analysis:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - name: Check Java formatting
+        shell: pwsh
+        run: ./scripts/test-backend.ps1 spotless:check
+      - name: Run PMD
+        shell: pwsh
+        run: ./scripts/test-backend.ps1 test-compile pmd:check
+      - name: Run SpotBugs
+        shell: pwsh
+        run: ./scripts/test-backend.ps1 compile spotbugs:check
+      - name: Upload static analysis reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-static-analysis-reports
+          path: |
+            backend/target/pmd.xml
+            backend/target/pmd.html
+            backend/target/spotbugsXml.xml
+            backend/target/spotbugs.html
+          if-no-files-found: warn
+
+  backend-database-tests:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - name: Set up PostgreSQL
+        uses: ikalnytskyi/action-setup-postgres@c4dda34aae1c821e3a771b68b73b13af3198a7ee # v8
+        with:
+          username: postgres
+          password: postgres
+          port: 5432
+          postgres-version: '18'
+      - name: Run database-backed integration tests against temporary PostgreSQL
+        shell: pwsh
+        env:
+          POSTGRES_BIN: 'C:\Program Files\PostgreSQL\18\bin'
+        run: ./scripts/test-db-access.ps1
+      - name: Upload database test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-database-test-report
+          path: backend/target/surefire-reports/
+          if-no-files-found: warn
+
+  frontend-tests:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Check TypeScript types
+        run: npm run typecheck
+      - name: Run deterministic unit and property tests
+        run: npm test
+      - name: Collect V8 coverage
+        run: npm run test:coverage
+      - name: Build frontend
+        run: npm run build
+      - name: Upload frontend coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-coverage
+          path: frontend/coverage/
+          if-no-files-found: warn
+
+  frontend-static-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run ESLint
+        run: npm run lint
+      - name: Check Prettier formatting
+        run: npm run format:check
+
+  frontend-e2e:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium
+      - name: Run browser tests
+        run: npm run e2e
+      - name: Upload browser test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-reports
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: warn
+
+  frontend-mutation:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run Stryker mutation tests
+        run: npm run test:mutation
+      - name: Upload mutation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-mutation-report
+          path: frontend/reports/mutation/
+          if-no-files-found: warn
+
+  test-trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+      - name: Verify test plan and case traceability
+        run: npm run verify:trace
+
+  formal-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - name: Install pinned Z3
+        run: python -m pip install --disable-pip-version-check -r requirements-formal.txt
+      - name: Test the formal verification tooling
+        run: python -m unittest formal.login.test_checks formal.test_workflow -v
+      - name: Run Z3 checks and write evidence
+        run: python scripts/verify-login-formal.py
+      - name: Upload formal verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: formal-verification-evidence
+          path: docs/設計書/テスト設計/ログイン/形式モデル検査/formal-verification.json
+          if-no-files-found: warn

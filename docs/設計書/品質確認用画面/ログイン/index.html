@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S-001 ログイン画面 | 品質確認用画面</title>
+  <style>
+    :root{color-scheme:light;--ink:#1d3043;--muted:#52687c;--line:#d9e4ec;--blue:#145e99;--bg:#f4f7fa}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--blue)}a:focus-visible{outline:3px solid #e1a02c;outline-offset:3px}main{max-width:1100px;margin:0 auto;padding:36px 24px 72px}.crumb{font-size:.9rem;color:var(--muted)}h1{margin:20px 0 8px;font-size:clamp(2rem,4vw,2.7rem);line-height:1.2}h2{margin:0 0 14px;font-size:1.35rem}h3{margin:0;font-size:1rem}.lead{max-width:76ch;margin:0;color:var(--muted)}.ids{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}.ids span{padding:3px 10px;border-radius:99px;background:#e7eff7;color:#31526d;font-size:.85rem}.panel{margin-top:24px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px}.panel p{margin:8px 0}.primary{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:7px;background:#145e99;color:#fff;text-decoration:none;font-weight:700}.primary:hover{background:#0d4c7d}.muted{color:var(--muted);font-size:.92rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}.item{padding:16px;border:1px solid var(--line);border-radius:8px}.item p{font-size:.9rem;color:var(--muted)}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:16px}figure{margin:0;padding:12px;border:1px solid var(--line);border-radius:8px}figure img{display:block;width:100%;height:180px;object-fit:contain;object-position:top;background:#f4f7fa}figcaption{margin-top:8px;font-size:.9rem}ul{padding-left:1.4em}li+li{margin-top:8px}dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0;overflow-wrap:anywhere}.grid>*{min-width:0}@media(max-width:600px){main{padding:24px 16px 48px}.panel{padding:18px}}
+  </style>
+</head>
+<body><main>
+  <nav class="crumb"><a href="../index.html">品質確認用画面</a> / S-001 ログイン画面</nav>
+  <h1>S-001 ログイン画面</h1>
+  <p class="lead">設計・確認ケース・実行記録・画像をたどるための資料です。記録された事実を示し、品質の総合評価や承認可否は示しません。</p>
+  <div class="ids"><span>US-001</span><span>F-001</span><span>S-001</span></div>
+  <p class="muted">資料収集日：2026年12月4日</p>
+  <section class="panel" aria-labelledby="facts">
+    <h2 id="facts">機械収集したケースと検証記録</h2>
+    <p>ケースのID、設計・受け入れ条件の参照、テスト識別子、証跡欄、合意・実行・判定の記録を正本から取得します。</p>
+    <a class="primary" href="facts.html">収集結果を開く</a> — 2026-12-03にcases.jsonから限定属性を収集。ケースの前提・入力・期待値は自動転記していない
+    <p class="muted">前提・入力・期待値は自動転記していません。必要に応じてケース正本を参照してください。</p>
+  </section>
+  <section class="panel" aria-labelledby="coverage">
+    <h2 id="coverage">カバレッジ結果</h2>
+    <div class="grid"><div class="item"><h3><a href="../../../../frontend/coverage/index.html">フロントエンドの詳細表示</a> — 2026-11-27生成のローカル成果物。frontend/src全体の行カバレッジは194/197（98.47%）</h3><p><a href="../../../../frontend/coverage/src/features/auth/presentation/login-page.ts.html">画面実装の詳細表示</a>、<a href="../../../../frontend/coverage/coverage-summary.json">フロントエンド集計データ</a> — 画面単独ではなくfrontend/src全体の集計</p></div>
+<div class="item"><h3><a href="../../../../backend/target/site/jacoco/index.html">バックエンドの詳細表示</a> — 2026-11-27生成。com.example.ailearninglab.authの行カバレッジは224/244（91.80%）。UserCredentialRepositoryを除く値は97.81%</h3></div></div>
+    <p class="muted">ローカル生成物は更新・削除される場合があります。</p>
+  </section>
+  <section class="panel" aria-labelledby="sources">
+    <h2 id="sources">設計と確認ケース</h2>
+    <div class="grid"><div class="item"><h3><a href="../../%E5%9F%BA%E6%9C%AC%E8%A8%AD%E8%A8%88/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/%E5%9F%BA%E6%9C%AC%E8%A8%AD%E8%A8%88.html#screen-login">基本設計</a> — S-001の画面仕様・モック・共通表示ルール</h3></div>
+<div class="item"><h3><a href="../../%E8%A9%B3%E7%B4%B0%E8%A8%AD%E8%A8%88/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/index.html">詳細設計</a> — S-001の詳細設計（2026-11-27時点）</h3><p><a href="../../../../frontend/index.html">画面プレビュー・操作設計</a> — 実装済み画面の入口。表示にはViteの起動が必要で、独立したプレビューHTMLではない</p></div>
+<div class="item"><h3><a href="../../%E8%A9%B3%E7%B4%B0%E8%A8%AD%E8%A8%88/%E5%8F%97%E3%81%91%E5%85%A5%E3%82%8C%E6%9D%A1%E4%BB%B6.md">受け入れ条件</a> — AC-LOGIN-F01〜F08、S01〜S06、Q01〜Q05</h3></div>
+<div class="item"><h3><a href="../../%E3%83%86%E3%82%B9%E3%83%88%E8%A8%AD%E8%A8%88/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/index.html">確認ケース</a> — 確認ケース34件（第4版）</h3><p><a href="../../%E3%83%86%E3%82%B9%E3%83%88%E8%A8%AD%E8%A8%88/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/cases.json">確認ケースの管理正本</a> — ケースの管理正本</p></div></div>
+  </section>
+  <section class="panel" aria-labelledby="mutation-results">
+    <h2 id="mutation-results">変異テストの結果</h2>
+    <p>検出・生存・未被覆・実行異常を分けて示します。未記録は0件と扱いません。実行時点と対象は各出典を確認してください。</p>
+    <div class="grid"><div class="item"><h3>フロントエンド</h3><dl><dt>対象範囲</dt><dd>frontend/stryker.config.mjsで指定した6ファイル（認証・アプリ入口・共通API）</dd><dt>出典の記録日時</dt><dd>未記録</dd><dt>作業</dt><dd>未記録</dd><dt>ツール</dt><dd>Stryker</dd><dt>変異総数</dt><dd>431</dd><dt>検出</dt><dd>320</dd><dt>生存</dt><dd>70</dd><dt>未被覆</dt><dd>7</dd><dt>タイムアウト</dt><dd>34</dd><dt>コンパイルエラー</dt><dd>0</dd><dt>実行エラー</dt><dd>0</dd><dt>補足・制約</dt><dd>Stryker生レポート。画面単独の測定ではなく、実行日時と作業IDは未記録。タイムアウトは未殺傷として区別する。</dd><dt>出典</dt><dd><a href="../../../../frontend/reports/mutation/mutation.json">結果の管理正本JSON</a></dd></dl></div>
+<div class="item"><h3>バックエンド</h3><dl><dt>対象範囲</dt><dd>backend/src/main/java/com/example/ailearninglab/auth 配下の14クラス（19 mutation test units）</dd><dt>出典の記録日時</dt><dd>2026-12-03T07:22:55+09:00</dd><dt>作業</dt><dd>LOG-0042</dd><dt>ツール</dt><dd>PIT</dd><dt>変異総数</dt><dd>129</dd><dt>検出</dt><dd>112</dd><dt>生存</dt><dd>14</dd><dt>未被覆</dt><dd>3</dd><dt>タイムアウト</dt><dd>0</dd><dt>エラー</dt><dd>0</dd><dt>補足・制約</dt><dd>PIT 1.30.1を2026-12-03に実行。認証パッケージの14クラス・33テストクラスが対象。変異129、検出112、生存14、未被覆3、タイムアウト0、エラー0。スコアは独自算出しない。</dd><dt>出典</dt><dd><a href="test-results/pit-review.json">結果の管理正本JSON</a></dd></dl></div></div>
+  </section>
+  <section class="panel" aria-labelledby="property-results">
+    <h2 id="property-results">プロパティベーステストの結果</h2>
+    <p>さまざまな入力・操作でも守られるべきルールの検証記録です。テスト数と生成試行数を区別し、全入力の網羅や画面全体の合格を示すものではありません。</p>
+    <div class="grid"><div class="item"><h3>フロントエンド</h3><dl><dt>対象範囲</dt><dd>frontend/tests/login-api.property.test.tsの3プロパティ（各200例）</dd><dt>出典の記録日時</dt><dd>2026-12-03T07:19:56.420+09:00</dd><dt>作業</dt><dd>LOG-0042</dd><dt>ツール</dt><dd>fast-check 4.11.0 / Vitest 5.1.1</dd><dt>出典の実行結果</dt><dd>成功</dd><dt>確認観点</dt><dd>TP-LOGIN-005、VP-PROP、LOGIN-TC-022</dd><dt>プロパティテスト数</dt><dd>3</dd><dt>生成試行数（1実行）</dt><dd>200</dd><dt>seed</dt><dd>20261122</dd><dt>別seed</dt><dd>未記録</dd><dt>別seedの失敗数</dt><dd>未記録</dd><dt>補足・制約</dt><dd>fast-check 4.11.0 / Vitest 5.1.1。2026-12-03に実行し3件成功。seed 20261122、別seedは未実施。3件のうちケース正本に紐づくのはTC-022のみ。</dd><dt>観点・守られるべきルール</dt><dd><a href="../../%E3%83%86%E3%82%B9%E3%83%88%E8%A8%AD%E8%A8%88/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/test-plan.json">観点・守られるべきルール</a></dd><dt>実行・再現手順</dt><dd><a href="../../../%E9%96%8B%E7%99%BA/%E3%83%86%E3%82%B9%E3%83%88%E5%AE%9F%E8%A1%8C.md">実行・再現手順</a></dd><dt>出典</dt><dd><a href="test-results/property-frontend.json">結果の管理正本JSON</a></dd></dl></div>
+<div class="item"><h3>バックエンド</h3><dl><dt>対象範囲</dt><dd>QuickTheoriesの3クラス（プロパティ8件、境界の具体例1件）</dd><dt>出典の記録日時</dt><dd>2026-12-03T07:23:57+09:00</dd><dt>作業</dt><dd>LOG-0042</dd><dt>ツール</dt><dd>JUnit 5 / QuickTheories 0.26</dd><dt>出典の実行結果</dt><dd>成功</dd><dt>確認観点</dt><dd>TP-LOGIN-010、VP-PROP、LOGIN-TC-002、LOGIN-TC-003、LOGIN-TC-004、LOGIN-TC-007、LOGIN-TC-033</dd><dt>プロパティテスト数</dt><dd>8</dd><dt>生成試行数（1実行）</dt><dd>200</dd><dt>seed</dt><dd>20261122</dd><dt>別seed</dt><dd>未記録</dd><dt>別seedの失敗数</dt><dd>未記録</dd><dt>補足・制約</dt><dd>JUnit 5 / QuickTheories 0.26。2026-12-03に9件を実行し9件成功。プロパティ8件のうち7件は200例、1件は100例。seed 20261122、別seedは未実施。ApiErrorとSessionActivityPolicyのプロパティはケース正本に未紐づけ。</dd><dt>観点・守られるべきルール</dt><dd><a href="../../%E3%83%86%E3%82%B9%E3%83%88%E8%A8%AD%E8%A8%88/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/test-plan.json">観点・守られるべきルール</a></dd><dt>実行・再現手順</dt><dd><a href="../../../%E9%96%8B%E7%99%BA/%E3%83%86%E3%82%B9%E3%83%88%E5%AE%9F%E8%A1%8C.md">実行・再現手順</a></dd><dt>出典</dt><dd><a href="test-results/property-backend.json">結果の管理正本JSON</a></dd></dl></div></div>
+  </section>
+  <section class="panel" aria-labelledby="records">
+    <h2 id="records">実行・レビューの記録</h2>
+    <!-- quality-metrics:start --><div class="metrics"><h3>件数・規模</h3><ul><li>フロントエンドのテストケース数：未確認</li><li>バックエンドのテストケース数：未確認</li><li>指摘対応件数：未確認</li><li>フロントエンドのソースSTEP：未確認</li><li>バックエンドのソースSTEP：未確認</li></ul></div><!-- quality-metrics:end -->
+    <ul><li><a href="../../%E3%83%86%E3%82%B9%E3%83%88%E8%A8%AD%E8%A8%88/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/cases.json">ケース別の確認記録</a> — 34件中32件が実行済み、TC-029/030が未実行。全件が判定未判定で、実行状態とresultEvidenceをケース正本に記録</li>
+<li><a href="../../../../frontend/reports/mutation/mutation.json">変異テストの記録</a> — フロントエンドはStryker生レポート（総数431、検出320、生存70、未被覆7、タイムアウト34）。バックエンドはPIT（総数129、検出112、生存14、未被覆3、タイムアウト0、エラー0、2026-12-03実行）で、別々の出典</li>
+<li><a href="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0.csv">レビュー対応の記録</a> — 独立レビュー（限定5ファイル）と指摘3点の修正はLOG-0015・LOG-0019・LOG-0030。製品試験は未実施。形式検証はZ3 5.0.0で57/57件が期待結果（unsat 12、sat 45、unknown 0）。対象は入力検査・セッション期限・延長契約だけで、DB・BCrypt・HTTP・画面・同時実行・UTF-8バイト長はモデル外。証跡はdocs/設計書/テスト設計/ログイン/形式モデル検査/formal-verification.json</li>
+<li><a href="../../../%E6%8C%87%E6%91%98%E4%B8%80%E8%A6%A7/%E6%8C%87%E6%91%98%E4%B8%80%E8%A6%A7.csv">指摘一覧</a> — ISSUE-0014（変異未達・未対応）、ISSUE-0015〜0017（レビュー指摘・解決）を含む</li></ul>
+  </section>
+  <section class="panel" aria-labelledby="screens">
+    <h2 id="screens">画面画像の記録</h2>
+    <div class="shots"><figure><a href="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E8%A8%BC%E8%B7%A1/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/S-001-initial-1280.png"><img src="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E8%A8%BC%E8%B7%A1/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/S-001-initial-1280.png" alt="初期表示（1280px）" loading="lazy"></a><figcaption>初期表示（1280px）<br>記録日：2026年11月27日</figcaption></figure>
+<figure><a href="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E8%A8%BC%E8%B7%A1/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/S-001-initial-390.png"><img src="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E8%A8%BC%E8%B7%A1/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/S-001-initial-390.png" alt="初期表示（390px）" loading="lazy"></a><figcaption>初期表示（390px）<br>記録日：2026年11月27日</figcaption></figure>
+<figure><a href="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E8%A8%BC%E8%B7%A1/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/S-001-responsive-360.png"><img src="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E8%A8%BC%E8%B7%A1/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/S-001-responsive-360.png" alt="レスポンシブ表示（360px）" loading="lazy"></a><figcaption>レスポンシブ表示（360px）<br>記録日：2026年11月27日</figcaption></figure>
+<figure><a href="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E8%A8%BC%E8%B7%A1/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/S-001-responsive-768.png"><img src="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E8%A8%BC%E8%B7%A1/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/S-001-responsive-768.png" alt="レスポンシブ表示（768px）" loading="lazy"></a><figcaption>レスポンシブ表示（768px）<br>記録日：2026年11月27日</figcaption></figure>
+<figure><a href="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E8%A8%BC%E8%B7%A1/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/S-001-keyboard-focus-1280.png"><img src="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E8%A8%BC%E8%B7%A1/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/S-001-keyboard-focus-1280.png" alt="キーボードフォーカス（1280px）" loading="lazy"></a><figcaption>キーボードフォーカス（1280px）<br>記録日：2026年11月27日</figcaption></figure>
+<figure><a href="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E8%A8%BC%E8%B7%A1/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/S-001-field-error-1280.png"><img src="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E8%A8%BC%E8%B7%A1/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/S-001-field-error-1280.png" alt="ログインID入力エラー（1280px）" loading="lazy"></a><figcaption>ログインID入力エラー（1280px）<br>記録日：2026年11月27日</figcaption></figure>
+<figure><a href="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E8%A8%BC%E8%B7%A1/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/S-001-auth-error-1280.png"><img src="../../../%E4%BD%9C%E6%A5%AD%E3%83%AD%E3%82%B0/%E8%A8%BC%E8%B7%A1/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3/S-001-auth-error-1280.png" alt="認証失敗（1280px）" loading="lazy"></a><figcaption>認証失敗（1280px）<br>記録日：2026年11月27日</figcaption></figure></div>
+  </section>
+  <section class="panel" aria-labelledby="open-items">
+    <h2 id="open-items">未収集・確認が必要な事項</h2>
+    <ul><li>34件の確認ケースはすべて判定「未判定」。人が判定した結果はまだ記録されていない。</li>
+<li>TC-029とTC-030は未実行（Q-006の画面遷移時監視が単一画面構成では未実装）。AC-LOGIN-F08の実行済み確認はない。</li>
+<li>AC-LOGIN-Q01〜Q03は横断的な品質ゲートで、個別ケースへの割当対象外。metricsとSTEPは未確認。</li>
+<li>ISSUE-0014（変異テスト未達）は未対応。Strykerの総合スコアは82.13%、タイムアウトを未殺傷とすると320/424（75.47%）で、目標90%に達していない。</li>
+<li>独立レビューは限定5ファイルで実施され、重大な指摘はない。製品試験と本番承認は未実施。</li>
+<li>画面プレビューの独立HTMLは未作成。画面画像は2026-11-27の証跡で、現在の再実行結果ではない。</li>
+<li>バックエンドPITは認証パッケージ14クラス・33テストクラスのみ。認証外の共通クラスとフロントエンドは対象外で、スコアは算出していない。</li>
+<li>プロパティテストはフロントエンド3件、バックエンド8件（ほかに境界の具体例1件）。フロントエンド2件とバックエンドのSessionActivityPolicy・ApiErrorはケース正本に未紐づけ。固定seedの1回実行のみで、別seed・最小反例の再実行は未記録。</li>
+<li>形式検証はZ3 5.0.0で57/57件が期待結果（unsat 12、sat 45、unknown 0）。対象は入力検査・セッション期限・延長契約だけで、DB・BCrypt・HTTP・画面・同時実行・UTF-8バイト長はモデル外。証跡はdocs/設計書/テスト設計/ログイン/形式モデル検査/formal-verification.json。</li></ul>
+  </section>
+</main></body>
+</html>

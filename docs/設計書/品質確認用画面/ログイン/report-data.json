@@ -1,0 +1,156 @@
+{
+  "screenName": "S-001 ログイン画面",
+  "identifiers": [
+    "US-001",
+    "F-001",
+    "S-001"
+  ],
+  "collectedDate": "2026-12-04",
+  "navigation": "docs/設計書/品質確認用画面/index.html",
+  "facts": {
+    "path": "docs/設計書/品質確認用画面/ログイン/facts.html",
+    "note": "2026-12-03にcases.jsonから限定属性を収集。ケースの前提・入力・期待値は自動転記していない"
+  },
+  "metrics": null,
+  "coverage": {
+    "frontend": {
+      "path": "frontend/coverage/index.html",
+      "note": "2026-11-27生成のローカル成果物。frontend/src全体の行カバレッジは194/197（98.47%）"
+    },
+    "frontendScreen": "frontend/coverage/src/features/auth/presentation/login-page.ts.html",
+    "frontendSummary": {
+      "path": "frontend/coverage/coverage-summary.json",
+      "note": "画面単独ではなくfrontend/src全体の集計"
+    },
+    "backend": {
+      "path": "backend/target/site/jacoco/index.html",
+      "note": "2026-11-27生成。com.example.ailearninglab.authの行カバレッジは224/244（91.80%）。UserCredentialRepositoryを除く値は97.81%"
+    }
+  },
+  "design": {
+    "basic": {
+      "path": "docs/設計書/基本設計/ログイン/基本設計.html#screen-login",
+      "note": "S-001の画面仕様・モック・共通表示ルール"
+    },
+    "detail": {
+      "path": "docs/設計書/詳細設計/ログイン/index.html",
+      "note": "S-001の詳細設計（2026-11-27時点）"
+    },
+    "preview": {
+      "path": "frontend/index.html",
+      "note": "実装済み画面の入口。表示にはViteの起動が必要で、独立したプレビューHTMLではない"
+    },
+    "acceptance": {
+      "path": "docs/設計書/詳細設計/受け入れ条件.md",
+      "note": "AC-LOGIN-F01〜F08、S01〜S06、Q01〜Q05"
+    },
+    "cases": {
+      "path": "docs/設計書/テスト設計/ログイン/index.html",
+      "note": "確認ケース34件（第4版）"
+    },
+    "casesSource": {
+      "path": "docs/設計書/テスト設計/ログイン/cases.json",
+      "note": "ケースの管理正本"
+    }
+  },
+  "records": {
+    "cases": {
+      "path": "docs/設計書/テスト設計/ログイン/cases.json",
+      "note": "34件中32件が実行済み、TC-029/030が未実行。全件が判定未判定で、実行状態とresultEvidenceをケース正本に記録"
+    },
+    "mutation": {
+      "path": "frontend/reports/mutation/mutation.json",
+      "note": "フロントエンドはStryker生レポート（総数431、検出320、生存70、未被覆7、タイムアウト34）。バックエンドはPIT（総数129、検出112、生存14、未被覆3、タイムアウト0、エラー0、2026-12-03実行）で、別々の出典"
+    },
+    "review": {
+      "path": "docs/作業ログ/作業ログ.csv",
+      "note": "独立レビュー（限定5ファイル）と指摘3点の修正はLOG-0015・LOG-0019・LOG-0030。製品試験は未実施。形式検証はZ3 5.0.0で57/57件が期待結果（unsat 12、sat 45、unknown 0）。対象は入力検査・セッション期限・延長契約だけで、DB・BCrypt・HTTP・画面・同時実行・UTF-8バイト長はモデル外。証跡はdocs/設計書/テスト設計/ログイン/形式モデル検査/formal-verification.json"
+    },
+    "issues": {
+      "path": "docs/指摘一覧/指摘一覧.csv",
+      "note": "ISSUE-0014（変異未達・未対応）、ISSUE-0015〜0017（レビュー指摘・解決）を含む"
+    }
+  },
+  "images": [
+    {
+      "path": "docs/作業ログ/証跡/ログイン/S-001-initial-1280.png",
+      "label": "初期表示（1280px）",
+      "recordedDate": "2026-11-27"
+    },
+    {
+      "path": "docs/作業ログ/証跡/ログイン/S-001-initial-390.png",
+      "label": "初期表示（390px）",
+      "recordedDate": "2026-11-27"
+    },
+    {
+      "path": "docs/作業ログ/証跡/ログイン/S-001-responsive-360.png",
+      "label": "レスポンシブ表示（360px）",
+      "recordedDate": "2026-11-27"
+    },
+    {
+      "path": "docs/作業ログ/証跡/ログイン/S-001-responsive-768.png",
+      "label": "レスポンシブ表示（768px）",
+      "recordedDate": "2026-11-27"
+    },
+    {
+      "path": "docs/作業ログ/証跡/ログイン/S-001-keyboard-focus-1280.png",
+      "label": "キーボードフォーカス（1280px）",
+      "recordedDate": "2026-11-27"
+    },
+    {
+      "path": "docs/作業ログ/証跡/ログイン/S-001-field-error-1280.png",
+      "label": "ログインID入力エラー（1280px）",
+      "recordedDate": "2026-11-27"
+    },
+    {
+      "path": "docs/作業ログ/証跡/ログイン/S-001-auth-error-1280.png",
+      "label": "認証失敗（1280px）",
+      "recordedDate": "2026-11-27"
+    }
+  ],
+  "openItems": [
+    "34件の確認ケースはすべて判定「未判定」。人が判定した結果はまだ記録されていない。",
+    "TC-029とTC-030は未実行（Q-006の画面遷移時監視が単一画面構成では未実装）。AC-LOGIN-F08の実行済み確認はない。",
+    "AC-LOGIN-Q01〜Q03は横断的な品質ゲートで、個別ケースへの割当対象外。metricsとSTEPは未確認。",
+    "ISSUE-0014（変異テスト未達）は未対応。Strykerの総合スコアは82.13%、タイムアウトを未殺傷とすると320/424（75.47%）で、目標90%に達していない。",
+    "独立レビューは限定5ファイルで実施され、重大な指摘はない。製品試験と本番承認は未実施。",
+    "画面プレビューの独立HTMLは未作成。画面画像は2026-11-27の証跡で、現在の再実行結果ではない。",
+    "バックエンドPITは認証パッケージ14クラス・33テストクラスのみ。認証外の共通クラスとフロントエンドは対象外で、スコアは算出していない。",
+    "プロパティテストはフロントエンド3件、バックエンド8件（ほかに境界の具体例1件）。フロントエンド2件とバックエンドのSessionActivityPolicy・ApiErrorはケース正本に未紐づけ。固定seedの1回実行のみで、別seed・最小反例の再実行は未記録。",
+    "形式検証はZ3 5.0.0で57/57件が期待結果（unsat 12、sat 45、unknown 0）。対象は入力検査・セッション期限・延長契約だけで、DB・BCrypt・HTTP・画面・同時実行・UTF-8バイト長はモデル外。証跡はdocs/設計書/テスト設計/ログイン/形式モデル検査/formal-verification.json。"
+  ],
+  "testResults": {
+    "mutation": {
+      "frontend": {
+        "path": "frontend/reports/mutation/mutation.json",
+        "format": "stryker-raw",
+        "scope": "frontend/stryker.config.mjsで指定した6ファイル（認証・アプリ入口・共通API）",
+        "note": "Stryker生レポート。画面単独の測定ではなく、実行日時と作業IDは未記録。タイムアウトは未殺傷として区別する。"
+      },
+      "backend": {
+        "path": "docs/設計書/品質確認用画面/ログイン/test-results/pit-review.json",
+        "format": "pit-review",
+        "scope": "backend/src/main/java/com/example/ailearninglab/auth 配下の14クラス（19 mutation test units）",
+        "note": "PIT 1.30.1を2026-12-03に実行。認証パッケージの14クラス・33テストクラスが対象。変異129、検出112、生存14、未被覆3、タイムアウト0、エラー0。スコアは独自算出しない。"
+      }
+    },
+    "property": {
+      "frontend": {
+        "path": "docs/設計書/品質確認用画面/ログイン/test-results/property-frontend.json",
+        "format": "property-verification",
+        "scope": "frontend/tests/login-api.property.test.tsの3プロパティ（各200例）",
+        "note": "fast-check 4.11.0 / Vitest 5.1.1。2026-12-03に実行し3件成功。seed 20261122、別seedは未実施。3件のうちケース正本に紐づくのはTC-022のみ。",
+        "plan": "docs/設計書/テスト設計/ログイン/test-plan.json",
+        "instructions": "docs/開発/テスト実行.md"
+      },
+      "backend": {
+        "path": "docs/設計書/品質確認用画面/ログイン/test-results/property-backend.json",
+        "format": "property-verification",
+        "scope": "QuickTheoriesの3クラス（プロパティ8件、境界の具体例1件）",
+        "note": "JUnit 5 / QuickTheories 0.26。2026-12-03に9件を実行し9件成功。プロパティ8件のうち7件は200例、1件は100例。seed 20261122、別seedは未実施。ApiErrorとSessionActivityPolicyのプロパティはケース正本に未紐づけ。",
+        "plan": "docs/設計書/テスト設計/ログイン/test-plan.json",
+        "instructions": "docs/開発/テスト実行.md"
+      }
+    }
+  }
+}

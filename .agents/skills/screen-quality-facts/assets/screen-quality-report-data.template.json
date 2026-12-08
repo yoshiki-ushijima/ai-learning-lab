@@ -1,0 +1,40 @@
+{
+  "screenName": "",
+  "identifiers": [],
+  "collectedDate": "",
+  "navigation": null,
+  "facts": null,
+  "metrics": null,
+  "coverage": {
+    "frontend": null,
+    "frontendScreen": null,
+    "frontendSummary": null,
+    "backend": null
+  },
+  "design": {
+    "basic": null,
+    "detail": null,
+    "preview": null,
+    "acceptance": null,
+    "cases": null,
+    "casesSource": null
+  },
+  "records": {
+    "cases": null,
+    "mutation": null,
+    "review": null,
+    "issues": null
+  },
+  "images": [],
+  "openItems": [],
+  "testResults": {
+    "mutation": {
+      "frontend": null,
+      "backend": null
+    },
+    "property": {
+      "frontend": null,
+      "backend": null
+    }
+  }
+}

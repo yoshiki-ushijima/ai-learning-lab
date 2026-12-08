@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}} | 品質確認用画面</title>
+  <style>
+    :root{color-scheme:light;--ink:#1d3043;--muted:#52687c;--line:#d9e4ec;--blue:#145e99;--bg:#f4f7fa}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--blue)}a:focus-visible{outline:3px solid #e1a02c;outline-offset:3px}main{max-width:1100px;margin:0 auto;padding:36px 24px 72px}.crumb{font-size:.9rem;color:var(--muted)}h1{margin:20px 0 8px;font-size:clamp(2rem,4vw,2.7rem);line-height:1.2}h2{margin:0 0 14px;font-size:1.35rem}h3{margin:0;font-size:1rem}.lead{max-width:76ch;margin:0;color:var(--muted)}.ids{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}.ids span{padding:3px 10px;border-radius:99px;background:#e7eff7;color:#31526d;font-size:.85rem}.panel{margin-top:24px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px}.panel p{margin:8px 0}.primary{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:7px;background:#145e99;color:#fff;text-decoration:none;font-weight:700}.primary:hover{background:#0d4c7d}.muted{color:var(--muted);font-size:.92rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}.item{padding:16px;border:1px solid var(--line);border-radius:8px}.item p{font-size:.9rem;color:var(--muted)}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:16px}figure{margin:0;padding:12px;border:1px solid var(--line);border-radius:8px}figure img{display:block;width:100%;height:180px;object-fit:contain;object-position:top;background:#f4f7fa}figcaption{margin-top:8px;font-size:.9rem}ul{padding-left:1.4em}li+li{margin-top:8px}dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0;overflow-wrap:anywhere}.grid>*{min-width:0}@media(max-width:600px){main{padding:24px 16px 48px}.panel{padding:18px}}
+  </style>
+</head>
+<body><main>
+  <nav class="crumb">{{NAV}} / {{NAME}}</nav>
+  <h1>{{TITLE}}</h1>
+  <p class="lead">設計・確認ケース・実行記録・画像をたどるための資料です。記録された事実を示し、品質の総合評価や承認可否は示しません。</p>
+  <div class="ids">{{IDENTIFIERS}}</div>
+  <p class="muted">資料収集日：{{DATE}}</p>
+  <section class="panel" aria-labelledby="facts">
+    <h2 id="facts">機械収集したケースと検証記録</h2>
+    <p>ケースのID、設計・受け入れ条件の参照、テスト識別子、証跡欄、合意・実行・判定の記録を正本から取得します。</p>
+    {{FACTS}}
+    <p class="muted">前提・入力・期待値は自動転記していません。必要に応じてケース正本を参照してください。</p>
+  </section>
+  <section class="panel" aria-labelledby="coverage">
+    <h2 id="coverage">カバレッジ結果</h2>
+    <div class="grid">{{COVERAGE}}</div>
+    <p class="muted">ローカル生成物は更新・削除される場合があります。</p>
+  </section>
+  <section class="panel" aria-labelledby="sources">
+    <h2 id="sources">設計と確認ケース</h2>
+    <div class="grid">{{DESIGN}}</div>
+  </section>
+  <section class="panel" aria-labelledby="mutation-results">
+    <h2 id="mutation-results">変異テストの結果</h2>
+    <p>検出・生存・未被覆・実行異常を分けて示します。未記録は0件と扱いません。実行時点と対象は各出典を確認してください。</p>
+    <div class="grid">{{MUTATION_RESULTS}}</div>
+  </section>
+  <section class="panel" aria-labelledby="property-results">
+    <h2 id="property-results">プロパティベーステストの結果</h2>
+    <p>さまざまな入力・操作でも守られるべきルールの検証記録です。テスト数と生成試行数を区別し、全入力の網羅や画面全体の合格を示すものではありません。</p>
+    <div class="grid">{{PROPERTY_RESULTS}}</div>
+  </section>
+  <section class="panel" aria-labelledby="records">
+    <h2 id="records">実行・レビューの記録</h2>
+    <!-- quality-metrics:start -->{{METRICS}}<!-- quality-metrics:end -->
+    <ul>{{RECORDS}}</ul>
+  </section>
+  <section class="panel" aria-labelledby="screens">
+    <h2 id="screens">画面画像の記録</h2>
+    <div class="shots">{{IMAGES}}</div>
+  </section>
+  <section class="panel" aria-labelledby="open-items">
+    <h2 id="open-items">未収集・確認が必要な事項</h2>
+    <ul>{{OPEN_ITEMS}}</ul>
+  </section>
+</main></body>
+</html>

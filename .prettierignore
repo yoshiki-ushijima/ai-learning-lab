@@ -1,0 +1,7 @@
+node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/reports/
+frontend/.stryker-tmp/
+playwright-report/
+test-results/

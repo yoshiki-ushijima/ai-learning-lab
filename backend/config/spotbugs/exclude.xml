@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+  <!--
+    Springが管理する共有Beanは同じインスタンスを注入する。コピーすると
+    トランザクション・Security・ログの動作を変えるため、指摘された
+    コンストラクターの保持フィールドだけを除外する。
+  -->
+  <Match>
+    <Bug pattern="EI_EXPOSE_REP2"/>
+    <Class name="com.example.ailearninglab.auth.infrastructure.SessionExpiryFilter"/>
+    <Method name="&lt;init&gt;"/>
+    <Field name="mapper"/>
+  </Match>
+  <Match>
+    <Bug pattern="EI_EXPOSE_REP2"/>
+    <Class name="com.example.ailearninglab.shared.infrastructure.logging.RequestLogFilter"/>
+    <Method name="&lt;init&gt;"/>
+    <Field name="mapper"/>
+  </Match>
+  <Match>
+    <Bug pattern="EI_EXPOSE_REP2"/>
+    <Class name="com.example.ailearninglab.shared.infrastructure.persistence.DataAccess"/>
+    <Method name="&lt;init&gt;"/>
+    <Field name="jdbc"/>
+  </Match>
+</FindBugsFilter>

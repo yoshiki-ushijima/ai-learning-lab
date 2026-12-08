@@ -1,0 +1,56 @@
+{
+  "phase": "未記入テンプレート",
+  "referencePolicy": "設計根拠から期待結果を具体化する。既存形式がある場合はそちらを優先し、ケース作成と実行・合否を区別する。",
+  "presentation": {
+    "documentTitle": "確認ケース",
+    "datasetLabels": {
+      "value": "入力値",
+      "expected": "期待結果",
+      "field": "対象項目",
+      "body": "本文",
+      "status": "HTTPステータス"
+    }
+  },
+  "commonPreconditions": [],
+  "commonExpectations": [],
+  "fixtures": [],
+  "smoke": [],
+  "viewpointCoverage": [],
+  "questions": [],
+  "cases": [
+    {
+      "id": "未入力",
+      "title": "未入力",
+      "purpose": "未入力",
+      "scope": "未入力",
+      "category": "未入力",
+      "designSources": [],
+      "acceptanceIds": [],
+      "basisClassification": "未入力",
+      "basis": "未入力",
+      "relatedIssueIds": [],
+      "viewpointIds": [],
+      "precondition": "未入力",
+      "input": "未入力",
+      "datasets": [],
+      "steps": "未入力",
+      "expectedResult": "未入力",
+      "expectedApi": "未入力",
+      "expectedDisplay": "未入力",
+      "expectedDb": "未入力",
+      "expectedEffects": "未入力",
+      "level": "未入力",
+      "verificationMethod": "未入力",
+      "requiredEvidence": "未入力",
+      "testImplementationId": "未作成",
+      "resultEvidence": "未作成",
+      "agreement": "確認待ち",
+      "execution": "未実行",
+      "verdict": "未判定",
+      "selectionStatus": "未入力",
+      "removalReason": "未入力",
+      "recheckCondition": "未入力",
+      "decisionId": "未入力"
+    }
+  ]
+}

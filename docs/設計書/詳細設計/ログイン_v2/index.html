@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>S-001 ログイン 詳細設計</title>
+  <style>
+    :root{font:16px/1.8 "Yu Gothic UI",Meiryo,sans-serif;color:#263747;background:#f3f6f8}*{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:auto;padding:24px}h1{font-size:28px}h2{font-size:21px;margin:28px 0 12px}h3{font-size:17px}a{color:#175b92}nav{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}.guide{padding:12px 16px;background:#e8f2ed;border-left:4px solid #52796b}.muted{font-size:14px;color:#5a7080}.pending{padding:12px 16px;background:#fff7e7;border-left:4px solid #b88228}.flow{padding-left:24px}.flow li{padding:5px 0}section{margin:26px 0}details{background:white;border:1px solid #d3dfe5;border-radius:7px;margin:12px 0}summary{padding:13px 16px;font-weight:bold;cursor:pointer}.content{padding:8px 16px 16px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:white;font-size:14px}th,td{padding:9px 11px;text-align:left;vertical-align:top;border:1px solid #d3dfe5}th{background:#edf3f7}code{overflow-wrap:anywhere;font-size:13px}.diagram{display:block;width:100%;min-width:680px;height:auto}svg text{font-family:"Yu Gothic UI",Meiryo,sans-serif}.box{fill:#edf5f0;stroke:#799b8d;stroke-width:2}.boundary{fill:#f3f7fc;stroke:#8aa0b7;stroke-width:2}.arrow{stroke:#52796b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}a:focus-visible,summary:focus-visible{outline:3px solid #9b601b;outline-offset:3px}[id]{scroll-margin-top:16px}@media(max-width:650px){main{padding:16px}h1{font-size:23px}table{min-width:760px}}@media print{body{background:white}main{max-width:none;padding:0}.scroll{overflow:visible}.diagram{min-width:0}table{font-size:11px}details{break-inside:avoid}a{color:inherit;text-decoration:none}}
+  </style>
+</head>
+<body><main>
+  <header>
+    <p class="muted">機能 F-001 / 画面 S-001 / ストーリー US-001</p>
+    <h1>ログイン 詳細設計</h1>
+    <p class="guide">最初に確認する流れ：ID・パスワードをそのまま送信し、入力違反・認証失敗・通信異常を同じ画面のエラーへ分け、成功時だけ S-002 日報カレンダー・一覧へ進みます。</p>
+    <p class="muted">状態：設計案（品質重視の設計作業・実装対象外）。第1版の旧案は<a href="../ログイン_v1/index.html">ログイン_v1</a>へ保存している。ログイン固有の画面・API・認証機能は未実装。共通のDBアクセス、ログ、安全診断、要求ログ、APIエラー部品と対応テストは移植済みで、本設計はその実契約を再確認して再利用境界を定める。以下のログイン固有ファイル・型は提案であり、ケース作成・独立レビュー・人の合意・製品試験は別の状態である。</p>
+  </header>
+  <nav aria-label="設計の読む場所"><a href="#flow">一操作の流れ</a><a href="#frontend">画面側</a><a href="#backend">サーバー側</a><a href="#questions">未決事項</a><a href="../../基本設計/ログイン/基本設計.html#spec">ログイン基本設計</a><a href="../../テスト設計/ログイン/index.html">確認ケース</a></nav>
+
+  <section id="flow">
+    <h2>処理の流れと担当</h2>
+    <ol class="flow">
+      <li><strong>LoginPage（提案）:</strong> S-001 の入力値を変換せずフォーム送信する。入力条件の正本はサーバー側とし、画面で別の規則を再定義しない。</li>
+      <li><strong>loginApi（提案）:</strong> HTTPの成功・入力エラー・認証失敗・通信/応答異常を画面向けの結果に分ける。URL・JSON形式・ステータス対応は未決のAPI契約に従う。</li>
+      <li><strong>認証API（契約未整備）:</strong> サーバーで入力検証と認証を行う。入力違反は値を含まない固定コード・項目で共通例外部品へ渡し、ログイン固有文言への変換を明示する。資格情報不一致は認証失敗として共通APIエラーとログ部品へ連携するが、DB障害・多重行などのデータ不整合は認証失敗に変換せず共通内部障害として処理する。成功時のセッション確立とCSRF更新は共通認証方式の設計が必要。</li>
+      <li><strong>画面状態:</strong> 成功時は S-002 日報カレンダー・一覧へ遷移する。失敗時は S-001 に留まり、ログインIDを保持し、パスワードを消去する。</li>
+      <li><strong>認証監視（共通境界）:</strong> 要求ごとに利用者の最新情報を取得する。画面の利用者ID/ロールと異なる場合は表示中画面・未保存入力を破棄して最新利用者のS-002へ戻し、同じ場合は画面と入力を維持する。監視契機・失敗処理・ログアウトとの競合はIO-105に記録し、契約未決として扱う。</li>
+    </ol>
+    <div class="scroll"><svg class="diagram" viewBox="0 0 900 245" role="img" aria-labelledby="flow-title flow-desc">
+      <title id="flow-title">ログインの提案処理と未確定のAPI境界</title><desc id="flow-desc">S-001のLoginPageが値を加工せずloginApiへ渡し、未確定のHTTP認証APIから結果を受け取る。成功時はS-002へ、失敗時はS-001で入力を復旧する。</desc>
+      <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#52796b"/></marker></defs>
+      <rect class="box" x="20" y="70" width="190" height="95" rx="8"/><text x="115" y="105" text-anchor="middle" font-size="17">S-001</text><text x="115" y="135" text-anchor="middle" font-size="18">LoginPage</text>
+      <rect class="boundary" x="350" y="70" width="210" height="95" rx="8"/><text x="455" y="105" text-anchor="middle" font-size="17">HTTP境界</text><text x="455" y="135" text-anchor="middle" font-size="18">loginApi（提案）</text>
+      <rect class="boundary" x="700" y="70" width="180" height="95" rx="8"/><text x="790" y="105" text-anchor="middle" font-size="17">サーバー側</text><text x="790" y="135" text-anchor="middle" font-size="18">契約未整備</text>
+      <path class="arrow" d="M210 117H345"/><text x="278" y="103" text-anchor="middle" font-size="14">入力値</text><path class="arrow" d="M560 117H695"/><text x="627" y="103" text-anchor="middle" font-size="14">認証要求</text>
+      <path class="arrow" d="M790 165V215H115V170"/><text x="450" y="208" text-anchor="middle" font-size="14">失敗：S-001で回復 ／ 成功：S-002へ（応答形式・セッション確立は未決）</text>
+    </svg></div>
+  </section>
+
+  <section id="frontend">
+    <h2>画面側（実装予定）</h2>
+    <p>提案する最小構成は、画面イベントとAPI通信という技術境界を分ける2モジュールです。現行の <code>frontend/src/main.ts</code> はハーネス確認用のUTC日付fixtureであり、機能実装ではありません。アプリ起動時のセッション確認・ログイン表示の切替方法は共通認証設計と合わせて決定します。</p>
+    <details><summary>構造・ファイル・処理を見る</summary><div class="content">
+      <div class="scroll"><svg class="diagram" viewBox="0 0 760 205" role="img" aria-label="提案するフロントエンド構造。login-page.tsがlogin-api.tsを呼び出し、API結果を画面状態へ反映する。">
+        <defs><marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#52796b"/></marker></defs>
+        <rect class="box" x="30" y="35" width="300" height="135" rx="8"/><text x="180" y="70" text-anchor="middle" font-size="16">frontend/src/features/login/</text><text x="180" y="105" text-anchor="middle" font-size="19">login-page.ts</text><text x="180" y="137" text-anchor="middle" font-size="14">DOM・入力状態・遷移</text>
+        <rect class="boundary" x="430" y="35" width="300" height="135" rx="8"/><text x="580" y="70" text-anchor="middle" font-size="16">frontend/src/features/login/</text><text x="580" y="105" text-anchor="middle" font-size="19">login-api.ts</text><text x="580" y="137" text-anchor="middle" font-size="14">通信・応答分類</text>
+        <path d="M330 100H425" stroke="#52796b" stroke-width="2.5" fill="none" marker-end="url(#arrow2)"/><text x="378" y="87" text-anchor="middle" font-size="13">関数呼出し</text>
+      </svg></div>
+      <table><thead><tr><th>ID</th><th>ファイル・担当</th><th>具体的な処理・分割理由</th><th>入出力</th></tr></thead><tbody>
+        <tr><td>C-001</td><td><code>frontend/src/features/login/login-page.ts</code><br>LoginPageモジュール（提案）</td><td>フォーム値をそのままloginApiへ渡し、結果を画面状態へ反映する。二重送信を防ぎ、入力エラーを該当項目の下へ、認証失敗・通信異常を安全な案内として表示する。失敗時はログインIDを保持してパスワードを消去し、成功時はS-002へ遷移する。ID・パスワードの検証条件式を画面側で再定義せずサーバー応答に従う。画面内の局所状態のみを扱うため、独立Validatorや状態管理ライブラリーは追加しない。</td><td><a href="#IO-001">IO-001</a>〜<a href="#IO-006">IO-006</a></td></tr>
+        <tr><td>C-002</td><td><code>frontend/src/features/login/login-api.ts</code><br>loginApi関数（提案）</td><td>認証要求を送信し、HTTP/API応答を成功・入力エラー・認証失敗・回復可能異常の論理結果へ分類して返す。URL・送信形式・Cookie/CSRFの扱いはAPI契約決定後に確定する。画面表示とHTTP処理は変更理由が異なるため分離する。</td><td><a href="#IO-007">IO-007</a></td></tr>
+        <tr><td>C-003</td><td><code>frontend/index.html</code>、<code>frontend/src/main.ts</code>（既存入口の変更候補）</td><td>アプリ起動時にログイン機能を組み込む。既存のUTC日付fixtureを製品画面へ置き換える対象・時点は、アプリ全体の起動と認証状態確認の設計で決める。ハーネス回帰の確認手段を不用意に失わない。</td><td><a href="#IO-008">IO-008</a></td></tr>
+        <tr><td>C-004</td><td><code>frontend/src/shared/auth/session-monitor.ts</code>（共通機能の提案）</td><td>要求ごとの最新利用者情報との照合、ユーザーID/ロール変更時の画面破棄とS-002復帰、同一利用者時の画面維持を行う。複数画面に影響する認証横断の責務として分ける案。更新契機・応答順序・ログアウトとの競合処理は認証方式決定後に確定する。</td><td><a href="#IO-105">IO-105</a></td></tr>
+      </tbody></table>
+    </div></details>
+    <details><summary>項目別入出力を見る</summary><div class="content">
+      <h3 id="IO-001">IO-001 初期表示</h3><div class="scroll"><table><thead><tr><th>方向</th><th>項目</th><th>型</th><th>必須・空</th><th>形式・制約</th><th>既定値・変換</th></tr></thead><tbody>
+        <tr><td>入力</td><td>ログインID</td><td>string</td><td>必須。初期表示は空</td><td>最大80文字。半角英字<code>A–Z a–z</code>・数字<code>0–9</code>・<code>- _ .</code>のみ。登録値との照合は大小文字を区別。</td><td>trim・大小変換・全半角変換を行わない。サーバー違反は<code>InputValidationException</code>の<code>REQUIRED</code> / <code>TOO_LONG</code> / <code>INVALID_CHARACTERS</code>と<code>loginId</code>項目で表す案。</td></tr>
+        <tr><td>入力</td><td>パスワード</td><td>string</td><td>必須。初期表示は空</td><td>最大72 Unicodeコードポイント。制御文字<code>U+0000–001F</code>・<code>U+007F–009F</code>、行区切り<code>U+2028</code>・<code>U+2029</code>は禁止。UTF-8で72バイトを超える値は文字数検査に通っても認証不可とする。</td><td>前後の空白も含め入力値を保持し、trim・正規化・ログ出力を行わない。違反は固定コードと<code>password</code>項目で表す案。パスワード本文は例外・応答・ログへ渡さない。</td></tr>
+        <tr><td>出力</td><td>ログイン画面</td><td>DOM</td><td>認証状態確認の結果、ログインが必要な場合</td><td>ラベルと入力欄を関連付ける。パスワードは既定で伏せ字とし、表示操作時は入力値をそのまま表示する。モックの初期表示・ID入力エラー・認証失敗の3状態に合わせる。</td><td>ログインID・パスワードとも初期値なし。案内「ログインしてください。」を表示する。</td></tr>
+      </tbody></table></div>
+      <h3 id="IO-002">IO-002 フォーム送信（画面→API関数）</h3><div class="scroll"><table><thead><tr><th>方向</th><th>項目</th><th>型</th><th>必須・空</th><th>形式・制約</th><th>既定値・変換</th></tr></thead><tbody>
+        <tr><td>入力</td><td>loginId</td><td>string</td><td>必須</td><td>画面で入力された値をそのまま送信する。</td><td>変換・trimなし。</td></tr>
+        <tr><td>入力</td><td>password</td><td>string</td><td>必須</td><td>画面で入力された値をそのまま送信する。</td><td>変換・trim・表示用マスキング値への置換なし。</td></tr>
+        <tr><td>出力</td><td>送信中状態</td><td>boolean</td><td>送信時true、完了時false</td><td>送信中は重複送信できない。送信中の入力欄ロックの有無は確認待ち（Q-003）。</td><td>送信前false。Enterキーでも送信できる。</td></tr>
+      </tbody></table></div>
+      <h3 id="IO-003">IO-003 入力エラー結果</h3><div class="scroll"><table><thead><tr><th>方向</th><th>項目</th><th>型</th><th>必須・空</th><th>形式・制約</th><th>既定値・変換</th></tr></thead><tbody>
+        <tr><td>入力</td><td>項目エラー</td><td>共通<code>ApiError</code>（<code>code/message/details/field</code>）</td><td>サーバー入力検証の違反時。HTTP 400を提案。</td><td>入力違反は既存共通enum<code>REQUIRED</code>/<code>TOO_LONG</code>/<code>INVALID_CHARACTERS</code>と固定field（<code>loginId</code>/<code>password</code>）で表す。文言は<code>ApiError.loginInput(code, field)</code>の固定文言（「ログインIDを入力してください。」「ログインIDが不正です」「パスワードに改行、タブなどの制御文字は使用できません。」等）を使う案。現行の共通<code>ApiErrorHandler</code>は<code>InputValidationException</code>を一般文言の<code>ApiError.input</code>で400に変換するため、ログイン固有文言を選ぶ接続が別途必要（未決Q-001）。</td><td>fieldは<code>loginId</code>か<code>password</code>に限定する。未知のコード・fieldを黙って別項目のエラーへ変換しない。入力値を例外・応答・ログへ含めない。複数違反時の応答順はAPI契約で決める（Q-001）。</td></tr>
+        <tr><td>出力</td><td>入力値・フォーカス</td><td>画面状態</td><td>エラー項目がある場合</td><td>失敗後もログインIDを保持しパスワードを消去する。Tabで全操作部品へ到達し、フォーカスが見える。入力操作で該当エラーを非表示にする。</td><td>該当項目へ<code>aria-invalid</code>とエラー文言の関連付けを反映する提案。エラー時のフォーカス移動規則は提案であり確認対象（Q-003）。</td></tr>
+      </tbody></table></div>
+      <h3 id="IO-004">IO-004 認証失敗結果</h3><div class="scroll"><table><thead><tr><th>方向</th><th>項目</th><th>型</th><th>必須・空</th><th>形式・制約</th><th>既定値・変換</th></tr></thead><tbody>
+        <tr><td>入力</td><td>認証失敗</td><td>共通<code>ApiError</code>（<code>ApiError.of("INVALID_CREDENTIALS")</code>の固定文言「ログインIDまたはパスワードが正しくありません。」）</td><td>資格情報不一致（利用者の不在・不一致を区別しない）。HTTPステータスはAPI契約で確定（Q-001）。</td><td>共通<code>ApiErrorHandler</code>はこの認証結果を自動生成しない。<code>ResponseStatusException(401)</code>をそのまま投げた場合は汎用<code>REQUEST_ERROR</code>（「認証が必要です。」）へ変換されるため、資格情報不一致を<code>INVALID_CREDENTIALS</code>へ対応付けるログイン境界が必要。DB接続障害・<code>selectOne</code>の複数行例外は資格情報不一致に変換せず、共通の想定外エラー処理へ渡す。</td><td><code>ApplicationEventLogger.rejected(LOGIN_REJECTED, "INVALID_CREDENTIALS")</code>を一度記録する案。ログへログインID・パスワード・ハッシュを含めない。UTF-8 72バイト超のパスワードも通常の認証失敗として案内する。</td></tr>
+        <tr><td>出力</td><td>再試行状態</td><td>画面状態</td><td>失敗時</td><td>ログインIDを保持し、パスワードを空にする。再入力・再送で復旧できる。</td><td>パスワード表示状態を失敗後に伏せ字へ戻すかは未決（Q-003）。</td></tr>
+      </tbody></table></div>
+      <h3 id="IO-005">IO-005 認証成功結果</h3><div class="scroll"><table><thead><tr><th>方向</th><th>項目</th><th>型</th><th>必須・空</th><th>形式・制約</th><th>既定値・変換</th></tr></thead><tbody>
+        <tr><td>入力</td><td>成功結果</td><td>論理結果</td><td>認証成立</td><td>社員・上長・管理者のいずれのロールもS-002へ遷移する。ロール別の初期画面分岐はない。</td><td>成功応答のJSON形式、セッションCookieの確立・再生成、CSRFトークンの取得順序、応答へロール情報を含めるかは認証方式が未整備のため未決（Q-002）。</td></tr>
+        <tr><td>出力</td><td>遷移先・成功イベント</td><td>画面遷移・監査ログ</td><td>成功時</td><td>S-002 日報カレンダー・一覧へ遷移する。</td><td>認証成功は<code>ApplicationEventLogger.success(LOGIN_SUCCEEDED, userId)</code>を一度記録する案。ログインID・資格情報は渡さない。共通ロガーは<code>[A-Za-z0-9_-]{1,80}</code>以外のuserIdを<code>unavailable</code>へ置換するが、users定義は<code>user_id VARCHAR(20)</code>と形式を制約しないため、監査上の相関要件は未決（Q-008）。ログイン後の戻り先保持は基本設計に追加条件がなく、固定遷移を提案する。</td></tr>
+      </tbody></table></div>
+      <h3 id="IO-006">IO-006 通信失敗・不正応答</h3><div class="scroll"><table><thead><tr><th>方向</th><th>項目</th><th>型</th><th>必須・空</th><th>形式・制約</th><th>既定値・変換</th></tr></thead><tbody>
+        <tr><td>入力</td><td>通信/応答異常</td><td>例外または不正値</td><td>失敗時</td><td>タイムアウト、ネットワーク断、5xx、壊れたJSON、想定外の成功本文を認証成功として扱わない。サーバーの想定外例外は共通<code>ApiErrorHandler</code>が内部障害を一度記録して固定の500応答へ変換する。</td><td>内部例外・本文・スタックトレースを画面へ出さない。通信時の画面案内文言は未決（Q-003）。</td></tr>
+        <tr><td>出力</td><td>回復可能な画面</td><td>画面状態</td><td>異常後</td><td>S-001に留まり、ログインIDを保持しパスワードを消去する。再入力・再送ができる。</td><td>送信中状態を解除し、ボタンを再度利用可能にする。</td></tr>
+      </tbody></table></div>
+      <h3 id="IO-007">IO-007 loginApi境界</h3><div class="scroll"><table><thead><tr><th>方向</th><th>項目</th><th>型</th><th>必須・空</th><th>形式・制約</th><th>既定値・変換</th></tr></thead><tbody>
+        <tr><td>入力</td><td>loginId/password</td><td>string/string</td><td>必須</td><td>基本設計の制約によりサーバーが検証する。JSON要求は文字列型の<code>loginId</code>/<code>password</code>のみを受け付け、数値・真偽値・配列・オブジェクトの暗黙変換と未知項目は400で拒否する。HTTP method・path・Content-Typeは未決（Q-001）。</td><td>値を加工しない。Cookieセッション採用時のCSRF送付・取得は方式決定後に従う（Q-002）。</td></tr>
+        <tr><td>出力</td><td>認証結果</td><td>LoginResult（提案の判別共用）</td><td>応答ごと</td><td>success / validation / authentication / recoverable-errorの論理分類。エラー応答DTOは共通<code>ApiError</code>（code/message/details/field）を使う案。HTTPステータスと分類の対応はAPI契約で確定する（Q-001）。</td><td>secret、Cookie値、CSRF値をブラウザーの通常ログへ出さない。セッションCookie自体はサーバーが管理する。</td></tr>
+      </tbody></table></div>
+      <h3 id="IO-008">IO-008 アプリ起動・既存fixtureとの境界</h3><div class="scroll"><table><thead><tr><th>方向</th><th>項目</th><th>型</th><th>必須・空</th><th>形式・制約</th><th>既定値・変換</th></tr></thead><tbody>
+        <tr><td>入力</td><td>起動時の認証状態</td><td>契約未定</td><td>起動時</td><td>画面遷移図の条件：有効なセッションならS-002、未ログインならS-001を表示する。</td><td>認証状態確認API・ルート選択の方式は認証設計で決める（Q-002/Q-004）。現在の<code>main.ts</code>の日付fixtureをどう扱うかは未決（Q-004）。</td></tr>
+      </tbody></table></div>
+      <h3 id="IO-105">IO-105 利用者情報の最新化・認証監視（基本設計で要求、技術契約未決）</h3><div class="scroll"><table><thead><tr><th>方向</th><th>項目</th><th>型</th><th>必須・空</th><th>形式・制約</th><th>既定値・変換</th></tr></thead><tbody>
+        <tr><td>取得</td><td>現在の利用者情報</td><td>ユーザーID/ロールを含む論理利用者情報。具体API型は未決。</td><td>認証済み要求のたびに最新情報を取得する。</td><td>ログイン時の保持情報だけを再利用しない。取得先・HTTP契約は未整備。</td><td>氏名等の更新情報も受け取るが、比較キーは基本設計が示すユーザーIDとロールとする。</td></tr>
+        <tr><td>比較・遷移</td><td>表示中利用者と最新利用者</td><td>userId/roleの論理比較</td><td>要求ごと。</td><td>いずれかが異なる場合、表示中画面と未保存入力を破棄し、最新利用者のS-002へ戻る。別タブで別アカウントへ再ログインした場合も同じ扱いとする。</td><td>表示中のuserId/roleが同じなら最新利用者情報を受け取り、現在画面と未保存入力を維持する。</td></tr>
+        <tr><td>失敗・競合</td><td>監視応答、ログアウト、要求世代</td><td>契約未決</td><td>監視要求の失敗・遅延・重複時。</td><td>通信失敗と認証失効を区別することは基本設計の要求。ログアウトと監視の同時進行、古い応答の扱い、どの時点の利用者と比較するか、監視周期は未指定。</td><td>誤った利用者情報の表示・復元を避ける方針、失敗時の画面、再試行方法を共通認証方式で定義する。本設計では補完しない（Q-006）。</td></tr>
+      </tbody></table></div>
+    </div></details>
+  </section>
+
+  <section id="backend">
+    <h2>サーバー側（ログイン固有実装は未整備）</h2>
+    <p>基本設計はバックエンドでの入力検証（NF-VAL-001/002）、パスワードのハッシュ化と非公開（NF-SEC-003）、ログイン失敗の記録（NF-LOG-001）、秘密情報のログ非出力（NF-LOG-002）を求める。利用者テーブル<code>users</code>には<code>login_id</code>（一意）と<code>password_hash</code>が定義済みである。ログインAPI・認証実装は未実装だが、DBアクセス・イベントログ・安全診断・要求ログ・共通APIエラーの部品と対応テストは移植済みであり、実装時は次の実契約を再利用してログイン固有の接続だけを追加する。</p>
+    <h3>移植済み共通部品と再利用契約</h3>
+    <div class="scroll"><table><thead><tr><th>領域</th><th>部品（実在）</th><th>対応テスト</th><th>ログインからの再利用境界</th></tr></thead><tbody>
+      <tr><td>DBアクセス</td><td><code>shared/infrastructure/persistence/DataAccess.java</code></td><td><code>DataAccessTest</code>（一時PostgreSQL上で7件）</td><td>ログインIDをSQL文字列へ連結せず、機能別Repositoryからバインド値として<code>selectOne</code>へ渡す。0件は<code>Optional.empty()</code>、1件のみ値を返す。複数件は<code>IncorrectResultSizeDataAccessException</code>、DB障害はSpring JDBCの例外を伝播し、いずれも資格情報不一致へ変換しない。Controller/ServiceからDataAccessを直接呼ばない。</td></tr>
+      <tr><td>イベントログ</td><td><code>shared/infrastructure/logging/ApplicationEventLogger.java</code></td><td><code>ApplicationEventLoggerTest</code></td><td>固定イベント<code>LOGIN_SUCCEEDED</code>/<code>LOGIN_REJECTED</code>/<code>LOGOUT_SUCCEEDED</code>と許可コード（<code>INVALID_CREDENTIALS</code>等）が定義済み。成功は<code>success(event, userId)</code>、資格情報不一致は<code>rejected(LOGIN_REJECTED, "INVALID_CREDENTIALS")</code>を各一度呼ぶ案。例外本文・Throwableはログへ渡さない。</td></tr>
+      <tr><td>要求ログ</td><td><code>shared/infrastructure/logging/RequestLogFilter.java</code>、<code>logback-spring.xml</code></td><td><code>RequestLogFilterTest</code>、<code>LogRotationTest</code></td><td><code>/api/</code>配下の要求だけにサーバー生成requestIdを付け、固定ルート・method・status・所要時間を記録する。ログインAPIのpathはこの対象と整合させるか、フィルター対象の調整を決める（Q-001）。SQL本文・バインド値のloggerはOFF、日次7日ローテーションは再利用する。</td></tr>
+      <tr><td>例外・APIエラー</td><td><code>shared/application/exception/InputValidationException.java</code>、<code>shared/presentation/ApiError.java</code>、<code>shared/presentation/ApiErrorHandler.java</code></td><td><code>ApiErrorHandlerTest</code>、<code>ImmutableDtoTest</code></td><td>共通Handlerは<code>InputValidationException</code>を一般文言<code>ApiError.input</code>の400へ、<code>ResponseStatusException</code>を<code>ApiError.requestError</code>へ、想定外例外を記録1回の500へ変換する。<code>ApiError.loginInput</code>と<code>ApiError.of("INVALID_CREDENTIALS")</code>は応答本体を作れるが共通Handlerからは呼ばれないため、ログイン境界での明示的な接続が必要（Q-001）。</td></tr>
+    </tbody></table></div>
+    <p class="muted">テスト実行入口：通常の共通部品テストは<code>./scripts/test-backend.ps1</code>。DBテスト7件は<code>./scripts/test-db-access.ps1</code>が使い捨てPostgreSQLクラスタ上で実行する。</p>
+    <details><summary>実装時の責務境界案と未確定契約を見る</summary><div class="content">
+      <p>開発構成の「HTTP受付・業務手順・SQL・標準認証の技術境界を分ける」方針に沿った案。以下の型名・配置は提案であり、API・認証方式の合意まで確定しない。</p>
+      <div class="scroll"><svg class="diagram" viewBox="0 0 860 300" role="img" aria-label="サーバー側の提案構造。AuthControllerがAuthServiceを呼び出し、AuthServiceがUserRepositoryを呼び出し、UserRepositoryが共通DataAccessを使う。">
+        <defs><marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#52796b"/></marker></defs>
+        <rect class="box" x="30" y="30" width="230" height="90" rx="8"/><text x="145" y="65" text-anchor="middle" font-size="16">auth/AuthController</text><text x="145" y="92" text-anchor="middle" font-size="13">HTTP受付・応答（提案）</text>
+        <rect class="box" x="330" y="30" width="230" height="90" rx="8"/><text x="445" y="65" text-anchor="middle" font-size="16">auth/AuthService</text><text x="445" y="92" text-anchor="middle" font-size="13">入力検証・認証判断（提案）</text>
+        <rect class="box" x="630" y="30" width="200" height="90" rx="8"/><text x="730" y="65" text-anchor="middle" font-size="16">UserRepository</text><text x="730" y="92" text-anchor="middle" font-size="13">users取得（提案）</text>
+        <path d="M260 75H325" stroke="#52796b" stroke-width="2.5" fill="none" marker-end="url(#arrow3)"/>
+        <path d="M560 75H625" stroke="#52796b" stroke-width="2.5" fill="none" marker-end="url(#arrow3)"/>
+        <rect class="boundary" x="630" y="180" width="200" height="90" rx="8"/><text x="730" y="215" text-anchor="middle" font-size="15">共通DataAccess</text><text x="730" y="242" text-anchor="middle" font-size="13">（実在・変更しない）</text>
+        <path d="M730 120V175" stroke="#52796b" stroke-width="2.5" fill="none" marker-end="url(#arrow3)"/>
+        <rect class="boundary" x="30" y="180" width="250" height="90" rx="8"/><text x="155" y="208" text-anchor="middle" font-size="15">共通例外・APIエラー・ログ</text><text x="155" y="235" text-anchor="middle" font-size="13">ApiError / ApiErrorHandler /</text><text x="155" y="258" text-anchor="middle" font-size="13">ApplicationEventLogger（実在）</text>
+        <path d="M145 120V175" stroke="#52796b" stroke-width="2.5" fill="none" marker-end="url(#arrow3)"/><text x="120" y="152" text-anchor="middle" font-size="12">応答変換・監査</text>
+      </svg></div>
+      <table><thead><tr><th>候補責務</th><th>責任範囲</th><th>この設計で決めない事項</th></tr></thead><tbody>
+        <tr><td>AuthController（候補）</td><td>HTTP要求を受け、API契約に沿って応答する。</td><td>URL、JSONキー、HTTPステータス、CSRF前提、APIエラー形式（Q-001）</td></tr>
+        <tr><td>AuthService（候補）</td><td>サーバー側の入力検証、login_id照合、パスワードハッシュ照合、認証結果の分類を行う。入力違反は入力値を例外へ入れず固定code/fieldだけを渡す。資格情報不一致では利用者の有無を外部応答から区別しない。</td><td>パスワードハッシュ方式・パラメーター、ログイン用例外の型とHandlerへの接続点、認証失敗のHTTPステータス、成功/失敗監査イベントの適用範囲（Q-001/Q-007）</td></tr>
+        <tr><td>UserRepository（候補）</td><td>usersから照合に必要な利用者・ハッシュを取得する。<code>DataAccess.selectOne</code>とバインド値を使い、0件は<code>Optional.empty()</code>として認証判断へ返す。</td><td>SQL、取得列。DB例外・複数行例外を資格情報不一致へ変換しない。SQLはRepositoryに閉じ、Service/ControllerからDataAccessを直接呼ばない。</td></tr>
+        <tr><td>ログイン応答・監査の接続（候補）</td><td>資格情報不一致を<code>ApiError.of("INVALID_CREDENTIALS")</code>へ、入力違反を<code>ApiError.loginInput</code>へ対応付ける。資格情報不一致は<code>ApplicationEventLogger.rejected(LOGIN_REJECTED, "INVALID_CREDENTIALS")</code>で一度記録する。入力違反も監査対象と決まった場合は固定<code>VALIDATION_ERROR</code>だけを記録し、入力値は渡さない。</td><td>資格情報不一致をcatch-all Handlerへ渡すと500になるため優先する変換が必要。共通<code>ApiErrorHandler</code>の拡張・例外型など具体接続方法は未決。同じ例外を捕捉するAdviceを重複登録しない。NF-LOG-001の「ログイン失敗」に含める範囲はQ-007。</td></tr>
+        <tr><td>標準認証接続（選定未確認）</td><td>セッション確立・失効、Cookie属性、CSRFを担うSpring Security等の標準部品を接続する。</td><td>Security filter chain内の401/403は<code>ApiErrorHandler</code>の対象外になりうるため、共通<code>ApiError</code>を返すSecurity側の接続を認証方式の設計で決める。セッションID再生成、SameSite/Secure、CSRF更新手順も未決（Q-002）。</td></tr>
+      </tbody></table>
+    </div></details>
+  </section>
+
+  <section id="questions">
+    <h2>未決事項・着手への影響</h2>
+    <div class="pending"><ol>
+      <li id="Q-001"><strong>認証API契約:</strong> このリポジトリにAPI一覧が未整備である。path/method/JSONキー、入力エラーコードと複数エラーの順序、認証失敗/成功のHTTPステータスと成功応答を決める。エラー本体は移植済み共通<code>ApiError</code>を使い、入力違反は<code>ApiError.loginInput</code>、資格情報不一致は<code>ApiError.of("INVALID_CREDENTIALS")</code>へ接続する案。現行共通<code>ApiErrorHandler</code>はログイン固有変換をしないため例外・Handlerの接続設計が必要。pathは<code>RequestLogFilter</code>の<code>/api/</code>対象と整合させる。関連C-002、IO-002〜IO-007。</li>
+      <li id="Q-002"><strong>認証・セッション・CSRF方式:</strong> 詳細資料がこのリポジトリに存在しない。Cookie属性（HttpOnly/Secure/SameSite）、ログイン・再ログイン時のセッション再生成、CSRF取得と失効、初期表示での認証確認、ログアウトとの統合を定める。関連C-003/C-004、IO-005/007/008/105。認証成立と保護画面への安全な遷移の実装を止める範囲である。</li>
+      <li id="Q-003"><strong>検証/通信時の画面操作細部:</strong> 送信中の入力欄ロック、認証エラーの消去契機、パスワード表示状態の失敗後の扱い、エラー時のフォーカス移動、通信失敗の案内文言は基本設計で未指定。本設計の記載は提案であり、人の確認前に確定しない。関連C-001、IO-002〜IO-004/IO-006、LOGIN-TC-018/019/021。</li>
+      <li id="Q-004"><strong>システム全体の初期表示:</strong> 既存<code>main.ts</code>は試験fixtureで、アプリルート・セッション確認API・画面切替は未実装。ログイン画面を組み込む時に変更するファイルとfixtureの扱いを決める。関連C-003、IO-008。</li>
+      <li id="Q-005"><strong>資料リンクの正本:</strong> 基本設計HTMLが参照するAPI一覧・認証/セッション方式の資料はこのリポジトリに存在しない。認証契約の未決は維持し、本設計のIO-105へ基本設計の要求範囲をつないだ。基本設計側の旧リンク更新は別途行う。</li>
+      <li id="Q-006"><strong>認証監視の技術条件:</strong> 基本設計は要求ごとの最新利用者取得とユーザーID/ロール変更時の画面破棄・S-002復帰を定めるが、取得API、監視契機/周期、失敗と失効の分類、遅延/逆順応答、ログアウト競合は未指定。共通認証方式で決める。関連C-004、IO-105、LOGIN-TC-029/030。</li>
+      <li id="Q-007"><strong>ログイン拒否の監査範囲:</strong> NF-LOG-001の「ログイン失敗」に入力形式違反・必須漏れを含めるか未決。資格情報不一致は<code>LOGIN_REJECTED</code>と固定コードで記録する案。入力違反も記録する場合は固定<code>VALIDATION_ERROR</code>のみとし、入力値・ログインID・パスワードは記録しない。関連IO-003/IO-004、LOGIN-TC-013/014/031。</li>
+      <li id="Q-008"><strong>監査ログのuserId形式:</strong> 利用者DB定義は<code>user_id VARCHAR(20)</code>で形式を限定しないが、共通成功loggerは<code>[A-Za-z0-9_-]{1,80}</code>以外を<code>unavailable</code>へ置換する。監査相関に実IDを必要とするか、許可する形式をどう定めるか確認する。ログ要件だけを理由にDB制約を変更しない。関連IO-005、LOGIN-TC-015/031。</li>
+    </ol></div>
+  </section>
+
+  <section id="references"><h2>根拠資料</h2>
+    <ul>
+      <li><a href="../../基本設計/ログイン/基本設計.html#screen-login">ログイン基本設計: S-001画面・入力チェック・業務ルール・合意済み操作/復旧条件・モック</a></li>
+      <li><a href="../../基本設計/画面表示共通ルール.html">画面表示共通ルール: I/O区分、パスワードの伏せ字表示</a></li>
+      <li><a href="../../基本設計/画面遷移図.html">画面遷移図: 起動、ログイン成功、ログアウト、セッション切れ、認証監視</a></li>
+      <li><a href="../../基本設計/非機能要件.md">非機能要件: NF-SEC-001〜005、NF-AUTH-001〜005、NF-VAL-001〜006、NF-WEB-003〜005、NF-LOG-001〜003、NF-ERR-001〜004</a></li>
+      <li><a href="../../基本設計/DB設計/DB定義/利用者（users）.md">利用者DB定義: users.login_id（一意）/password_hash</a></li>
+      <li><a href="../DBアクセス方式.md">DBアクセス方式</a>、<a href="../例外処理・ログ方式.md">例外処理・ログ方式</a>（共通部品の正本）</li>
+      <li><a href="../../../開発/開発構成.md">開発構成: 技術境界とクラス分割方針</a>、<a href="../../../開発/ファイル命名規則.md">ファイル命名規則</a>、<a href="../../../開発/テスト実行.md">テスト実行</a></li>
+      <li><a href="../../テスト設計/ログイン/index.html">確認ケース一覧</a>（更新元JSONとCSVも同フォルダー）</li>
+      <li>第1版旧案: <a href="../ログイン_v1/index.html">詳細設計（ログイン_v1）</a>・<a href="../../テスト設計/ログイン_v1/index.html">確認ケース（ログイン_v1）</a>。本次の設計で再確認・再構成した内容を引き継ぎ、旧版の合意状態は本次の合意に流用しない。</li>
+    </ul>
+  </section>
+</main><script>
+function revealTarget(){const e=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!e)return;for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;e.scrollIntoView();}
+addEventListener('hashchange',revealTarget);addEventListener('DOMContentLoaded',revealTarget);
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.printOpen=d.open?'1':'0';d.open=true;}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.printOpen==='1';delete d.dataset.printOpen;}));
+</script></body></html>

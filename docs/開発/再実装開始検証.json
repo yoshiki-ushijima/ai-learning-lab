@@ -1,0 +1,37 @@
+{
+  "work": "WORK-095",
+  "verifiedAt": "2026-10-20T07:07:13+09:00",
+  "tests": {
+    "backend": 85,
+    "frontend": 17,
+    "tooling": 13
+  },
+  "checks": [
+    "Spotless",
+    "PMD",
+    "SpotBugs (0 bugs, 0 errors)",
+    "JaCoCo 90% gate",
+    "ESLint",
+    "Prettier",
+    "Markdownlint",
+    "Java package",
+    "TypeScript/Vite shared module build"
+  ],
+  "frontendCoverage": {
+    "statements": 98.48,
+    "lines": 98.48,
+    "functions": 100,
+    "branches": 92.59
+  },
+  "pitExecuted": false,
+  "e2eExecuted": false,
+  "businessFeaturesImplemented": false,
+  "unchangedArchiveFiles": 588,
+  "verifiedMovedFiles": 236,
+  "database": "old dev/test DB dumped and dropped; empty rebuild dev/test DB; DataAccess tests use transactional temporary table",
+  "limitations": [
+    "Reference restriction is operational, not ACL isolation",
+    "Use a fresh chat for implementation",
+    "No commit/push performed"
+  ]
+}

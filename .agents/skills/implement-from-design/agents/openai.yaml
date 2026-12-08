@@ -1,0 +1,4 @@
+interface:
+  display_name: "設計資料に基づく実装"
+  short_description: "品質重視モード専用：TDD・リファクタリング・変異テスト・UI確認"
+  default_prompt: "$implement-from-design を使い、既存の設計合意と品質モードを引き継いで実装し、工程の確認が必要な場合は「設計資料をもとに実装を進めますか？」のように作業内容で伝えてください。"

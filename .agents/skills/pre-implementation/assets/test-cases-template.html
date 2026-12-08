@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{DOCUMENT_TITLE}}</title><style>
+:root{font:15px/1.75 "Yu Gothic",Meiryo,sans-serif;color:#243347;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:28px}h1{font-size:27px;margin:0 0 8px}h2{font-size:20px;margin:32px 0 12px}p{margin:8px 0}header,.common{padding:22px;background:white;border:1px solid #dce3ec;border-radius:10px}a{color:#175b92}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}nav a{padding:6px 12px;background:#edf3f8;border-radius:5px;text-decoration:none}.resources{font-size:13px}.common{margin-top:18px}.common summary{cursor:pointer;font-weight:bold}.case{background:white;border:1px solid #dce3ec;border-radius:8px;margin:9px 0;scroll-margin-top:16px}.case>summary{display:flex;gap:12px;align-items:baseline;padding:13px 16px;cursor:pointer;list-style:none}.case>summary::before{content:'＋';color:#61758d}.case[open]>summary::before{content:'−'}.case[open]>summary{border-bottom:1px solid #dce3ec;background:#f9fbfd;border-radius:8px 8px 0 0}.case-id{white-space:nowrap;color:#52667e;font-size:13px}.proposal{font-size:12px;color:#805b10;background:#fff1cc;padding:0 7px;border-radius:4px}dl{margin:0;padding:0 18px}dl>div{display:grid;grid-template-columns:145px minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid #e7ecf2}dl>div:last-child{border-bottom:0}dt{font-weight:bold;color:#52667e}dd{margin:0;overflow-wrap:anywhere}dd p:first-child{margin-top:0}dd p:last-child{margin-bottom:0}ul{margin:6px 0;padding-left:22px}.muted{font-size:13px;color:#61758d}a:focus-visible,summary:focus-visible{outline:3px solid #b7710b;outline-offset:3px}@media(max-width:650px){main{padding:12px}.case>summary{flex-wrap:wrap;gap:4px 10px}dl>div{grid-template-columns:1fr;gap:5px;padding:12px 0}header,.common{padding:16px}}@media print{body{background:white}main{max-width:none;padding:0}nav,.resources{display:none}.case{break-inside:avoid}details.case::details-content{content-visibility:visible!important}dl>div{grid-template-columns:125px 1fr}}
+
+.status{font-size:12px;color:#805b10}.case>summary{flex-wrap:wrap}@media print{details.case>dl{display:block!important}}</style></head><body><main>
+<header><h1>{{DOCUMENT_TITLE}}</h1><p>{{CASE_COUNT}}件。分類から選び、ケース名を開いて詳細を確認できます。</p><p class="muted">{{STATUS}}</p><nav aria-label="ケースの分類">{{NAVIGATION}}</nav></header>
+<details class="common"><summary>共通の前提・試験データ</summary>{{COMMON_CONTENT}}</details>
+{{CASE_GROUPS}}
+</main>
+<template id="group-template"><section aria-labelledby="{{GROUP_ID}}"><h2 id="{{GROUP_ID}}">{{GROUP_TITLE}} <span class="muted">{{GROUP_COUNT}}件</span></h2>{{CASES}}</section></template>
+<template id="case-template"><details class="case" id="{{CASE_ID}}"><summary><span class="case-id">{{CASE_ID}}</span><span>{{CASE_TITLE}}</span>{{CASE_STATUS}}</summary><dl>
+<div><dt>ID／根拠</dt><dd><strong>{{CASE_ID}}</strong><br>{{BASIS}}</dd></div>
+<div><dt>機能／分類</dt><dd>{{FUNCTION_CATEGORY}}</dd></div>
+<div><dt>確認内容・前提</dt><dd>{{CONFIRMATION}}</dd></div>
+<div><dt>具体的入力・操作</dt><dd>{{INPUT_ACTION}}</dd></div>
+</dl></details></template>
+</body></html>

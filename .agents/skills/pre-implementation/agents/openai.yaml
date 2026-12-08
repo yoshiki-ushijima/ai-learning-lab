@@ -1,0 +1,4 @@
+interface:
+  display_name: "設計資料の作成と合意"
+  short_description: "新規機能・大きな変更の詳細設計、確認ケース、実装計画を具体化する"
+  default_prompt: "$pre-implementation を使い、既存合意を引き継いで新規機能・大きな変更の設計資料を具体化し、必要な確認は「設計資料を作成しますか？」のように作業内容で伝えてください。"

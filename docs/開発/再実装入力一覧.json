@@ -1,0 +1,622 @@
+{
+  "purpose": "仕様と共通基盤からの業務再実装。1版は評価専用",
+  "createdAt": "2026-10-20T07:07:47+09:00",
+  "referencePolicy": "docs/開発/再現性測定.md",
+  "excluded": [
+    "0版/1版/評価資料",
+    "Git履歴",
+    ".tools/依存/生成物/DB/ローカル設定",
+    "旧ケースと旧実行結果",
+    "作業ログ/作業計測/今回の指摘・検証結果"
+  ],
+  "count": 148,
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "d15950d3a2d6c6eda9c16bc75486bb5e32a8b7d3b3da34b7456d402336ebdf1c"
+    },
+    {
+      "path": ".env.wsl.example",
+      "sha256": "16daf527436e9d88cd2922a7d2ca87fee64d4abe9a8afc49c61cd2219b7302c5"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "f84fc4ffaf275d1664695aa671540806f78cb8a1ca9ddc557845afe20ca681f8"
+    },
+    {
+      "path": ".github/workflows/backend-architecture.yml",
+      "sha256": "be76bd1d3f49720bee3300b8f7849af48290a95edfa3cb129bca90f5805bbb0b"
+    },
+    {
+      "path": ".github/workflows/frontend-quality.yml",
+      "sha256": "88718bdca2b19a52d4e0db6ef7d3a1313955afcad72d5e6ddfec0e7a90824295"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "9a793c8399e5032449075d3780ebf73d6a706f36edcd1efb7e04d4e08c043649"
+    },
+    {
+      "path": ".markdownlint-cli2.jsonc",
+      "sha256": "1fa927e52c6aa31fe193231e5aebe4c83f8d98c8a8c205db1617f8f36cde80f4"
+    },
+    {
+      "path": ".npmrc",
+      "sha256": "d3c97705664e1c47353603c1e05b5e48d05e56afb7bd6fc0374eba61313a884b"
+    },
+    {
+      "path": ".prettierignore",
+      "sha256": "9263fedd36b0e36faa0d22344e8b921e11bfeb8cce472f5898ce0192083b5f87"
+    },
+    {
+      "path": ".prettierrc.json",
+      "sha256": "a40f4c66eb9a8685d8525bd352109d0bbe7d0296e65f8d22d790696c90a43f78"
+    },
+    {
+      "path": "README.md",
+      "sha256": "41cd36c7cf774926ed7ef611622b8aca60fb354b2c8c819592fc379f69781807"
+    },
+    {
+      "path": "agent.MD",
+      "sha256": "ce1712d97b64a49784759a5c6e5a301915189d261ebe63309bbc9b86fe18119e"
+    },
+    {
+      "path": "backend/config/pmd/ruleset.xml",
+      "sha256": "b7e2a53e16873e99b71d0bed772c6ec182330e092f9de223878d29c6655a7465"
+    },
+    {
+      "path": "backend/config/spotbugs/exclude.xml",
+      "sha256": "7b227e91e4f8b170eb095d307511984b50ba1caf607d352e623731fd0d939adb"
+    },
+    {
+      "path": "backend/config/spotbugs/include.xml",
+      "sha256": "00c7f52862736fdab9d9be7566425f8747d3a30a926685256a4928faa236df39"
+    },
+    {
+      "path": "backend/pom.xml",
+      "sha256": "b9ae3971509179f5c8b4655d414433f4a912161e9dab4be7fadc04bd7b29e793"
+    },
+    {
+      "path": "backend/src/main/java/com/example/dailyreport/DailyReportApplication.java",
+      "sha256": "276be96e773d5501605c290f07575ace6432ea521ec7e803c136acf8c76a4234"
+    },
+    {
+      "path": "backend/src/main/java/com/example/dailyreport/shared/application/exception/InputValidationException.java",
+      "sha256": "3066bbef403e6a76b259c36db7b87ad47fceabd0ace514643fc82965b8e66519"
+    },
+    {
+      "path": "backend/src/main/java/com/example/dailyreport/shared/infrastructure/logging/ApplicationEventLogger.java",
+      "sha256": "684338653c909c6b8da9cc4d297dde58e7dcb9c8780d82d2cee9acd97bfc83cd"
+    },
+    {
+      "path": "backend/src/main/java/com/example/dailyreport/shared/infrastructure/logging/RequestLogFilter.java",
+      "sha256": "5e3ea04f3794836e5b2a3c7c6a9f7a6bd0b57275f26e93d0b42b20e347b415f0"
+    },
+    {
+      "path": "backend/src/main/java/com/example/dailyreport/shared/infrastructure/logging/SafeExceptionDiagnostics.java",
+      "sha256": "9d8b596538aca76d81ae079084a87141745cbfc59f56a94472fc616b555e3176"
+    },
+    {
+      "path": "backend/src/main/java/com/example/dailyreport/shared/infrastructure/persistence/DataAccess.java",
+      "sha256": "6089a8bae36dc5a6894fd1948772e0ddef7e7009b31eeff8a0404e38aa900776"
+    },
+    {
+      "path": "backend/src/main/java/com/example/dailyreport/shared/presentation/ApiError.java",
+      "sha256": "dcfc62f696356f4c9d4aa43fefce11bd07442cf7f534636374a4d15a10157a7f"
+    },
+    {
+      "path": "backend/src/main/java/com/example/dailyreport/shared/presentation/ApiErrorHandler.java",
+      "sha256": "c95c1e02c5b3e0a731c54851bd42d239e6e4c34a235eb730dc46cf1c25e4b49f"
+    },
+    {
+      "path": "backend/src/main/resources/application-local.yml",
+      "sha256": "c589c137bb3f5542d7ac0f9d3f984f2f5ef36c8b58802053e8d526718ae37e75"
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "sha256": "84d0d69695e23f0f7c068e6bd4386cba1656dafa0610b47acf6adbde27f355f4"
+    },
+    {
+      "path": "backend/src/main/resources/logback-spring.xml",
+      "sha256": "44ed26f6d04491f986c8e894c679e10a17dbb77057f9d198f02a9779e080e0fc"
+    },
+    {
+      "path": "backend/tests/java/com/example/architecturefixtures/application/ForbiddenDbAccess.java",
+      "sha256": "412994c68e107a2f551ecb16cf9dc1236848aa8199ea9de1b02405927005dcb7"
+    },
+    {
+      "path": "backend/tests/java/com/example/architecturefixtures/application/ForbiddenLogging.java",
+      "sha256": "9e131d41573d9a3e80f51db2d28616b224906739087947388d433f6aac83d321"
+    },
+    {
+      "path": "backend/tests/java/com/example/architecturefixtures/application/ValidServicePlacement.java",
+      "sha256": "6b54cc72ee69a56e4f65ad2a4e3e6d8bc014e6aeefe476c2cc5f207f2a43b127"
+    },
+    {
+      "path": "backend/tests/java/com/example/architecturefixtures/domain/ForbiddenPlacement.java",
+      "sha256": "dbf9ae136f540478190d227309e67d8f264ae590460d421553797deb7d1dc220"
+    },
+    {
+      "path": "backend/tests/java/com/example/architecturefixtures/infrastructure/logging/ForbiddenExceptionText.java",
+      "sha256": "5945c557af916b65ade3cd28930c3288f34f0d233a0a71130d163d725a4b5c18"
+    },
+    {
+      "path": "backend/tests/java/com/example/architecturefixtures/infrastructure/persistence/ValidRepositoryPlacement.java",
+      "sha256": "b8d550d6db627a88e7eaad4c41a7705bba84784c3b84b0dafab718f1898f2f0b"
+    },
+    {
+      "path": "backend/tests/java/com/example/architecturefixtures/presentation/ForbiddenControllerLogging.java",
+      "sha256": "0cb44778cd5e37ec3612e3514a679822d38054cc699c96665c83c5640fd4a175"
+    },
+    {
+      "path": "backend/tests/java/com/example/architecturefixtures/presentation/ValidBoundaryLogging.java",
+      "sha256": "a8a015036ba24b4085fd2c81469aa34de7c49127ad581cd7c42b52e639cf0b3d"
+    },
+    {
+      "path": "backend/tests/java/com/example/architecturefixtures/presentation/ValidWebPlacement.java",
+      "sha256": "c770728aa1fd2621a9db733d408bb62a78221711e85a258568ff5ed521f24320"
+    },
+    {
+      "path": "backend/tests/java/com/example/dailyreport/DailyReportApplicationTest.java",
+      "sha256": "9cb825e8189cb64d629c40e8b1c2b72630b85364c6e7ce59450f3246a0b1690d"
+    },
+    {
+      "path": "backend/tests/java/com/example/dailyreport/architecture/DbAccessArchitectureRuleTest.java",
+      "sha256": "eed188e26791984f243905f9b6a68914d02cec0f81b559dea822f117941d7fcd"
+    },
+    {
+      "path": "backend/tests/java/com/example/dailyreport/architecture/DbAccessArchitectureTest.java",
+      "sha256": "9f0d1ec989059636a9ba38ebec3666744a62d5e499384f78c10fc3b3a27f6675"
+    },
+    {
+      "path": "backend/tests/java/com/example/dailyreport/architecture/DbAccessRules.java",
+      "sha256": "6e4017b2fa2590e2aad3dcb2ff447b9e585e378b6427327f68ae37ac2754faa6"
+    },
+    {
+      "path": "backend/tests/java/com/example/dailyreport/architecture/ExceptionLoggingArchitectureTest.java",
+      "sha256": "b1ff59d416103aa2d1fc4cc8d567187e1b515ef85b2cd8a8f4e6ff36de1fe688"
+    },
+    {
+      "path": "backend/tests/java/com/example/dailyreport/architecture/LoggingArchitectureRuleTest.java",
+      "sha256": "421bc3d5ac38c22084d7484d1859656f530853cf11f6718aa996b6a38278ac6a"
+    },
+    {
+      "path": "backend/tests/java/com/example/dailyreport/architecture/LoggingRules.java",
+      "sha256": "b10bec37a5092bb139cfc164b24034479c90fbf4e41759f6e8b080da4c6a6e9d"
+    },
+    {
+      "path": "backend/tests/java/com/example/dailyreport/shared/infrastructure/logging/ApplicationEventLoggerTest.java",
+      "sha256": "fc7fe79453e09bdb4e5c72ba6bdfbb4006f461aaef39db7d7d51d5e824b69ae1"
+    },
+    {
+      "path": "backend/tests/java/com/example/dailyreport/shared/infrastructure/logging/LogRotationTest.java",
+      "sha256": "8300bbe71cbad684e6123437ece1c49a951eb67e1a744217566b7bf307126639"
+    },
+    {
+      "path": "backend/tests/java/com/example/dailyreport/shared/infrastructure/logging/RequestLogFilterTest.java",
+      "sha256": "11da9a9686610a1cc2af9c735ae7c99dc48c0db2a12a70852fbdbc021970c49d"
+    },
+    {
+      "path": "backend/tests/java/com/example/dailyreport/shared/infrastructure/persistence/DataAccessTest.java",
+      "sha256": "22c99c34d8bdfc29b617fb123e8f705a60a8af11a202657cfd3d959714d1c91c"
+    },
+    {
+      "path": "backend/tests/java/com/example/dailyreport/shared/presentation/ApiErrorHandlerTest.java",
+      "sha256": "45fdf74a1c2c389147baea94e01b0b02e8d812d0f546f92ae3e6eb8e4f55970b"
+    },
+    {
+      "path": "backend/tests/java/com/example/dailyreport/shared/presentation/ImmutableDtoTest.java",
+      "sha256": "80fedf37ac05bc77721065d3578a69589f8c7a2f370f7590718267e511631dd2"
+    },
+    {
+      "path": "docs/ADR/001-開発技術とDB初期化.md",
+      "sha256": "0252ace8b7a92d3d3c0b5826ae0c3d48055a44853d341b049fc05cac2eb0129e"
+    },
+    {
+      "path": "docs/ADR/002-Cookieセッション認証.md",
+      "sha256": "ef7d6a2e629d6a7e7373021bb048ce127d2d61e7b092e2a43e3f1055a72d5860"
+    },
+    {
+      "path": "docs/ADR/003-設計資料の対象と構成.md",
+      "sha256": "e18e4e36969482cc9f395d38271d45e0b7c7fc279429a43cb8bcad98853bc52e"
+    },
+    {
+      "path": "docs/ADR/004-マスタ名称と休憩時間帯の制約.md",
+      "sha256": "ea5a6f61f31980e60060ffde4ab3fb3dbe6694116cb25ebfc17763a36bc15226"
+    },
+    {
+      "path": "docs/ADR/005-共通DataAccessによるDBアクセス.md",
+      "sha256": "5c849bf78262ae88d7c74966983385ba7e22ad60be859bb2c11e150cba3e5cf6"
+    },
+    {
+      "path": "docs/ADR/006-ArchUnitによる構造の検査.md",
+      "sha256": "f61018fe3e21cdff15c64f80a194fb1e3beabef90aa55f0733269e73e70c8273"
+    },
+    {
+      "path": "docs/ADR/007-SpotlessによるJava書式統一.md",
+      "sha256": "6229b7396e798c2383862f31db978a89008e3cfe9d4306cae3ca53881632a17f"
+    },
+    {
+      "path": "docs/ADR/008-ADRと作業ログの役割分担.md",
+      "sha256": "65041ddd4656d7e820739f1e8ef7a9d779017df3d971bb63fd5c0fb8f4fd64fc"
+    },
+    {
+      "path": "docs/ADR/009-PMDによるJava静的解析.md",
+      "sha256": "83c9398c7f189945aae659a6d779cffaf8522ab5dc44fd824635784d97af4270"
+    },
+    {
+      "path": "docs/ADR/010-個人名を使わないパッケージ命名.md",
+      "sha256": "dacc21a0fae0376143739afe66d204982184a15c24264bc689fd349b6c288ce6"
+    },
+    {
+      "path": "docs/ADR/011-ログイン入力検証とエラー表示.md",
+      "sha256": "d2586bda093c509b82f06d30d6dd880e75ef69de61f6e18bfca1aeadc54e81e4"
+    },
+    {
+      "path": "docs/ADR/012-例外処理とアプリケーションログ.md",
+      "sha256": "29afc786fb0a6c45f3c31eb014a27806273160dc6394c74471ba74d25be41d8a"
+    },
+    {
+      "path": "docs/ADR/013-パスワード長の文字数検証.md",
+      "sha256": "12cfe4c7e62167629a020b2bffa1a1bac0ce9af09d155216bd5923d5da51c395"
+    },
+    {
+      "path": "docs/ADR/014-入力チェックと表示文言のAPI集約.md",
+      "sha256": "0888c99c42fe00ab240750ce5fc09141e5a39b57361ef19647ebacccf9d4edee"
+    },
+    {
+      "path": "docs/ADR/015-フロント静的解析とSpotBugs.md",
+      "sha256": "5e1dbdeeed7b5aac19a1629d1e6888d6ca20aa9f4bf2e8ae32a45968631e3330"
+    },
+    {
+      "path": "docs/ADR/016-WSLによるテストとビルド.md",
+      "sha256": "76664281275b7f00ef0991cdf0311071a6b706dc0bb9f7f9cd9a1f70cca271ee"
+    },
+    {
+      "path": "docs/ADR/017-業務アクセス基準のセッション失効.md",
+      "sha256": "469f42b24c19e02fabd702c563d6bafef80e35eb80d925819211a499f5397500"
+    },
+    {
+      "path": "docs/ADR/018-ローカルテスト実行の機能別分離.md",
+      "sha256": "4165c28083ce9685c5aece0fa8dcc52ede5261cd13aacd308f5368fa23376614"
+    },
+    {
+      "path": "docs/ADR/README.md",
+      "sha256": "aa8b7963a08aeceb9bce89d02b9f8e60c9fcd44738d4d7d4df8ef1520a07a74a"
+    },
+    {
+      "path": "docs/設計書/README.md",
+      "sha256": "d05207392978a1b12c98a539f1f57fb562da24f35f6c78ad22951ee853d1348b"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/DB共通設計.md",
+      "sha256": "04ed3a7412196b09766eacf619d063f9d880a5978c1a31e62c1d75b5c2d095d8"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/DB区分一覧.md",
+      "sha256": "9599162ddb2cbf8025cd3ae4501de1dc3594b6eaf7ffbc0b807c2e837413cc27"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/DB定義/README.md",
+      "sha256": "8fd50600f27f18c44e20df8460c8d8304d98c1eef5e10f9018b83b074d041f4d"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/DB定義/上長グループ権限（manager_group_permissions）.md",
+      "sha256": "7162e06178c9c51389c5484d7aa4c30099f17d636d9547bf843a83bfb200bbb8"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/DB定義/休憩区分（break_types）.md",
+      "sha256": "d99733f73e9a65f011022016e3be955120d491920d7f36b1051fc91978f533a9"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/DB定義/休憩時間帯（break_type_periods）.md",
+      "sha256": "de85b0486dbc6e5be0923273c7b8a2cfa4f83056a48b05f8da16689613081031"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/DB定義/休日区分（holiday_types）.md",
+      "sha256": "1baa2c5d8e7661c7099aaac25f7a9b97c27484fec64d1c831bb634b8851fb457"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/DB定義/作業分類（work_categories）.md",
+      "sha256": "889a4027fcc060c9c6c869d4969b7cc6189be2e71f50deef0d28ea72d921b243"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/DB定義/利用者（users）.md",
+      "sha256": "5560e696705acafcbc9cccfbf59a8c843c5b30c91c1516b04981201b36bd5d6f"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/DB定義/勤務区分（work_time_types）.md",
+      "sha256": "ff56181cd4256006a86b9542e11306431ba7eec326f251c1d297a3ac608e666b"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/DB定義/日報ヘッダ（daily_reports）.md",
+      "sha256": "691828613ffe93e539b0eb03bfbd8561199cce9dc8173da128447371bde003ca"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/DB定義/日報作業明細（daily_report_work_items）.md",
+      "sha256": "fe2054caa51ae55ef3365240c929de1cd5dc5e25024ef547d9411bffe97e8d83"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/DB定義/案件（projects）.md",
+      "sha256": "5f878ccedcfed38f36bdda515310beb46871fef8a22f7e6b08bc906ace83673f"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/README.md",
+      "sha256": "7eb296cb353705902245e280ff9724bf8917adfb2f4ec6094eb8d447fa5f5a01"
+    },
+    {
+      "path": "docs/設計書/基本設計/DB設計/リレーション図.html",
+      "sha256": "9f8b124065e071c493b424c01d920f013a3ba4232c3e266090f102eb6e410018"
+    },
+    {
+      "path": "docs/設計書/基本設計/README.md",
+      "sha256": "e671ad36c3278b5231fb4c14328c95309e7f37e699557d5ef81d778862f8a3df"
+    },
+    {
+      "path": "docs/設計書/基本設計/ログイン/基本設計.html",
+      "sha256": "9b29ba04f37d4bd0a21e0f421a3cebcf3855542717e53586ba393f8b7ea10c09"
+    },
+    {
+      "path": "docs/設計書/基本設計/日報検索/基本設計.html",
+      "sha256": "53d1a804ccb0430a552b1cbb825e910de81b2407ea4900b970b2e54105c47cc9"
+    },
+    {
+      "path": "docs/設計書/基本設計/日報登録/基本設計.html",
+      "sha256": "f1f6394fee4ee257d7d2edf824538a2578b4685033b9f835cd1649ef16edc94f"
+    },
+    {
+      "path": "docs/設計書/基本設計/機能一覧.md",
+      "sha256": "33bc17b2689ce2f0906ca17bde2d0031404d56fa7963ac23db5e694b7a69a225"
+    },
+    {
+      "path": "docs/設計書/基本設計/画面表示共通ルール.html",
+      "sha256": "3609cf354fcc7c55b8175fa2622c5b9ffd7313d2ca1e752ab68069d5768cb197"
+    },
+    {
+      "path": "docs/設計書/基本設計/画面遷移図.html",
+      "sha256": "47ee5a63e889719a2156ec5138491bd9e9dc61d45bb68c0e495c071bf6c21199"
+    },
+    {
+      "path": "docs/設計書/基本設計/非機能要件.md",
+      "sha256": "f7f2af8f3e6af599ad1e47ab6e69a2f392c18e178b7bc9e8394a5f2642422cf9"
+    },
+    {
+      "path": "docs/設計書/詳細設計/API一覧.md",
+      "sha256": "3ef258f2e0b6330f596988aa8297222fde432e68c1b76875e536e77f6d64dc1a"
+    },
+    {
+      "path": "docs/設計書/詳細設計/DBアクセス方式.md",
+      "sha256": "0b504e3373d928c894175ec0fd11a37437a233ddfec75009bce69b9a9a38c716"
+    },
+    {
+      "path": "docs/設計書/詳細設計/例外処理・ログ方式.md",
+      "sha256": "3cc41491f38b07b257dd1cb17d691d17bb4bdd96534f52d1aef434f09523ec8c"
+    },
+    {
+      "path": "docs/設計書/詳細設計/受け入れ条件.md",
+      "sha256": "262d246148b31347a42b76b2aba7d0b4ed2780e19b1bfdf476c2f85cb78d06ed"
+    },
+    {
+      "path": "docs/設計書/詳細設計/認証・セッション方式.md",
+      "sha256": "6b1ed117196272c401a05442d1c391d88d39de2a4dc035135413a5fdfd863f96"
+    },
+    {
+      "path": "docs/設計書/詳細設計/静的解析ルール.md",
+      "sha256": "d5bac02f3cc62a51346f9fd153f3e2ca9c7e14ebc906638d9eba0267375a7a2d"
+    },
+    {
+      "path": "docs/開発/README.md",
+      "sha256": "8312d80569d11d81fc15f93147abf09b1c1b4319e23dfb08424f066d91b5a748"
+    },
+    {
+      "path": "docs/開発/WSL実行環境.md",
+      "sha256": "678b35dee48ff73547549828e2ae0b3794c4c2534b9bbd1f276f04bbd0387e4b"
+    },
+    {
+      "path": "docs/開発/ソースコメント規則.md",
+      "sha256": "c66c4dfd59949bfe515eb80eb06df0c484aeba2f00fa66598463633c8a92cc36"
+    },
+    {
+      "path": "docs/開発/テスト実行.md",
+      "sha256": "92da66b84abf954488dbcfc6a4e3d4c36bfac5173345387e18f667e0709bc8c6"
+    },
+    {
+      "path": "docs/開発/ファイル命名規則.md",
+      "sha256": "78b79252b8326d6383b317c486d01f5101590e8792d817fd0c53bad9db94840a"
+    },
+    {
+      "path": "docs/開発/再現性測定.md",
+      "sha256": "d6641f3941d5e7e132293651a79f0af796ba8899279dddedb461f6b8ee372759"
+    },
+    {
+      "path": "docs/開発/資料・作業記録の運用.md",
+      "sha256": "f9fc6f15b356498de98fc77d3eeaa221be62e6426af6f2b9904f5b2d8309f789"
+    },
+    {
+      "path": "docs/開発/開発構成.md",
+      "sha256": "f519dabea812c2291f6d4d9bc677b3efa94e2d5f5688a1f0b1a964707e3773bc"
+    },
+    {
+      "path": "frontend/.prettierignore",
+      "sha256": "c0f35f1d1f5291920154590fdfd83c7cf4ec6c73bc19ecf1f31d810e493f4ee2"
+    },
+    {
+      "path": "frontend/.prettierrc.json",
+      "sha256": "48f14837efd62d09db15e6752738140b39d3b8d7395a175d6c1357021646539d"
+    },
+    {
+      "path": "frontend/eslint.config.mjs",
+      "sha256": "7075c62c8f99692bac0b2f6e8d9d5b75f5456f2ff3f1b49791f2732a26c7ddb7"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "0d54d9b7058852db076da5f66b5120a32783b5cde6ff0a9632150f983b73ceec"
+    },
+    {
+      "path": "frontend/src/shared/infrastructure/api-client.ts",
+      "sha256": "b2a1bc11946b920be24910dd7870e916ea720c6e7196a28f651fe4bb6fd3a0d7"
+    },
+    {
+      "path": "frontend/src/shared/presentation/page-lifecycle.ts",
+      "sha256": "3bb34a6162fba407cb496d0c4a84b79deb066f2ecf3732cc249f953ac14f0cbc"
+    },
+    {
+      "path": "frontend/tests/shared/infrastructure/api-client.test.ts",
+      "sha256": "c6965e3c1987158c5e025d3640b5d29d90b46ab61b93b0b11a5db502fd301b43"
+    },
+    {
+      "path": "frontend/tests/shared/presentation/page-lifecycle.test.ts",
+      "sha256": "65015a5620e71cb7351d12f4452039a3a6b15d33094336c237d0bf5f13547897"
+    },
+    {
+      "path": "frontend/tests/support/setup.ts",
+      "sha256": "bfa7e5cf4e254711c1969458a427bdee623b2e198d2b84e089d3be89b0ef2b1f"
+    },
+    {
+      "path": "frontend/tsconfig.app.json",
+      "sha256": "a1aabdea146a055bab303da46d3cafe26ddd2900055901a69897a35ec0c17c6b"
+    },
+    {
+      "path": "frontend/tsconfig.eslint.json",
+      "sha256": "e7adc260cdc7aff73592c1f490c174e2b2f7bb253bdb02782332834c92a35631"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "sha256": "e8d6f7b50828db3953e21c7e92584f9206b3cd2551b4012507372afbb7fe9ce3"
+    },
+    {
+      "path": "frontend/tsconfig.node.json",
+      "sha256": "e6a630cab1b49e23234688d840146f3c5f541f50c9529bad051c2d729e3eb4fd"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "sha256": "5a727d198ff9ebed00bea832adb807730717a62debf1890ea8c710e2a5cd619c"
+    },
+    {
+      "path": "frontend/vitest.config.ts",
+      "sha256": "ca7670abbed6fc223903013297cceafbf1aed67202b433e9b57d3def94061af9"
+    },
+    {
+      "path": "package.json",
+      "sha256": "3f6a7b8e30b497ad9e5cf49fd54d6320d229e357812e75e585e61b40f90cf394"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "9768df89c910d6f91ad12cd59d63cb2a4bb8a2d418498992a955e5f5f714b3c1"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha256": "0024167147c6d11d5445429e10be9a2a85732a9106e05a305055a714c12b0cf3"
+    },
+    {
+      "path": "scripts/activate-toolchain.ps1",
+      "sha256": "c50c14239d4ebbf0d860d73d051bb9514e7c24fdfbcc9fc17f83774434259b3b"
+    },
+    {
+      "path": "scripts/database.ps1",
+      "sha256": "a7411add8148bd5b0bbf92d31ef6a0d27abdb5b6e358a1f61f969c56ab13b5b4"
+    },
+    {
+      "path": "scripts/install-toolchain.ps1",
+      "sha256": "ff3a1676b7306c601e420b87418d756e3533da9b3a0124ac92bd414c6c25e2f5"
+    },
+    {
+      "path": "scripts/local-postgres.ps1",
+      "sha256": "7a8fb5ad9d05114991eb099d2d08af0844ad3111f838696e8cda5f45a6123b68"
+    },
+    {
+      "path": "scripts/start-backend.ps1",
+      "sha256": "ef6a0132a6c7e41f0dcfb91a60ddcec6096dfb8c1c3b78c9e6b3e4981c65da46"
+    },
+    {
+      "path": "scripts/start-backend.sh",
+      "sha256": "70bdccfdf6d2cf87c47b9391595a4fe8702512e1cbee607447f7a0a5070567d4"
+    },
+    {
+      "path": "scripts/start-dev.ps1",
+      "sha256": "53abbd6eb10aff6d72295467c8df77b688d06e96656987e324d5402627aabf6f"
+    },
+    {
+      "path": "scripts/stop-dev.ps1",
+      "sha256": "112c1d76038442307b58bd105c78803eaa84328c8c804b5afb986b5afce7bcb6"
+    },
+    {
+      "path": "scripts/test-backend.ps1",
+      "sha256": "cf9fa6cf66463fe048402f00fded4e02a7cc495698463d508d97fad4db047208"
+    },
+    {
+      "path": "scripts/test-scope.py",
+      "sha256": "76054a47bfe343bd39e6a4ea64afca92387daf5e65207bf8873d5ecbcb79be19"
+    },
+    {
+      "path": "scripts/test-scopes.json",
+      "sha256": "08111b279d03daf48ecde1d518a40f39be2dcb0bcc2cc1a931c43072900566f3"
+    },
+    {
+      "path": "scripts/tests/test_markdown_quality.py",
+      "sha256": "55ba5a74f5a82e4a66f0088486139efef03cfe17742a00c98ce2327cdb5882cf"
+    },
+    {
+      "path": "scripts/tests/test_test_scope.py",
+      "sha256": "2457373d8018e0a751fc1875cccc2866afd744184cbe883d80a04da10da44b48"
+    },
+    {
+      "path": "scripts/tests/test_wsl_format_copy.py",
+      "sha256": "ed83f7d18b5b952b0f4623d74c1d5011fe3a08b1a3ee47c808fe33cb39dde912"
+    },
+    {
+      "path": "scripts/wsl-format-copy.py",
+      "sha256": "c1b2790372c6ffb9e30ea4f505ffc5a3e2e5bff1e877ac4272b4f1f5f1588e04"
+    },
+    {
+      "path": "scripts/wsl-install-system.sh",
+      "sha256": "ecf25cc12dc8c75795c36aa88cb73ef3db9e32142970ee0cb09108b3782c28f4"
+    },
+    {
+      "path": "scripts/wsl.ps1",
+      "sha256": "1decae893997458a19e64765f1570e36e514155f4c4f0d23ecdebcfbd9ba46e5"
+    },
+    {
+      "path": "scripts/wsl.sh",
+      "sha256": "78aa1095d1a04be0d3ed1a857f3ec8b89034acf698f20266035fc27ec7749fb7"
+    },
+    {
+      "path": "skills/pre-implementation/SKILL.md",
+      "sha256": "bda84315375c30f8f03c9412f81d1e29556dbb77f42cb4d60db7ecd67ad2cc93"
+    },
+    {
+      "path": "skills/pre-implementation/agents/openai.yaml",
+      "sha256": "5abf3e00ad3351a7b9e4ba9a344b217e6ba7d39c2efe2f0b1fb2cd07374cb404"
+    },
+    {
+      "path": "skills/pre-implementation/assets/detailed-design-template.html",
+      "sha256": "0933b052039f78a7cd3d239382d1e8e57bf67d5d25aea20426257bb4dbebd011"
+    },
+    {
+      "path": "skills/pre-implementation/assets/test-cases-template.html",
+      "sha256": "88206e237af02a3e8fb526886456d4a57bb266d1e539cdf69fec2619438fb3a4"
+    },
+    {
+      "path": "skills/pre-implementation/assets/test-cases-template.json",
+      "sha256": "9462903c2c550995470a0845d3870e6a25e9d1833e04bdf86c77ca76c82b0099"
+    },
+    {
+      "path": "skills/pre-implementation/references/detailed-design.md",
+      "sha256": "71e1431ee9a5f0d10469763a53572f5a1d11b1b6034a855a660cf00b644d1141"
+    }
+  ],
+  "updatedAt": "2026-10-20T07:14:19+09:00",
+  "updateReason": "WORK-097: テスト設計の進め方も現行から削除。計画・ケースは新設。",
+  "relocationsAfterBaseline": [
+    {
+      "work": "WORK-115",
+      "from": "skills/pre-implementation/assets/agreement-template.html",
+      "to": "skills/pre-implementation/assets/detailed-design-template.html"
+    },
+    {
+      "work": "WORK-115",
+      "from": "skills/pre-implementation/references/design-agreement.md",
+      "to": "skills/pre-implementation/references/detailed-design.md"
+    }
+  ],
+  "baselineNote": "filesとSHA-256は開始時の記録として保持する。WORK-115のスキル改訂・資源改名は開始後の変更で、relocationsAfterBaselineは現在の配置への案内。今回作成した機能別詳細設計は再実装中の成果物であり、開始時入力へ追加しない。"
+}

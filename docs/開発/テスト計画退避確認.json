@@ -1,0 +1,751 @@
+{
+  "work": "WORK-096",
+  "checkedAt": "2026-10-20T07:11:15+09:00",
+  "destination": "../AIProject-1版/docs/設計書/テスト設計",
+  "result": "すべて既存の1版に同一内容で保存済み。重複コピー・上書きなし。現行に旧計画/具体ケースなし。",
+  "filesChecked": 182,
+  "versionManifestFilesChecked": 471,
+  "keptDevelopmentRules": [
+    "docs/設計書/テスト設計/テスト設計の進め方.html",
+    "docs/開発/テスト実行.md"
+  ],
+  "files": [
+    {
+      "path": "docs/設計書/テスト設計/index.html",
+      "sha256": "df02694db059b1c27e034c9ea72972f16b58327de38a39dbdfd334cc500b3b55"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ミューテーション確認結果.json",
+      "sha256": "7d0a9771af1f731689298a5ff02f08a637a20cf76064ec81d6873a91aefb0951"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/index.html",
+      "sha256": "01635c2edfde804c4a692fc8a4d97005af611dbd632f613ad55981d51bb500bb"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/login-code-review-work-077.html",
+      "sha256": "343d2e5302bbb3fb8c6296a64564db4b15bf0dce70116c679fb65536b67eb235"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/login-fixes-work-078.html",
+      "sha256": "8b63f5393730b0aa364cbe3ccf4effd8ae523d40e6256ec3e5a82adf72c2a638"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/ケース.csv",
+      "sha256": "a08dc84d52bda3cd5382412429e7bbda56ac653d82d7f8d4a189da6dafa0ad53"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/ケース.json",
+      "sha256": "991bdcb83207d4a4b435bd890f5fba34a723e8e614c77953443fc4a091d57696"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/レビュー結果.html",
+      "sha256": "68d5cdd92c4317682e71e0d20c5d76eeb50ff3476b3cb8cc53616a6215b9b780"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/ASCII-100-修正前.png",
+      "sha256": "d4248b97b135e6a5a9ca8b2b4a50aa9b3fb271e6f566ba2ee9a919ce35438f94"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/backend-auth/TEST-com.example.dailyreport.auth.application.LoginInputValidatorTest.xml",
+      "sha256": "2eaf5ab7ed55ada4fcff87b3acb1cf70c03e2bcb141d81a2e3380cf6f4adfa6e"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/backend-auth/TEST-com.example.dailyreport.auth.infrastructure.security.SessionActivityPolicyTest.xml",
+      "sha256": "47e978dc725cf3163ee8c51f5381e5f57f55ee86dd22158fed2d9a4b27b8ff58"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/backend-auth/TEST-com.example.dailyreport.auth.presentation.AuthControllerTest.xml",
+      "sha256": "fbc78753920f002b9e7e5e018a12987c164baef449cfb0bd0d7ddfb9bd81e08d"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/backend-auth/TEST-com.example.dailyreport.auth.presentation.AuthErrorHandlerTest.xml",
+      "sha256": "0c56c6a0b37c8a86d4ce665e223b2b325246bf554e504708b04d2a73a105363f"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/backend-auth/TEST-com.example.dailyreport.auth.presentation.LoginCaseContractTest.xml",
+      "sha256": "88dc7db50eb7f6f497c91b6c647e2576199b7a0100fc981d55e49af905c3e420"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/backend-auth/TEST-com.example.dailyreport.auth.presentation.LoginCaseLoggingTest.xml",
+      "sha256": "1b1352f202d9b93aca5da5d24aae7ca90a13e541b5b03ff4096664fa30c3e859"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/index.html",
+      "sha256": "56f859144396366d58ae69ea711c1bb86d088304825146fd5d11471da9fb41cd"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-1280px-with-CSS-zoom-100--chromium/layout.png",
+      "sha256": "18dc7c62fb447346e15888a289e993ca8a03ffd513d5278a2d592e9336607172"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-1280px-with-CSS-zoom-100--chromium/test-failed-1.png",
+      "sha256": "18dc7c62fb447346e15888a289e993ca8a03ffd513d5278a2d592e9336607172"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-1280px-with-CSS-zoom-100--chromium-retry1/test-failed-1.png",
+      "sha256": "18dc7c62fb447346e15888a289e993ca8a03ffd513d5278a2d592e9336607172"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-1280px-with-CSS-zoom-100--chromium-retry2/test-failed-1.png",
+      "sha256": "18dc7c62fb447346e15888a289e993ca8a03ffd513d5278a2d592e9336607172"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-1280px-with-CSS-zoom-200--chromium/layout.png",
+      "sha256": "b10b878a4291633301cb77b734bc60f1e5e0349d591ac007bce9e7dafd2ed73a"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-1280px-with-CSS-zoom-200--chromium/test-failed-1.png",
+      "sha256": "609b281753edce6ec7039e41f14c14ccf4e9ace560a2334223223900242eb2e4"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-1280px-with-CSS-zoom-200--chromium-retry1/test-failed-1.png",
+      "sha256": "609b281753edce6ec7039e41f14c14ccf4e9ace560a2334223223900242eb2e4"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-1280px-with-CSS-zoom-200--chromium-retry2/test-failed-1.png",
+      "sha256": "609b281753edce6ec7039e41f14c14ccf4e9ace560a2334223223900242eb2e4"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-360px-with-CSS-zoom-100--chromium/layout.png",
+      "sha256": "de557db9f43f228dfae3c880746664eea0bb863e093054dc7939b21be2bfccc1"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-360px-with-CSS-zoom-100--chromium/test-failed-1.png",
+      "sha256": "de557db9f43f228dfae3c880746664eea0bb863e093054dc7939b21be2bfccc1"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-360px-with-CSS-zoom-100--chromium-retry1/test-failed-1.png",
+      "sha256": "de557db9f43f228dfae3c880746664eea0bb863e093054dc7939b21be2bfccc1"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-360px-with-CSS-zoom-100--chromium-retry2/test-failed-1.png",
+      "sha256": "de557db9f43f228dfae3c880746664eea0bb863e093054dc7939b21be2bfccc1"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-360px-with-CSS-zoom-200--chromium/layout.png",
+      "sha256": "b95ee5f59987fe7f9608a4de0920b87e7ba6ebb2366387796bff7b3b1b7a1d07"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-360px-with-CSS-zoom-200--chromium/test-failed-1.png",
+      "sha256": "a2b15850217b3349e7d4c420128f522094a62b97e77a6c4a05c6c9b70e6eecfc"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-360px-with-CSS-zoom-200--chromium-retry1/test-failed-1.png",
+      "sha256": "a2b15850217b3349e7d4c420128f522094a62b97e77a6c4a05c6c9b70e6eecfc"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-360px-with-CSS-zoom-200--chromium-retry2/test-failed-1.png",
+      "sha256": "a2b15850217b3349e7d4c420128f522094a62b97e77a6c4a05c6c9b70e6eecfc"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-768px-with-CSS-zoom-100--chromium/layout.png",
+      "sha256": "65ffcfda11d44a5639adf1a671b63317a3a25ff390fcff989e2affcd8bbad8d4"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-768px-with-CSS-zoom-100--chromium/test-failed-1.png",
+      "sha256": "65ffcfda11d44a5639adf1a671b63317a3a25ff390fcff989e2affcd8bbad8d4"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-768px-with-CSS-zoom-100--chromium-retry1/test-failed-1.png",
+      "sha256": "65ffcfda11d44a5639adf1a671b63317a3a25ff390fcff989e2affcd8bbad8d4"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-768px-with-CSS-zoom-100--chromium-retry2/test-failed-1.png",
+      "sha256": "65ffcfda11d44a5639adf1a671b63317a3a25ff390fcff989e2affcd8bbad8d4"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-768px-with-CSS-zoom-200--chromium/layout.png",
+      "sha256": "0df91118076cda294b6449648bdd8fce0b803b3ba76fd921c681b85222983d44"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-768px-with-CSS-zoom-200--chromium/test-failed-1.png",
+      "sha256": "3f948aa3be4949ca654cfeb2351685ac8d4444574a780ed74008655ae30e0892"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-768px-with-CSS-zoom-200--chromium-retry1/test-failed-1.png",
+      "sha256": "3f948aa3be4949ca654cfeb2351685ac8d4444574a780ed74008655ae30e0892"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-cases-LGN-085-layout-at-768px-with-CSS-zoom-200--chromium-retry2/test-failed-1.png",
+      "sha256": "3f948aa3be4949ca654cfeb2351685ac8d4444574a780ed74008655ae30e0892"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-120-produ-22a1d--the-approved-initial-state-chromium/actual.png",
+      "sha256": "9ed1f0953b5414eb54c10c73f489396ff99822466c50b2ce9db5e175429e974f"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-120-produ-22a1d--the-approved-initial-state-chromium/comparison.json",
+      "sha256": "b891655fda63493a3aa8b1e03f98bd6406c533e2f88d0520a96d8f33250fe3f3"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-120-produ-22a1d--the-approved-initial-state-chromium/diff.png",
+      "sha256": "502ecc1925ebe75bc59eecee0d81ee37989245c9e803a554c2d86ecbe8cf1889"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-120-produ-22a1d--the-approved-initial-state-chromium/overlay.png",
+      "sha256": "10a6291a240e7a2dc4d6d05bc359059d9ccb88acc1e7da043af8865d24a28cbb"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-120-produ-22a1d--the-approved-initial-state-chromium/reference.png",
+      "sha256": "d3524b67faef552c252a8603081b24fc6812fbe7816f9dc23e0d9906a605a0ee"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-121-compa-49118-oved-invalid-ID-error-state-chromium/actual.png",
+      "sha256": "89bdae3ab49cd0f735a2dd9a5af6168a16604a2f8ce5d4b2989760a2e735af34"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-121-compa-49118-oved-invalid-ID-error-state-chromium/comparison.json",
+      "sha256": "68fc92567ebbfeae635d9f7fe9c8166b10fc04337b57abeffdd78c937062a54f"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-121-compa-49118-oved-invalid-ID-error-state-chromium/diff.png",
+      "sha256": "36272a663098e0569e394e4ba89417e05e84cfdfb4415d7c92316cd9c81a6044"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-121-compa-49118-oved-invalid-ID-error-state-chromium/overlay.png",
+      "sha256": "41a6b5691902840c842a0f00e598bfe6aa355f9349fe513b116389e5f9b971f7"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-121-compa-49118-oved-invalid-ID-error-state-chromium/reference.png",
+      "sha256": "b1c25344b4d55b418a577faef31f9aabe0ee6b7a16bf178045ff3a8d544b725b"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-0dd12-tual-at-768px-CSS-zoom-100--chromium/actual.png",
+      "sha256": "9ed1f0953b5414eb54c10c73f489396ff99822466c50b2ce9db5e175429e974f"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-0dd12-tual-at-768px-CSS-zoom-100--chromium/comparison.json",
+      "sha256": "1df68545de56d289e4d74b29ceb20d254f1b376ed372dcbc7e13c9aed0aa5ac6"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-0dd12-tual-at-768px-CSS-zoom-100--chromium/diff.png",
+      "sha256": "b8bd70400466b7b53ba334e8c86a2983daab1c847e928883f1e5675ec8c55ca7"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-0dd12-tual-at-768px-CSS-zoom-100--chromium/overlay.png",
+      "sha256": "ae81751b7372c97dc2e650d3d7d84a79a8e50e768c634707296199aa9551a0ee"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-0dd12-tual-at-768px-CSS-zoom-100--chromium/reference.png",
+      "sha256": "3146af8c2afef02438c76358e3bbd72470075e59f1e0299fb80ecb79739356ec"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-1f089-ual-at-1280px-CSS-zoom-200--chromium/actual.png",
+      "sha256": "b7bc2c62d993d185fd9c27289f38adec5b20343ef4dfa941d71eef9c0e211100"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-1f089-ual-at-1280px-CSS-zoom-200--chromium/comparison.json",
+      "sha256": "b3f4a720ce2200c370e3a86451475767839007d5c83d9edef2cfdf5ace131193"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-1f089-ual-at-1280px-CSS-zoom-200--chromium/diff.png",
+      "sha256": "6d498460164b4aa66e9353db94a0278d3a442ce72b949b685cff1af95c9ff5bb"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-1f089-ual-at-1280px-CSS-zoom-200--chromium/overlay.png",
+      "sha256": "8992931f1d9361deaf4bde46df5dc8c9434a778742fc005588a5e18e086fb174"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-1f089-ual-at-1280px-CSS-zoom-200--chromium/reference.png",
+      "sha256": "d2851dc8c4753b4bf53166c954c07219203ecee3aea8a9d8c6483328a483e5b3"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-7138f-ual-at-1280px-CSS-zoom-100--chromium/actual.png",
+      "sha256": "9ed1f0953b5414eb54c10c73f489396ff99822466c50b2ce9db5e175429e974f"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-7138f-ual-at-1280px-CSS-zoom-100--chromium/comparison.json",
+      "sha256": "fdbea359a5497d2ecc4fb84ed70850901fd75ba9dcf78d6cf220877414fddf43"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-7138f-ual-at-1280px-CSS-zoom-100--chromium/diff.png",
+      "sha256": "502ecc1925ebe75bc59eecee0d81ee37989245c9e803a554c2d86ecbe8cf1889"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-7138f-ual-at-1280px-CSS-zoom-100--chromium/overlay.png",
+      "sha256": "10a6291a240e7a2dc4d6d05bc359059d9ccb88acc1e7da043af8865d24a28cbb"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-7138f-ual-at-1280px-CSS-zoom-100--chromium/reference.png",
+      "sha256": "d3524b67faef552c252a8603081b24fc6812fbe7816f9dc23e0d9906a605a0ee"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-95a80-tual-at-768px-CSS-zoom-200--chromium/actual.png",
+      "sha256": "7dc26893a51159496f7192167e6ee9da81d75d137402184221a0dd5e88ab5ef6"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-95a80-tual-at-768px-CSS-zoom-200--chromium/comparison.json",
+      "sha256": "fff62d1d8688778bb0ec402b71f4ab5ddd17d4df4cb7a015279bd461c216d350"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-95a80-tual-at-768px-CSS-zoom-200--chromium/diff.png",
+      "sha256": "97116f4be0082cd257b442843b3b4c07a1a35b0a46d60dc778a132649c169e25"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-95a80-tual-at-768px-CSS-zoom-200--chromium/overlay.png",
+      "sha256": "5ef8504c7818c14c31208591789f900402bf18639fb6a228404f345ecdf1351a"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-95a80-tual-at-768px-CSS-zoom-200--chromium/reference.png",
+      "sha256": "11f8a3e4559b012801c7f6d010e94909a556ab93a9b32f78a013b20eb303c50b"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-f0c47-tual-at-360px-CSS-zoom-100--chromium/actual.png",
+      "sha256": "e7aaa82ba511b1d84c0069b13f97007a49e32e7cfe6e81242e2a1ad446787794"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-f0c47-tual-at-360px-CSS-zoom-100--chromium/comparison.json",
+      "sha256": "d36740422c8a559b38bbade5ec34c3c3bf1dfa6374ab3d73c1e1dee93b744a0d"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-f0c47-tual-at-360px-CSS-zoom-100--chromium/diff.png",
+      "sha256": "f2fda9c8f56f5573d81422a5401ecd19fb8fe491df904cb2de9eb796359590b3"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-f0c47-tual-at-360px-CSS-zoom-100--chromium/overlay.png",
+      "sha256": "8e502a74b6b8bdba584158e7311341ade30885f997db9403addcd18c8c372245"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-f0c47-tual-at-360px-CSS-zoom-100--chromium/reference.png",
+      "sha256": "0504f4765e8090f6d7cbba42b1e32105fe446f36f58cc90c7a69baf16ab18c02"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-fe308-tual-at-360px-CSS-zoom-200--chromium/actual.png",
+      "sha256": "db685914765faf974a2cb8d6d095f0643d33c5af9d25b7fe8d9b8b3d5f5f9e6c"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-fe308-tual-at-360px-CSS-zoom-200--chromium/comparison.json",
+      "sha256": "139de7d4f4ef7658ed4ba8d091c66eba6fea7868e7a0fcbfc52108ea1deca26a"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-fe308-tual-at-360px-CSS-zoom-200--chromium/diff.png",
+      "sha256": "c3ac5ebad1e6f2d1232d43d9dd66c503708b0f0d85ca62c88df83fc6c715c2ef"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-fe308-tual-at-360px-CSS-zoom-200--chromium/overlay.png",
+      "sha256": "34c3bcc14d2ac41c0aae82e12fd3b55dc8ebc49a7ba0db2d83b66dffa9da3bdd"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-122-captu-fe308-tual-at-360px-CSS-zoom-200--chromium/reference.png",
+      "sha256": "8826f2d4c5e550f5bddb7d2d1752d799baf6bc0972d83f766e85eae04f4a613c"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-44780-cords-the-difference-region-chromium/diff.png",
+      "sha256": "6cbc38fcb5c974262bf9635f3416ed8b4b21e3bbda37a50ae5e62862841ace10"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-44780-cords-the-difference-region-chromium/mutated.png",
+      "sha256": "bdac6abc1805c5ba0531b380122dbaaa3597406866574ec693858ce51311bd27"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-44780-cords-the-difference-region-chromium/reference.png",
+      "sha256": "de7ff143ba553047f278fa2c4727f34a3ef3d682fc6bd33879091bf3db77f27e"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-44780-cords-the-difference-region-chromium/region.json",
+      "sha256": "140b64c413899ad37b82ddadb4780b3b96b6f877c31c797ab29a99c5b5f0deee"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-78159-cords-the-difference-region-chromium/diff.png",
+      "sha256": "3cfeaac0606c6c4ab072ca8d308b0bd281cbb205eec517433eea45a1c84fd5b8"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-78159-cords-the-difference-region-chromium/mutated.png",
+      "sha256": "56a2278f8a13851ffea809a9af37099014d42346bfe48dfed9df44bd0f5ce819"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-78159-cords-the-difference-region-chromium/reference.png",
+      "sha256": "de7ff143ba553047f278fa2c4727f34a3ef3d682fc6bd33879091bf3db77f27e"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-78159-cords-the-difference-region-chromium/region.json",
+      "sha256": "38ac0c9c1db33a892577756b4b475d2cf37ae74348d452d5d1c77437342ecf1c"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-adb4b-cords-the-difference-region-chromium/diff.png",
+      "sha256": "025b521af63d984fdb27bd13c48b06982c1b03a58d9652ae429334ef7d5ec256"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-adb4b-cords-the-difference-region-chromium/mutated.png",
+      "sha256": "a4cbd0401af5846cf3f0f60c677d572f9b9da5a8890e315f7086f285340c452b"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-adb4b-cords-the-difference-region-chromium/reference.png",
+      "sha256": "de7ff143ba553047f278fa2c4727f34a3ef3d682fc6bd33879091bf3db77f27e"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-adb4b-cords-the-difference-region-chromium/region.json",
+      "sha256": "4403ece3057a413f6d311d9e3587113e712ef54d6c02943fdf462e13e25d8c22"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-fd083-cords-the-difference-region-chromium/diff.png",
+      "sha256": "b01daeeabde8da7ee1b2548182e73195b8e60406d52e64b8ddcd7952e64315de"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-fd083-cords-the-difference-region-chromium/mutated.png",
+      "sha256": "4433638dc624033e6cd804f500b4570512554b57ccb78c6766ee57243edbe831"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-fd083-cords-the-difference-region-chromium/reference.png",
+      "sha256": "de7ff143ba553047f278fa2c4727f34a3ef3d682fc6bd33879091bf3db77f27e"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/login-visual-LGN-123-detec-fd083-cords-the-difference-region-chromium/region.json",
+      "sha256": "d49a0e104db3937a26443e1b98368524094dcd97b0cc01b9d90d08026720599d"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/playwright.xml",
+      "sha256": "3dfcbfaf8114dfe0af3b9b4e5f14bf257fe2aee9dbcee21472d7508c476d4f45"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/ケース実装対応.csv",
+      "sha256": "2382ff1d5b3b5d30885d7d7a1dd5193c979e2e95018141e1237916a9b910e764"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/基準モック版ハッシュ.json",
+      "sha256": "f04205081014a38e9fc5f4bb058f7c7db34a624d73ba0f13a210ade798961966"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-060/結果.json",
+      "sha256": "922b53cd160eeadeae7af012b69ca950fc59d5720aeb537cba90057622f2666d"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/index.html",
+      "sha256": "506abb536135f72d4b613437ca0138bbbbd74d532ab0359c0b1050bbe55b777a"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-120-produ-22a1d--the-approved-initial-state-chromium/actual.png",
+      "sha256": "75d8631cc7f0c63e8c1ff1df04c527ac361a2376ec03ef126b3866d434978123"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-120-produ-22a1d--the-approved-initial-state-chromium/comparison.json",
+      "sha256": "e71314d03c2bc538d693028ac08c824a027a92c791a900011b8d23e487e179b4"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-120-produ-22a1d--the-approved-initial-state-chromium/diff.png",
+      "sha256": "3927e16a6e0303a655c18213b554f64472da55ba6df65f5015d7d69fb17bbfe0"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-120-produ-22a1d--the-approved-initial-state-chromium/overlay.png",
+      "sha256": "fcb2bc7b89aa271e2f1425594e81d6fb39f599491c953b5999f64290e02cf6c0"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-120-produ-22a1d--the-approved-initial-state-chromium/reference.png",
+      "sha256": "75d8631cc7f0c63e8c1ff1df04c527ac361a2376ec03ef126b3866d434978123"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-120-produ-22a1d--the-approved-initial-state-chromium/test-failed-1.png",
+      "sha256": "038df0176ef69a1c9a25beacbe987ae7f370cea87819f747f34ffa818a8c53f3"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-121-compa-49118-oved-invalid-ID-error-state-chromium/actual.png",
+      "sha256": "e69d313abc6d096dcc966413bc07e8fe29126509a230484225e57386c7fdce3a"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-121-compa-49118-oved-invalid-ID-error-state-chromium/comparison.json",
+      "sha256": "1bbe8a4c1940f12144fd522282a4335c0baf789488df4d5a1b93e3f0dd149b08"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-121-compa-49118-oved-invalid-ID-error-state-chromium/diff.png",
+      "sha256": "3bf26eeb173745a0758503a64b112573adda1236700675fbc41ad811183ef0ff"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-121-compa-49118-oved-invalid-ID-error-state-chromium/overlay.png",
+      "sha256": "cfe709da6ec7528cbf41dae4ae2f0103e42ed84d2989502060409d66cd782729"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-121-compa-49118-oved-invalid-ID-error-state-chromium/reference.png",
+      "sha256": "e69d313abc6d096dcc966413bc07e8fe29126509a230484225e57386c7fdce3a"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-121-compa-49118-oved-invalid-ID-error-state-chromium/test-failed-1.png",
+      "sha256": "81516713c48c7313459086eab6513b308ec186e437d58fdc6b8070adc13eed0a"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-0dd12-tual-at-768px-CSS-zoom-100--chromium/actual.png",
+      "sha256": "a0987c24812d884934b35b3b7f208330f534340d57520189317b932c90d48e26"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-0dd12-tual-at-768px-CSS-zoom-100--chromium/comparison.json",
+      "sha256": "5533ed07f0b71436103cbcec71eab628fc0877a9a86e7c9a7fad3c242282b1ca"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-0dd12-tual-at-768px-CSS-zoom-100--chromium/diff.png",
+      "sha256": "9f9a352bdcddb6b8c2164210abb58412c0fa9f7417031e2e98babe612c9e628e"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-0dd12-tual-at-768px-CSS-zoom-100--chromium/overlay.png",
+      "sha256": "ee37d661a19c9829b120f21dac2d0c5c4a4a5db6aeccf0c44a04075a823c7c85"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-0dd12-tual-at-768px-CSS-zoom-100--chromium/reference.png",
+      "sha256": "a0987c24812d884934b35b3b7f208330f534340d57520189317b932c90d48e26"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-0dd12-tual-at-768px-CSS-zoom-100--chromium/test-failed-1.png",
+      "sha256": "4f6d32f260a42d9f7d61147d27079b4d4d26973230adf5579ffe87da16f31737"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-1f089-ual-at-1280px-CSS-zoom-200--chromium/actual.png",
+      "sha256": "a505636d90ee6e42f25bb99a16b69f408ac3b342113d541b001396795bb713b9"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-1f089-ual-at-1280px-CSS-zoom-200--chromium/comparison.json",
+      "sha256": "57c714d81c2c18b7f981112189491c5d510a243d055aa34637523deca7ccc06c"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-1f089-ual-at-1280px-CSS-zoom-200--chromium/diff.png",
+      "sha256": "6f7dfe3555f57289eda6b500d7f74c26f9c6fe8b52894dc5359f49ec54a9164e"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-1f089-ual-at-1280px-CSS-zoom-200--chromium/overlay.png",
+      "sha256": "ab59e45d694629570746fe6896b04d6e9afd4d5e3a0120647df1cb26c3807c5e"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-1f089-ual-at-1280px-CSS-zoom-200--chromium/reference.png",
+      "sha256": "a505636d90ee6e42f25bb99a16b69f408ac3b342113d541b001396795bb713b9"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-1f089-ual-at-1280px-CSS-zoom-200--chromium/test-failed-1.png",
+      "sha256": "6e7c7950b27f15b5fe601dff05ee8e6448a08581fbded992ab8ad2c58d84f8a8"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-7138f-ual-at-1280px-CSS-zoom-100--chromium/actual.png",
+      "sha256": "75d8631cc7f0c63e8c1ff1df04c527ac361a2376ec03ef126b3866d434978123"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-7138f-ual-at-1280px-CSS-zoom-100--chromium/comparison.json",
+      "sha256": "15637a8f154902c8f82c7c8e19222477cab5cfe1f9d37caeee91fd80da29be04"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-7138f-ual-at-1280px-CSS-zoom-100--chromium/diff.png",
+      "sha256": "3927e16a6e0303a655c18213b554f64472da55ba6df65f5015d7d69fb17bbfe0"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-7138f-ual-at-1280px-CSS-zoom-100--chromium/overlay.png",
+      "sha256": "fcb2bc7b89aa271e2f1425594e81d6fb39f599491c953b5999f64290e02cf6c0"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-7138f-ual-at-1280px-CSS-zoom-100--chromium/reference.png",
+      "sha256": "75d8631cc7f0c63e8c1ff1df04c527ac361a2376ec03ef126b3866d434978123"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-7138f-ual-at-1280px-CSS-zoom-100--chromium/test-failed-1.png",
+      "sha256": "038df0176ef69a1c9a25beacbe987ae7f370cea87819f747f34ffa818a8c53f3"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-95a80-tual-at-768px-CSS-zoom-200--chromium/actual.png",
+      "sha256": "a91a72eb15713749a2e72d0cdd5eac878381fe696dce1fb02930542b4f32eab5"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-95a80-tual-at-768px-CSS-zoom-200--chromium/comparison.json",
+      "sha256": "8ad2aae7d5f2e77fa5bce26b282248b721eab775c1082a5d3cc7e2bec9b585a9"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-95a80-tual-at-768px-CSS-zoom-200--chromium/diff.png",
+      "sha256": "88863fb0243addefa6702e94d52f8791a571180f498247080ca6152e4f0f899e"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-95a80-tual-at-768px-CSS-zoom-200--chromium/overlay.png",
+      "sha256": "61d9599dcce2bce6f81830f5422b28cecaa0f6b4610de12b3f49e776262e6546"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-95a80-tual-at-768px-CSS-zoom-200--chromium/reference.png",
+      "sha256": "a91a72eb15713749a2e72d0cdd5eac878381fe696dce1fb02930542b4f32eab5"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-95a80-tual-at-768px-CSS-zoom-200--chromium/test-failed-1.png",
+      "sha256": "137071654187c920925093740932f5848ff9f3bc417587cf00595ed11803fd29"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-f0c47-tual-at-360px-CSS-zoom-100--chromium/actual.png",
+      "sha256": "e9b2d0bf89d7df7bec0788c557febe2c1ee70cf4f710b7d36c005c3e8d361b45"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-f0c47-tual-at-360px-CSS-zoom-100--chromium/comparison.json",
+      "sha256": "e41297e4a85f5535680ed8c734c1c6349aa2bdb36808ee832fe7eec70092c78f"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-f0c47-tual-at-360px-CSS-zoom-100--chromium/diff.png",
+      "sha256": "611f7a5c084e17a28a1d8ce073f6bebbe88200fb79edb0e99be6197a825bc920"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-f0c47-tual-at-360px-CSS-zoom-100--chromium/overlay.png",
+      "sha256": "655cc4479beefd451c384a84365952b63881957c04c9e05c327d0795993d12b7"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-f0c47-tual-at-360px-CSS-zoom-100--chromium/reference.png",
+      "sha256": "e9b2d0bf89d7df7bec0788c557febe2c1ee70cf4f710b7d36c005c3e8d361b45"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-f0c47-tual-at-360px-CSS-zoom-100--chromium/test-failed-1.png",
+      "sha256": "e68a2d81453d7aed92f78d5b89b6ec2523a2237b255409fc465f133f4f3121fe"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-fe308-tual-at-360px-CSS-zoom-200--chromium/actual.png",
+      "sha256": "20e55683a7582d5632a536bbb6beb7da1aded6d55762d206b36f92bd26d2e30a"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-fe308-tual-at-360px-CSS-zoom-200--chromium/comparison.json",
+      "sha256": "b3410b0dc3c13528b45a1977d061f2a093c14c07e4b1eee70d18fe23579f1b18"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-fe308-tual-at-360px-CSS-zoom-200--chromium/diff.png",
+      "sha256": "1a8b8570bb843d49b2ed237864903cc44aa056e2a40153fec7961edd98999cbd"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-fe308-tual-at-360px-CSS-zoom-200--chromium/overlay.png",
+      "sha256": "8b16c5cb3aec6993a029cb43aaa3473c7d68b298ea7b1179017a583d450366d0"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-fe308-tual-at-360px-CSS-zoom-200--chromium/reference.png",
+      "sha256": "20e55683a7582d5632a536bbb6beb7da1aded6d55762d206b36f92bd26d2e30a"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-122-captu-fe308-tual-at-360px-CSS-zoom-200--chromium/test-failed-1.png",
+      "sha256": "cb011e837b8c76c1333bee7eb982ecd75d83203aa857178a2205d4408bc7f485"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-44780-cords-the-difference-region-chromium/diff.png",
+      "sha256": "c0eb75bcbed513d1daabf4d04ffd7df2c5fa21c23189ef86a15ca2954437acfd"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-44780-cords-the-difference-region-chromium/mutated.png",
+      "sha256": "6acc69776d345c28ce13216c656074321462c359504558b8fd8575e82afa46fa"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-44780-cords-the-difference-region-chromium/reference.png",
+      "sha256": "c0058387ca6cd666139b0eb6d73751f53d7b460e8544e56ddaaf45f919a0f0ef"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-44780-cords-the-difference-region-chromium/region.json",
+      "sha256": "dfe8d98881db8691f4a4b6e051cc7a0e08163bfba7af36644e76877a1d64ce0b"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-78159-cords-the-difference-region-chromium/diff.png",
+      "sha256": "266de5dbfd7f728e95dbd4e8269afaaa7a0a9ada2da3c282f0bb9e49c9225f38"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-78159-cords-the-difference-region-chromium/mutated.png",
+      "sha256": "fbfa13d1d9553dc17b6100eef7b631edd2eb4e5483ee4e10dd598fd0997d6039"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-78159-cords-the-difference-region-chromium/reference.png",
+      "sha256": "c0058387ca6cd666139b0eb6d73751f53d7b460e8544e56ddaaf45f919a0f0ef"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-78159-cords-the-difference-region-chromium/region.json",
+      "sha256": "1dc86f3316e3eb56de965b7f72fd46504be0671146787d02a7f7a00b5a51f055"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-adb4b-cords-the-difference-region-chromium/diff.png",
+      "sha256": "c4d47ca7b3a5619ed583ab0bfb893c3c95bc6bbad2e73f07bfe998b9c69481ce"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-adb4b-cords-the-difference-region-chromium/mutated.png",
+      "sha256": "dab76672c93e311321e6d2b85f5e38a875b8e653a11ff880693f2837ea4b03d2"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-adb4b-cords-the-difference-region-chromium/reference.png",
+      "sha256": "c0058387ca6cd666139b0eb6d73751f53d7b460e8544e56ddaaf45f919a0f0ef"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-adb4b-cords-the-difference-region-chromium/region.json",
+      "sha256": "a208e2181f4fb0eaf996d45daca3917a82dcf912a11565d547636ad7ae7b7df5"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-fd083-cords-the-difference-region-chromium/diff.png",
+      "sha256": "1291aab914da17b1799f491b59087cd8be6c5d4329f198d0da817d1972258f05"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-fd083-cords-the-difference-region-chromium/mutated.png",
+      "sha256": "2e9a4998baa608df94fb66835d0053b02f111e3825149aa5549d343668bd5f04"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-fd083-cords-the-difference-region-chromium/reference.png",
+      "sha256": "c0058387ca6cd666139b0eb6d73751f53d7b460e8544e56ddaaf45f919a0f0ef"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/login-visual-LGN-123-detec-fd083-cords-the-difference-region-chromium/region.json",
+      "sha256": "38232d02e4e6335fc7355eaab7ceda452a47143ff6bea9fa19a92c4ac351bce8"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/playwright.xml",
+      "sha256": "ac1539e1124f6d4e1ae10bacd48a2646586d75993ee825f7d67f5fc85c73a76f"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/ケース実装対応.csv",
+      "sha256": "e06585a3ddafed0aff299b12375b9030115c5e3113d157af7b4e4d959157eb62"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/初回差分/actual.png",
+      "sha256": "12e61283bd88a6f2acd2ceb2918469a12fee8a4bfcbbeb310cc77c66bf9c475a"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/初回差分/comparison.json",
+      "sha256": "51179cf0966e3d13844c4e4d337b9314ee3380ed274d860623ed8f51b2b48fab"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/初回差分/diff.png",
+      "sha256": "4efedf5e045f0806c7562364e2cd4c8b1016d49b99ee7bc8357afc5c551eac14"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/初回差分/overlay.png",
+      "sha256": "703d188562a430bf9010b319a055f2e072c7c983a0fb858203e74984c919e1f8"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/初回差分/reference.png",
+      "sha256": "bd8625e81722707eaa2eebd060d0af6dfb2975bab7a212de9757a16262f16456"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/初回差分/test-failed-1.png",
+      "sha256": "ee89a2081af9e6666e9ca9b4d196dfa8957da50e87d6091d24ebae049776078b"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/基準モック版ハッシュ.json",
+      "sha256": "edb6d6216630d9f1c52fe49b64429fb667a1144ec50d495ac4966427cae569fc"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/実行結果/WORK-061/結果.json",
+      "sha256": "ec5edda3ec56058fc6ce10437cf8ad5bf3143db45ba68d168756bcad0451c303"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/対象外ケース.csv",
+      "sha256": "bf88f14d2e2f9e5efd13fed5a51c077abf9aa866a4a4ecbdcd14733389b6c209"
+    },
+    {
+      "path": "docs/設計書/テスト設計/ログイン/観点適用表.csv",
+      "sha256": "c925b52abf3ca169c2a3216fb64db6254d16896653fc8ee449eba78f70c3ae00"
+    },
+    {
+      "path": "docs/設計書/テスト設計/指摘一覧.csv",
+      "sha256": "54db7484caf872742ef65b38f3f225bdd998f647362bb105ddc80af88a215eaa"
+    },
+    {
+      "path": "docs/設計書/テスト設計/指摘一覧.html",
+      "sha256": "bbaa92c715cfd85ed999a521e9206c231d3131489f684f0d2a7521d490b200cc"
+    },
+    {
+      "path": "docs/設計書/テスト設計/指摘一覧.json",
+      "sha256": "cd1774851c0ad9b601a2a4b9b3f160481eefad4753801e026047f440e5fed14c"
+    },
+    {
+      "path": "docs/設計書/テスト設計/確認ケース.csv",
+      "sha256": "4cd6881841d3f67185b318601fe5fd975f332f3d6463246a594148b26548d1a0"
+    },
+    {
+      "path": "docs/設計書/テスト設計/確認ケース.json",
+      "sha256": "e1b8d9f795a9ef6c9acf14b540c49daea09192cf3f5fc727c4f4cce7555dbbfc"
+    }
+  ],
+  "currentDevelopmentRules": [
+    "docs/開発/テスト実行.md"
+  ],
+  "followUp": {
+    "work": "WORK-097",
+    "at": "2026-10-20T07:13:58+09:00",
+    "action": "ユーザー指示により、現行のテスト設計の進め方.htmlも削除。1版との同一ハッシュ確認後に削除。",
+    "historicalNote": "keptDevelopmentRulesはWORK-096時点の記録。現在の保持状態はcurrentDevelopmentRulesを参照。"
+  }
+}

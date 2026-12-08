@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+  <!-- NULL参照、戻り値の誤用、変更可能な内部データの公開を対象にする。 -->
+  <Match>
+    <Bug pattern="NP_ALWAYS_NULL,NP_NULL_ON_SOME_PATH,NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE,NP_NULL_PARAM_DEREF,NP_NONNULL_PARAM_VIOLATION,NP_BOOLEAN_RETURN_NULL,RV_RETURN_VALUE_IGNORED,RV_EXCEPTION_NOT_THROWN,EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+</FindBugsFilter>
