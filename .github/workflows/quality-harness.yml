@@ -221,7 +221,8 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12.10'
+          # ubuntu-latest (26.04) のセットアップ済み一覧に 3.12.10 が無いため、3.12系の最新を使う。
+          python-version: '3.12'
       - name: Install pinned Z3
         run: python -m pip install --disable-pip-version-check -r requirements-formal.txt
       - name: Test the formal verification tooling
