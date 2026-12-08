@@ -36,7 +36,9 @@ try {
 
         $hasPitGoal = $MavenArguments | Where-Object { $_ -match 'pitest-maven:mutationCoverage' }
         $runsCoverage = $MavenArguments | Where-Object { $_ -in @('test', 'verify', 'package') }
-        if (-not $hasPitGoal -and $runsCoverage) {
+        # DB専用実行など、意図的にJaCoCoを無効化した場合はレポート生成を要求しない。
+        $jacocoSkipped = @($MavenArguments | Where-Object { $_ -match '^-Djacoco\.skip=(true|1)$' }).Count -gt 0
+        if (-not $hasPitGoal -and $runsCoverage -and -not $jacocoSkipped) {
             foreach ($report in @(
                     (Join-Path $backendPath 'target/jacoco.exec'),
                     (Join-Path $backendPath 'target/site/jacoco/index.html'),
