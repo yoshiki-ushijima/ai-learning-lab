@@ -33,7 +33,7 @@ class FormalWorkflowTest(unittest.TestCase):
         steps = job["steps"]
 
         python = next(s for s in steps if s.get("uses") == "actions/setup-python@v5")
-        self.assertEqual(python["with"]["python-version"], "3.12.10")
+        self.assertEqual(python["with"]["python-version"], "3.12.16")
 
         runs = [s.get("run", "") for s in steps]
         self.assertIn(
