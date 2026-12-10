@@ -13,8 +13,9 @@ processors:
   batch:
     timeout: 5s
 exporters:
+  # OTEL_JAEGER_ENDPOINT はDocker Compose（jaeger:4317）で上書きする。
   otlp:
-    endpoint: jaeger:4317
+    endpoint: ${env:OTEL_JAEGER_ENDPOINT:-jaeger:4317}
     tls:
       insecure: true
 service:
