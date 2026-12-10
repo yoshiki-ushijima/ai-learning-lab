@@ -15,8 +15,9 @@ describe('startTracing', () => {
     const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(new Response('{}', { status: 200 }));
     vi.stubGlobal('fetch', fetchImpl);
 
-    startTracing({
+    await startTracing({
       enabled: true,
+      debug: false,
       endpoint: 'http://collector.test/v1/traces',
       serviceName: 'frontend-test',
       serviceVersion: '9.9.9',
@@ -39,8 +40,9 @@ describe('startTracing', () => {
     const fetchImpl = vi.fn<typeof fetch>().mockRejectedValue(new Error('offline'));
     vi.stubGlobal('fetch', fetchImpl);
 
-    startTracing({
+    await startTracing({
       enabled: true,
+      debug: false,
       endpoint: 'http://collector.test/v1/traces',
       serviceName: 'frontend-test',
       serviceVersion: '9.9.9',

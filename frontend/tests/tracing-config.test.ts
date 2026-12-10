@@ -11,6 +11,7 @@ describe('resolveTracingConfig', () => {
   it('uses the local collector and safe service defaults when enabled', () => {
     expect(resolveTracingConfig({ VITE_OTEL_ENABLED: 'true' })).toEqual({
       enabled: true,
+      debug: false,
       endpoint: DEFAULT_OTLP_ENDPOINT,
       serviceName: 'ai-learning-lab-frontend',
       serviceVersion: '0.1.0',
@@ -31,5 +32,15 @@ describe('resolveTracingConfig', () => {
     expect(config.serviceName).toBe('learning-lab-web');
     expect(config.serviceVersion).toBe('1.2.3');
     expect(config.environment).toBe('production');
+    expect(config.debug).toBe(false);
+  });
+
+  it('turns on debug output only with an explicit flag', () => {
+    expect(resolveTracingConfig({ VITE_OTEL_ENABLED: 'true', VITE_OTEL_DEBUG: 'true' }).debug).toBe(
+      true,
+    );
+    expect(resolveTracingConfig({ VITE_OTEL_ENABLED: 'true', VITE_OTEL_DEBUG: 'yes' }).debug).toBe(
+      false,
+    );
   });
 });

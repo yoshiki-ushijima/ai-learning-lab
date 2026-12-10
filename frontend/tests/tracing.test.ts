@@ -24,6 +24,7 @@ describe('initTracing', () => {
     expect(await initTracing({ VITE_OTEL_ENABLED: 'true' })).toBe(true);
     expect(startTracing).toHaveBeenCalledWith({
       enabled: true,
+      debug: false,
       endpoint: 'http://127.0.0.1:4318/v1/traces',
       serviceName: 'ai-learning-lab-frontend',
       serviceVersion: '0.1.0',

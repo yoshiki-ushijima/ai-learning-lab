@@ -1,0 +1,16 @@
+[
+  {
+    "traceId": "0e8ade40551b38fc53314b199b925949",
+    "spanId": "8fffcba2ceeae20d",
+    "parentSpanId": "",
+    "name": "HTTP GET",
+    "kind": 0,
+    "statusCode": 2,
+    "attributes": {
+      "http.request.method": "GET",
+      "url.path": "/api/auth/me",
+      "http.response.status_code": 401
+    },
+    "eventNames": []
+  }
+]

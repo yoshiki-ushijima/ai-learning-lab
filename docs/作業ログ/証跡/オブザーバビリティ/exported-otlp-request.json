@@ -1,0 +1,71 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "ai-learning-lab-frontend"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "0.1.0"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "development"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "ai-learning-lab-frontend",
+            "version": "0.1.0"
+          },
+          "spans": [
+            {
+              "traceId": "0e8ade40551b38fc53314b199b925949",
+              "spanId": "8fffcba2ceeae20d",
+              "parentSpanId": "",
+              "name": "HTTP GET",
+              "kind": 0,
+              "startTimeUnixNano": "1796939021781000000",
+              "endTimeUnixNano": "1796939021803100000",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/api/auth/me"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "401"
+                  }
+                }
+              ],
+              "status": {
+                "code": 2
+              },
+              "events": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

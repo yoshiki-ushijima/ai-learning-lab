@@ -1,0 +1,221 @@
+2026-12-11T06:03:50.293+0900	info	ResourceSpans #0
+Resource SchemaURL: 
+Resource attributes:
+     -> service.name: Str(ai-learning-lab-backend)
+     -> telemetry.sdk.language: Str(java)
+     -> telemetry.sdk.name: Str(opentelemetry)
+     -> telemetry.sdk.version: Str(1.68.0)
+ScopeSpans #0
+ScopeSpans SchemaURL: 
+InstrumentationScope org.springframework.boot 4.2.0
+Span #0
+    Trace ID       : 0123456789abcdef0123456789abcdef
+    Parent ID      : 6aee40001e842618
+    ID             : 49c4b5be33867e49
+    Name           : security filterchain before
+    Kind           : Internal
+    Start time     : 2026-12-10 21:03:48.3282414 +0000 UTC
+    End time       : 2026-12-10 21:03:48.3623175 +0000 UTC
+    Status code    : Unset
+    Status message : 
+    DroppedAttributesCount: 0
+    DroppedEventsCount: 0
+    DroppedLinksCount: 0
+Attributes:
+     -> spring.security.filterchain.position: Str(11)
+     -> spring.security.filterchain.size: Str(11)
+     -> spring.security.reached.filter.name: Str(AuthorizationFilter)
+     -> spring.security.reached.filter.section: Str(before)
+Events:
+SpanEvent #0
+     -> Name: before DisableEncodeUrlFilter
+     -> Timestamp: 2026-12-10 21:03:48.329 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #1
+     -> Name: before WebAsyncManagerIntegrationFilter
+     -> Timestamp: 2026-12-10 21:03:48.331 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #2
+     -> Name: before SecurityContextHolderFilter
+     -> Timestamp: 2026-12-10 21:03:48.335 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #3
+     -> Name: before SessionExpiryFilter
+     -> Timestamp: 2026-12-10 21:03:48.336 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #4
+     -> Name: before HeaderWriterFilter
+     -> Timestamp: 2026-12-10 21:03:48.337 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #5
+     -> Name: before CsrfFilter
+     -> Timestamp: 2026-12-10 21:03:48.34 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #6
+     -> Name: before SecurityContextHolderAwareRequestFilter
+     -> Timestamp: 2026-12-10 21:03:48.341 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #7
+     -> Name: before AnonymousAuthenticationFilter
+     -> Timestamp: 2026-12-10 21:03:48.341 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #8
+     -> Name: before SessionManagementFilter
+     -> Timestamp: 2026-12-10 21:03:48.341 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #9
+     -> Name: before ExceptionTranslationFilter
+     -> Timestamp: 2026-12-10 21:03:48.341 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #10
+     -> Name: before AuthorizationFilter
+     -> Timestamp: 2026-12-10 21:03:48.341 +0000 UTC
+     -> DroppedAttributesCount: 0
+ResourceSpans #1
+Resource SchemaURL: 
+Resource attributes:
+     -> service.name: Str(ai-learning-lab-backend)
+     -> telemetry.sdk.language: Str(java)
+     -> telemetry.sdk.name: Str(opentelemetry)
+     -> telemetry.sdk.version: Str(1.68.0)
+ScopeSpans #0
+ScopeSpans SchemaURL: 
+InstrumentationScope org.springframework.boot 4.2.0
+Span #0
+    Trace ID       : 0123456789abcdef0123456789abcdef
+    Parent ID      : 6aee40001e842618
+    ID             : 99439c1bbf7664ea
+    Name           : security filterchain after
+    Kind           : Internal
+    Start time     : 2026-12-10 21:03:48.5703579 +0000 UTC
+    End time       : 2026-12-10 21:03:48.5717907 +0000 UTC
+    Status code    : Unset
+    Status message : 
+    DroppedAttributesCount: 0
+    DroppedEventsCount: 0
+    DroppedLinksCount: 0
+Attributes:
+     -> spring.security.filterchain.position: Str(11)
+     -> spring.security.filterchain.size: Str(11)
+     -> spring.security.reached.filter.name: Str(DisableEncodeUrlFilter)
+     -> spring.security.reached.filter.section: Str(after)
+Events:
+SpanEvent #0
+     -> Name: after AuthorizationFilter
+     -> Timestamp: 2026-12-10 21:03:48.57 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #1
+     -> Name: after ExceptionTranslationFilter
+     -> Timestamp: 2026-12-10 21:03:48.57 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #2
+     -> Name: after SessionManagementFilter
+     -> Timestamp: 2026-12-10 21:03:48.57 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #3
+     -> Name: after AnonymousAuthenticationFilter
+     -> Timestamp: 2026-12-10 21:03:48.57 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #4
+     -> Name: after SecurityContextHolderAwareRequestFilter
+     -> Timestamp: 2026-12-10 21:03:48.57 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #5
+     -> Name: after CsrfFilter
+     -> Timestamp: 2026-12-10 21:03:48.57 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #6
+     -> Name: after HeaderWriterFilter
+     -> Timestamp: 2026-12-10 21:03:48.57 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #7
+     -> Name: after SessionExpiryFilter
+     -> Timestamp: 2026-12-10 21:03:48.57 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #8
+     -> Name: after SecurityContextHolderFilter
+     -> Timestamp: 2026-12-10 21:03:48.57 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #9
+     -> Name: after WebAsyncManagerIntegrationFilter
+     -> Timestamp: 2026-12-10 21:03:48.57 +0000 UTC
+     -> DroppedAttributesCount: 0
+SpanEvent #10
+     -> Name: after DisableEncodeUrlFilter
+     -> Timestamp: 2026-12-10 21:03:48.57 +0000 UTC
+     -> DroppedAttributesCount: 0
+ResourceSpans #2
+Resource SchemaURL: 
+Resource attributes:
+     -> service.name: Str(ai-learning-lab-backend)
+     -> telemetry.sdk.language: Str(java)
+     -> telemetry.sdk.name: Str(opentelemetry)
+     -> telemetry.sdk.version: Str(1.68.0)
+ScopeSpans #0
+ScopeSpans SchemaURL: 
+InstrumentationScope org.springframework.boot 4.2.0
+Span #0
+    Trace ID       : 0123456789abcdef0123456789abcdef
+    Parent ID      : 0123456789abcdef
+    ID             : 6aee40001e842618
+    Name           : http get /api/auth/csrf
+    Kind           : Server
+    Start time     : 2026-12-10 21:03:48.2834547 +0000 UTC
+    End time       : 2026-12-10 21:03:48.5797555 +0000 UTC
+    Status code    : Unset
+    Status message : 
+    DroppedAttributesCount: 0
+    DroppedEventsCount: 0
+    DroppedLinksCount: 0
+Attributes:
+     -> exception: Str(none)
+     -> http.url: Str(/api/auth/csrf)
+     -> method: Str(GET)
+     -> outcome: Str(SUCCESS)
+     -> status: Str(200)
+     -> uri: Str(/api/auth/csrf)
+ResourceSpans #3
+Resource SchemaURL: 
+Resource attributes:
+     -> service.name: Str(ai-learning-lab-backend)
+     -> telemetry.sdk.language: Str(java)
+     -> telemetry.sdk.name: Str(opentelemetry)
+     -> telemetry.sdk.version: Str(1.68.0)
+ScopeSpans #0
+ScopeSpans SchemaURL: 
+InstrumentationScope org.springframework.boot 4.2.0
+Span #0
+    Trace ID       : 0123456789abcdef0123456789abcdef
+    Parent ID      : 6aee40001e842618
+    ID             : 8692680913b484bb
+    Name           : secured request
+    Kind           : Internal
+    Start time     : 2026-12-10 21:03:48.3625074 +0000 UTC
+    End time       : 2026-12-10 21:03:48.5701591 +0000 UTC
+    Status code    : Unset
+    Status message : 
+    DroppedAttributesCount: 0
+    DroppedEventsCount: 0
+    DroppedLinksCount: 0
+ResourceSpans #4
+Resource SchemaURL: 
+Resource attributes:
+     -> service.name: Str(ai-learning-lab-backend)
+     -> telemetry.sdk.language: Str(java)
+     -> telemetry.sdk.name: Str(opentelemetry)
+     -> telemetry.sdk.version: Str(1.68.0)
+ScopeSpans #0
+ScopeSpans SchemaURL: 
+InstrumentationScope org.springframework.boot 4.2.0
+Span #0
+    Trace ID       : 0123456789abcdef0123456789abcdef
+    Parent ID      : 49c4b5be33867e49
+    ID             : 2744595234d4cb95
+    Name           : authorize request
+    Kind           : Internal
+    Start time     : 2026-12-10 21:03:48.3495827 +0000 UTC
+    End time       : 2026-12-10 21:03:48.3563762 +0000 UTC
+    Status code    : Unset
+    Status message : 
+    DroppedAttributesCount: 0
+    DroppedEventsCount: 0

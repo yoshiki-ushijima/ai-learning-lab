@@ -68,11 +68,14 @@ function installFetchTracing(tracer: Tracer): void {
 }
 
 /** ブラウザ用TracerProviderを登録し、fetchへtraceparentを伝播させる。 */
-export function startTracing(config: TracingConfig): void {
+export async function startTracing(config: TracingConfig): Promise<void> {
   const exporter = new OtlpHttpSpanExporter({
     url: config.endpoint,
     fetchImpl: globalThis.fetch.bind(globalThis),
   });
+  const debugProcessor = config.debug
+    ? await import('./tracing-debug').then(({ DebugSpanProcessor }) => new DebugSpanProcessor())
+    : undefined;
   const provider = new WebTracerProvider({
     resource: resourceFromAttributes({
       [ATTR_SERVICE_NAME]: config.serviceName,
@@ -84,9 +87,11 @@ export function startTracing(config: TracingConfig): void {
         scheduledDelayMillis: 5_000,
         maxExportBatchSize: 64,
       }),
+      ...(debugProcessor ? [debugProcessor] : []),
     ],
   });
   provider.register({ contextManager: new ZoneContextManager() });
+  debugProcessor?.expose();
 
   installFetchTracing(provider.getTracer(config.serviceName, config.serviceVersion));
   globalThis.addEventListener?.('pagehide', () => {

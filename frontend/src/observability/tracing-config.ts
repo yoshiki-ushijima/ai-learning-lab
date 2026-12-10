@@ -2,6 +2,7 @@ export const DEFAULT_OTLP_ENDPOINT = 'http://127.0.0.1:4318/v1/traces';
 
 export interface TracingConfig {
   enabled: boolean;
+  debug: boolean;
   endpoint: string;
   serviceName: string;
   serviceVersion: string;
@@ -12,6 +13,7 @@ export interface TracingConfig {
 export function resolveTracingConfig(env: Record<string, string | undefined>): TracingConfig {
   return {
     enabled: env.VITE_OTEL_ENABLED === 'true',
+    debug: env.VITE_OTEL_DEBUG === 'true',
     endpoint:
       env.VITE_OTEL_EXPORTER_OTLP_ENDPOINT === undefined ||
       env.VITE_OTEL_EXPORTER_OTLP_ENDPOINT.length === 0

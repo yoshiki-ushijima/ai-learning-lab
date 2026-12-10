@@ -15,7 +15,7 @@ export async function initTracing(
   initialized = true;
   try {
     const { startTracing } = await import('./tracing-sdk');
-    startTracing(config);
+    await startTracing(config);
     return true;
   } catch {
     initialized = false;
