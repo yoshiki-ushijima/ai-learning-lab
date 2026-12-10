@@ -8,7 +8,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import com.example.ailearninglab.shared.presentation.ApiErrorHandler;
+import io.micrometer.tracing.test.simple.SimpleTracer;
 import jakarta.servlet.ServletException;
+import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -20,7 +22,9 @@ import tools.jackson.databind.ObjectMapper;
 
 class RequestLogFilterTest {
   private final ApplicationEventLogger events = mock(ApplicationEventLogger.class);
-  private final RequestLogFilter filter = new RequestLogFilter(events, new ObjectMapper());
+  private final SimpleTracer tracer = new SimpleTracer();
+  private final RequestLogFilter filter =
+      new RequestLogFilter(events, new ObjectMapper(), Optional.of(tracer));
 
   /**
    * 概要: ログ・要求の試験状態を初期化する。
@@ -53,6 +57,31 @@ class RequestLogFilterTest {
     assertNull(MDC.get("requestId"));
     verify(events).completed(eq("POST"), eq("UNMAPPED"), eq(401), anyLong());
     verifyNoMoreInteractions(events);
+  }
+
+  /**
+   * 概要: 現在のtraceをログ・応答へ相関させる。
+   * What: traceId/spanIdをMDCと応答ヘッダーへ出し、完了後に除去する。
+   */
+  @Test
+  void currentTraceIsExposedAndCleared() throws Exception {
+    var span = tracer.nextSpan().name("request").start();
+    try (var ignored = tracer.withSpan(span)) {
+      var response = new MockHttpServletResponse();
+      filter.doFilter(
+          new MockHttpServletRequest("GET", "/api/example"),
+          response,
+          (req, res) -> {
+            assertEquals(span.context().traceId(), response.getHeader("X-Trace-ID"));
+            assertEquals(span.context().traceId(), MDC.get("traceId"));
+            assertEquals(span.context().spanId(), MDC.get("spanId"));
+          });
+      assertEquals(span.context().traceId(), response.getHeader("X-Trace-ID"));
+      assertNull(MDC.get("traceId"));
+      assertNull(MDC.get("spanId"));
+    } finally {
+      span.end();
+    }
   }
 
   /**

@@ -5,11 +5,14 @@
 package com.example.ailearninglab.shared.infrastructure.logging;
 
 import com.example.ailearninglab.shared.presentation.ApiError;
+import io.micrometer.tracing.Span;
+import io.micrometer.tracing.Tracer;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Optional;
 import java.util.UUID;
 import org.slf4j.MDC;
 import org.springframework.core.Ordered;
@@ -26,14 +29,17 @@ public class RequestLogFilter extends OncePerRequestFilter {
   public static final String HEADER = "X-Request-ID";
   private final ApplicationEventLogger events;
   private final ObjectMapper mapper;
+  private final Optional<Tracer> tracer;
 
   /**
    * 概要: RequestLogFilterの依存と保持状態を準備する。
    * How: 受け取った依存を保持し、処理に必要な初期状態を設定する。
    */
-  public RequestLogFilter(ApplicationEventLogger events, ObjectMapper mapper) {
+  public RequestLogFilter(
+      ApplicationEventLogger events, ObjectMapper mapper, Optional<Tracer> tracer) {
     this.events = events;
     this.mapper = mapper;
+    this.tracer = tracer;
   }
 
   /**
@@ -56,6 +62,12 @@ public class RequestLogFilter extends OncePerRequestFilter {
     String requestId = UUID.randomUUID().toString();
     MDC.put("requestId", requestId);
     response.setHeader(HEADER, requestId);
+    Span span = tracer.map(Tracer::currentSpan).orElse(null);
+    if (span != null && isUsable(span.context().traceId())) {
+      MDC.put("traceId", span.context().traceId());
+      MDC.put("spanId", span.context().spanId());
+      response.setHeader("X-Trace-ID", span.context().traceId());
+    }
     long start = System.nanoTime();
     try {
       chain.doFilter(request, response);
@@ -73,9 +85,18 @@ public class RequestLogFilter extends OncePerRequestFilter {
             response.getStatus(),
             (System.nanoTime() - start) / 1_000_000);
       } finally {
+        MDC.remove("traceId");
+        MDC.remove("spanId");
         MDC.remove("requestId");
       }
     }
+  }
+
+  /** trace-idが全ゼロの無効値をログ・応答へ出さない。 */
+  private static boolean isUsable(String traceId) {
+    return traceId != null
+        && !traceId.isBlank()
+        && !traceId.chars().allMatch(value -> value == '0');
   }
 
   /**

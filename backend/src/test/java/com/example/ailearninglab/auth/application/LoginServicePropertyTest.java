@@ -11,6 +11,7 @@ import com.example.ailearninglab.auth.infrastructure.UserCredentialRepository;
 import com.example.ailearninglab.shared.application.exception.InputValidationException;
 import com.example.ailearninglab.shared.application.exception.InputValidationException.Code;
 import com.example.ailearninglab.shared.infrastructure.logging.ApplicationEventLogger;
+import io.micrometer.observation.ObservationRegistry;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -48,6 +49,7 @@ class LoginServicePropertyTest {
             encoder,
             registrar,
             events,
+            ObservationRegistry.NOOP,
             Clock.fixed(Instant.parse("2026-11-27T00:00:00Z"), ZoneOffset.UTC));
     request = new MockHttpServletRequest();
     response = new MockHttpServletResponse();

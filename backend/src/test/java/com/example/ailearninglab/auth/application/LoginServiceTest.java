@@ -23,6 +23,7 @@ import com.example.ailearninglab.shared.application.exception.InputValidationExc
 import com.example.ailearninglab.shared.application.exception.InputValidationException.Code;
 import com.example.ailearninglab.shared.infrastructure.logging.ApplicationEventLogger;
 import com.example.ailearninglab.shared.infrastructure.logging.ApplicationEventLogger.Event;
+import io.micrometer.observation.ObservationRegistry;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -55,7 +56,13 @@ class LoginServiceTest {
   void setUp() {
     encoder = spy(new BCryptPasswordEncoder(4));
     service =
-        new LoginService(repository, encoder, registrar, events, Clock.fixed(NOW, ZoneOffset.UTC));
+        new LoginService(
+            repository,
+            encoder,
+            registrar,
+            events,
+            ObservationRegistry.NOOP,
+            Clock.fixed(NOW, ZoneOffset.UTC));
     request = new MockHttpServletRequest();
     response = new MockHttpServletResponse();
   }

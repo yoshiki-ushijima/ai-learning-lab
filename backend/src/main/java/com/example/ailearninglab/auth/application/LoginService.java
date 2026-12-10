@@ -7,6 +7,8 @@ import com.example.ailearninglab.shared.application.exception.InputValidationExc
 import com.example.ailearninglab.shared.application.exception.InputValidationException.Code;
 import com.example.ailearninglab.shared.infrastructure.logging.ApplicationEventLogger;
 import com.example.ailearninglab.shared.infrastructure.logging.ApplicationEventLogger.Event;
+import io.micrometer.observation.Observation;
+import io.micrometer.observation.ObservationRegistry;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.nio.charset.StandardCharsets;
@@ -28,6 +30,7 @@ public class LoginService {
   private final PasswordEncoder passwordEncoder;
   private final LoginSessionRegistrar sessionRegistrar;
   private final ApplicationEventLogger events;
+  private final ObservationRegistry observations;
   private final Clock clock;
   private final String dummyPasswordHash;
 
@@ -36,11 +39,13 @@ public class LoginService {
       PasswordEncoder passwordEncoder,
       LoginSessionRegistrar sessionRegistrar,
       ApplicationEventLogger events,
+      ObservationRegistry observations,
       Clock clock) {
     this.repository = repository;
     this.passwordEncoder = passwordEncoder;
     this.sessionRegistrar = sessionRegistrar;
     this.events = events;
+    this.observations = observations;
     this.clock = clock;
     this.dummyPasswordHash = passwordEncoder.encode(UUID.randomUUID().toString());
   }
@@ -48,19 +53,25 @@ public class LoginService {
   /** 概要: ログインを検証・照合し、成功時だけセッションを確立する。How: loginId→passwordの順に検査し、0件でもダミー照合して同じ401へ揃える。 */
   public CurrentUser login(
       String loginId, String password, HttpServletRequest request, HttpServletResponse response) {
+    return Observation.createNotStarted("auth.login", observations)
+        .observe(() -> authenticate(loginId, password, request, response));
+  }
+
+  private CurrentUser authenticate(
+      String loginId, String password, HttpServletRequest request, HttpServletResponse response) {
     validate(loginId, password);
     Optional<UserCredential> found = repository.findByLoginId(loginId);
     if (found.isEmpty()) {
-      passwordEncoder.matches(password, dummyPasswordHash);
+      matches(password, dummyPasswordHash);
       reject();
     }
 
     UserCredential credential = found.orElseThrow();
     if (password.getBytes(StandardCharsets.UTF_8).length > PASSWORD_MAX_BYTES) {
-      passwordEncoder.matches(password, dummyPasswordHash);
+      matches(password, dummyPasswordHash);
       reject();
     }
-    if (!passwordEncoder.matches(password, credential.passwordHash())) reject();
+    if (!matches(password, credential.passwordHash())) reject();
 
     Instant now = clock.instant();
     sessionRegistrar.register(credential.userId(), now, request, response);
@@ -103,6 +114,11 @@ public class LoginService {
         || (codePoint >= 0x007F && codePoint <= 0x009F)
         || codePoint == 0x2028
         || codePoint == 0x2029;
+  }
+
+  private boolean matches(String rawPassword, String passwordHash) {
+    return Observation.createNotStarted("auth.password.match", observations)
+        .observe(() -> passwordEncoder.matches(rawPassword, passwordHash));
   }
 
   private void reject() {

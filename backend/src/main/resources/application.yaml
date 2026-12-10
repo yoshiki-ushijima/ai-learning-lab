@@ -23,6 +23,16 @@ server:
         same-site: lax
         path: /
 
+management:
+  tracing:
+    enabled: ${MANAGEMENT_TRACING_ENABLED:true}
+    sampling:
+      probability: ${TRACE_SAMPLING_PROBABILITY:0.1}
+  otlp:
+    tracing:
+      endpoint: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:http://127.0.0.1:4318/v1/traces}
+      timeout: 3s
+
 app:
   auth:
     secure-cookie: ${APP_AUTH_SECURE_COOKIE:false}

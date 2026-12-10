@@ -23,4 +23,10 @@
     <Method name="&lt;init&gt;"/>
     <Field name="jdbc"/>
   </Match>
+  <Match>
+    <Bug pattern="EI_EXPOSE_REP2"/>
+    <Class name="com.example.ailearninglab.auth.application.LoginService"/>
+    <Method name="&lt;init&gt;"/>
+    <Field name="observations"/>
+  </Match>
 </FindBugsFilter>
