@@ -116,6 +116,57 @@ class ApplicationEventLoggerTest {
   }
 
   /**
+   * 概要: 記録を無効にした場合の扱いを確認する。
+   * What: イベント種別ごとに有効なログレベルだけを記録する。
+   */
+  @Test
+  void disabledLevelsRecordNothing() {
+    logger.setLevel(Level.WARN);
+    events.success(ApplicationEventLogger.Event.OPERATION_SUCCEEDED, "U001");
+    events.completed("GET", "/api/example", 200, 1);
+    events.conflict("REPORT_NOT_EDITABLE");
+    assertTrue(capture.list.isEmpty());
+    events.rejected(ApplicationEventLogger.Event.OPERATION_REJECTED, "FORBIDDEN");
+    assertEquals(1, capture.list.size());
+    assertEquals(Level.WARN, capture.list.getFirst().getLevel());
+  }
+
+  /**
+   * 概要: 拒否コードの許可範囲を確認する。
+   * What: 既知の固定コードだけを出力し、未認証の拒否も許可する。
+   */
+  @Test
+  void everyAllowedRejectionCodeIsPreserved() {
+    for (String code :
+        List.of(
+            "REPORT_WRITE_FORBIDDEN",
+            "VALIDATION_ERROR",
+            "FORBIDDEN",
+            "INVALID_CREDENTIALS",
+            "UNAUTHENTICATED",
+            "SESSION_EXPIRED")) {
+      events.rejected(ApplicationEventLogger.Event.OPERATION_REJECTED, code);
+    }
+    assertEquals(
+        List.of(
+            "REPORT_WRITE_FORBIDDEN",
+            "VALIDATION_ERROR",
+            "FORBIDDEN",
+            "INVALID_CREDENTIALS",
+            "UNAUTHENTICATED",
+            "SESSION_EXPIRED"),
+        capture.list.stream()
+            .map(
+                e ->
+                    e.getKeyValuePairs().stream()
+                        .filter(p -> p.key.equals("code"))
+                        .findFirst()
+                        .orElseThrow()
+                        .value)
+            .toList());
+  }
+
+  /**
    * 概要: ログの拒否コードを確認する。
    * What: 未知の入力コードをそのままログへ出さない。
    */

@@ -122,6 +122,56 @@ class ApiErrorHandlerTest {
     verifyNoMoreInteractions(events);
   }
 
+  /** 概要: 日報参照の拒否文言を確認する。What: 不在と権限不足を別コード・別文言で区別する。 */
+  @Test
+  void reportRejectionDistinguishesMissingFromForbidden() {
+    var missing = ApiError.reportRejection(true);
+    assertEquals("NOT_FOUND", missing.code());
+    assertEquals("対象の日報が見つかりません。", missing.message());
+    assertNull(missing.field());
+    var forbidden = ApiError.reportRejection(false);
+    assertEquals("FORBIDDEN", forbidden.code());
+    assertEquals("この操作を行う権限がありません。", forbidden.message());
+    assertNull(forbidden.field());
+  }
+
+  /** 概要: 日報保存の固定拒否文言を確認する。What: 許可コードは固有文言、重複だけ項目名を添え、未知値は既定文言にする。 */
+  @ParameterizedTest
+  @CsvSource({
+    "REPORT_WRITE_FORBIDDEN,この日報を登録・編集する権限がありません。,",
+    "REPORT_WRITE_NOT_FOUND,対象の日報が見つかりません。,",
+    "REPORT_NOT_EDITABLE,この状態の日報は編集できません。,",
+    "REPORT_DATE_DUPLICATE,同じ日付の日報が既に登録されています。,reportDate"
+  })
+  void reportWriteUsesOnlyFixedMessages(String code, String message, String field) {
+    var error = ApiError.reportWrite(code);
+    assertEquals(code, error.code());
+    assertEquals(message, error.message());
+    assertEquals(field, error.field());
+    assertTrue(error.details().isEmpty());
+  }
+
+  /** 概要: 未知の保存拒否コードを確認する。What: 固定候補外の値は文言・項目へ流さない。 */
+  @Test
+  void unknownReportWriteCodeFallsBackToTheDefaultMessage() {
+    var error = ApiError.reportWrite("secret SQL");
+    assertEquals("secret SQL", error.code());
+    assertEquals("リクエストを処理できません。", error.message());
+    assertNull(error.field());
+  }
+
+  /** 概要: 要求形式エラーの対応表を確認する。What: 全分岐を安全な文言へ割り当てる。 */
+  @Test
+  void requestErrorMapsEveryBranchToSafeMessages() {
+    assertEquals(ApiError.of("VALIDATION_ERROR"), ApiError.requestError(400));
+    assertEquals("REQUEST_ERROR", ApiError.requestError(401).code());
+    assertEquals("認証が必要です。", ApiError.requestError(401).message());
+    assertEquals(ApiError.of("FORBIDDEN").message(), ApiError.requestError(403).message());
+    assertEquals("対象が見つかりません。", ApiError.requestError(404).message());
+    assertEquals("対象の状態が変更されています。画面を再読み込みしてください。", ApiError.requestError(409).message());
+    assertEquals("リクエストを処理できません。", ApiError.requestError(418).message());
+  }
+
   /** 概要: JSONエラーのHTTP種別を保証する。 */
   @Test
   void writesJsonContentTypeAndStatus() throws Exception {

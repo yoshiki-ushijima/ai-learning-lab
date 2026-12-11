@@ -8,6 +8,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import com.example.ailearninglab.shared.presentation.ApiErrorHandler;
+import io.micrometer.tracing.Span;
+import io.micrometer.tracing.TraceContext;
+import io.micrometer.tracing.Tracer;
 import io.micrometer.tracing.test.simple.SimpleTracer;
 import jakarta.servlet.ServletException;
 import java.util.Optional;
@@ -23,8 +26,11 @@ import tools.jackson.databind.ObjectMapper;
 class RequestLogFilterTest {
   private final ApplicationEventLogger events = mock(ApplicationEventLogger.class);
   private final SimpleTracer tracer = new SimpleTracer();
+  private final Tracer stubTracer = mock(Tracer.class);
   private final RequestLogFilter filter =
       new RequestLogFilter(events, new ObjectMapper(), Optional.of(tracer));
+  private final RequestLogFilter stubTracerFilter =
+      new RequestLogFilter(events, new ObjectMapper(), Optional.of(stubTracer));
 
   /**
    * 概要: ログ・要求の試験状態を初期化する。
@@ -82,6 +88,53 @@ class RequestLogFilterTest {
     } finally {
       span.end();
     }
+  }
+
+  /**
+   * 概要: 相関ヘッダーの有無を確認する。
+   * What: traceが無効な要求でも要求IDは付与し、traceId/spanIdは出力しない。
+   */
+  @Test
+  void spanWithoutUsableTraceStillGetsRequestIdOnly() throws Exception {
+    var span = tracer.nextSpan().name("request").start();
+    doReturn(new ZeroTraceSpan(span)).when(stubTracer).currentSpan();
+    var response = new MockHttpServletResponse();
+    stubTracerFilter.doFilter(
+        new MockHttpServletRequest("GET", "/api/example"),
+        response,
+        (req, res) -> {
+          assertNull(MDC.get("traceId"));
+          assertNull(MDC.get("spanId"));
+        });
+    assertNull(response.getHeader("X-Trace-ID"));
+    assertNotNull(response.getHeader("X-Request-ID"));
+    assertNull(MDC.get("requestId"));
+    span.end();
+  }
+
+  /**
+   * 概要: 応答確定後の障害を確認する。
+   * What: 出力済みの本文を消さずに障害を記録し、安全な500応答を維持する。
+   */
+  @Test
+  void committedResponseKeepsItsBodyWhileTheFailureIsLogged() throws Exception {
+    var request = new MockHttpServletRequest("GET", "/api/example");
+    var response = new MockHttpServletResponse();
+    var error = new IllegalStateException("secret");
+    filter.doFilter(
+        request,
+        response,
+        (req, res) -> {
+          response.getWriter().write("written");
+          response.flushBuffer();
+          throw error;
+        });
+    verify(events).failure(error);
+    verify(events).completed(eq("GET"), eq("UNMAPPED"), eq(200), anyLong());
+    assertEquals("written", response.getContentAsString());
+    assertEquals(200, response.getStatus());
+    assertFalse(response.getContentAsString().contains("INTERNAL_ERROR"));
+    assertNull(MDC.get("requestId"));
   }
 
   /**
@@ -192,5 +245,97 @@ class RequestLogFilterTest {
         new MockHttpServletRequest("GET", "/actuator/health"), response, (req, res) -> {});
     verifyNoInteractions(events);
     assertNull(response.getHeader("X-Request-ID"));
+  }
+
+  /** 全ゼロのtraceIdを持つSpanを作り、無効なtraceの分岐を再現する。 */
+  private static final class ZeroTraceSpan implements Span {
+    private final Span delegate;
+
+    ZeroTraceSpan(Span delegate) {
+      this.delegate = delegate;
+    }
+
+    /** 概要: 無効なtraceの文脈を返す。How: traceIdだけを全ゼロへ置き換え、spanIdは委譲先を維持する。 */
+    @Override
+    public TraceContext context() {
+      TraceContext original = delegate.context();
+      return new TraceContext() {
+        @Override
+        public String traceId() {
+          return "0".repeat(32);
+        }
+
+        @Override
+        public String parentId() {
+          return original.parentId();
+        }
+
+        @Override
+        public String spanId() {
+          return original.spanId();
+        }
+
+        @Override
+        public Boolean sampled() {
+          return original.sampled();
+        }
+      };
+    }
+
+    @Override
+    public boolean isNoop() {
+      return false;
+    }
+
+    /** 概要: 名称の設定を委譲する。How: 試験では他属性を扱わない。 */
+    @Override
+    public Span name(String name) {
+      delegate.name(name);
+      return this;
+    }
+
+    @Override
+    public Span start() {
+      return this;
+    }
+
+    @Override
+    public void end() {}
+
+    @Override
+    public void end(long timestamp, java.util.concurrent.TimeUnit unit) {}
+
+    @Override
+    public void abandon() {}
+
+    @Override
+    public Span tag(String key, String value) {
+      return this;
+    }
+
+    @Override
+    public Span event(String value) {
+      return this;
+    }
+
+    @Override
+    public Span event(String value, long timestamp, java.util.concurrent.TimeUnit unit) {
+      return this;
+    }
+
+    @Override
+    public Span error(Throwable throwable) {
+      return this;
+    }
+
+    @Override
+    public Span remoteServiceName(String remoteServiceName) {
+      return this;
+    }
+
+    @Override
+    public Span remoteIpAndPort(String ip, int port) {
+      return this;
+    }
   }
 }
