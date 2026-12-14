@@ -16,7 +16,20 @@
 
    AIProjectで実行する場合は、スクリプトのパスだけを `skills/screen-quality-facts/...` に置き換える。
 
-HTMLの見出しと項目を機能ごとに作り直さず、出典と状態のみ変更する。生成器は文字列のエスケープとパスの存在を確認し、同じ内容は再利用する。内容の異なる既存HTMLは上書きしない。認証情報や入力本文を含む可能性のある記述は受け付けないが、完全な検出はできないため、共有前に人が確認する。出典のパス・範囲・日時や未収集の理由を推測で埋めない。
+HTMLの見出しと項目を機能ごとに作り直さず、出典と状態のみ変更する。
+
+## 生成前の検査
+
+資料を生成する前に、必須項目と状態語彙を機械で確認する。違反があると終了コード1を返すので、生成スクリプトを実行する前に通す。
+
+```powershell
+node .agents/skills/screen-quality-facts/scripts/check-skill-data.cjs --kind=report 'docs/設計書/品質確認用画面/<機能名>/report-data.json'
+```
+
+- 検査するのは、上に挙げた必須キーと固定キーの欠落・未知キー、参照（パス文字列・`path`と`note`・`status`と`reason`・`null`）の型、`collectedDate`の`YYYY-MM-DD`、`images`・`identifiers`・`openItems`の配列、`testResults`の両方の層、状態の語彙と`対象外`の理由。
+- 状態の語彙は「未確認」「未収集」「未実施」「対象外」の4つで、定義は`scripts/report-status-vocabulary.cjs`にある。生成スクリプト`render-screen-quality-report.cjs`も同じ定義を読み込む。語彙を増やすときは、この文書の列挙と定義ファイルを同じ変更でそろえる。
+- 同梱の`assets/screen-quality-report-data.template.json`はCI（`skill-scripts`ジョブ）で検査している。テンプレートを編集したら、ローカルで上記のコマンドを`--kind=report`のままテンプレートへ実行する。
+生成器は文字列のエスケープとパスの存在を確認し、同じ内容は再利用する。内容の異なる既存HTMLは上書きしない。認証情報や入力本文を含む可能性のある記述は受け付けないが、完全な検出はできないため、共有前に人が確認する。出典のパス・範囲・日時や未収集の理由を推測で埋めない。
 
 ## テスト結果の入力
 

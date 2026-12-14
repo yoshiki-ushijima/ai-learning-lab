@@ -15,7 +15,8 @@
 | TypeScript変異 | Stryker 10.1.1、Vitest runner 10.1.1。並行度4、非incremental、JSON/HTML出力。`break: 80`・`high: 90`を設定。 | `npm run test:mutation`。2026-12-09の生レポートは437変異（検出351、生存79、未被覆7、タイムアウト0）、スコア80.32%。90%目標には未達で、成功スコアを製品品質の基準としない。 |
 | ブラウザーE2E | Playwright 1.65.1、Chromium。`webServer`でビルドして`vite preview`を起動。テストごとに時計を固定。 | `npm run e2e`。本番ビルド`frontend/dist/`を配信して検証する。Chromiumは`npx playwright install chromium`で取得する。 |
 | 形式検証 | Z3 5.0.0（`z3-solver==5.0.0.0`）、Python 3.12.10（ローカル）/ 3.12.16（CI）、PyYAML 6.0.3（CI定義検査）。宣言モデルと実装モデルは`formal/login/`で分離。 | `pwsh -File ./scripts/verify-formal.ps1`。2026-12-04に57/57件が期待結果（`unsat` 12、`sat` 45、`unknown` 0）。証跡は`docs/設計書/テスト設計/ログイン/形式モデル検査/formal-verification.json`。入力検査・期限・延長だけが対象で、DB・BCrypt・HTTP・画面・同時実行・UTF-8バイト長はモデル外。 |
-| CI | `.github/workflows/quality-harness.yml`。JUnit/JaCoCo、一時PostgreSQL上のDBテスト、Vitest/coverage/build、Playwright、Stryker、Z3形式検証を別jobで実行。 | 2026-12-09の`learning_15117`で全9ジョブ成功（run 48170902678）。mainは未マージ。Java PITは認証パッケージで実行済みだが、CIへのバックエンドPIT job追加と認証外の測定は未対応。形式検証jobは追加済み。 |
+| Skillのスクリプト | Node.js 24の`node:test`。`.agents/skills/**/scripts/*.test.cjs`を列挙して実行し、列挙漏れは失敗として扱う。 | `node scripts/test-skill-scripts.mjs`。2026-01-05時点で8ファイル52件（ケース生成・品質確認表示・集計・状態語彙検査）が全て成功。あわせて`check-skill-data.cjs`が同梱テンプレートの必須項目と状態語彙を検査する。 |
+| CI | `.github/workflows/quality-harness.yml`。JUnit/JaCoCo、一時PostgreSQL上のDBテスト、Vitest/coverage/build、Playwright、Stryker、Z3形式検証、Skillのスクリプト検査を別jobで実行。 | 2026-12-09の`learning_15117`で全9ジョブ成功（run 48170902678）。mainは未マージ。Java PITは認証パッケージで実行済みだが、CIへのバックエンドPIT job追加と認証外の測定は未対応。形式検証jobは追加済み。 |
 
 Node/npm依存のバージョンは`package.json`と`package-lock.json`に固定。`minimatch`と`qs`のoverrideはlockfileへ固定していますが、2026-12-09時点の`npm audit`は開発時依存に2件（critical 1、low 1。cross-spawn、minimatch）を報告しており、監査0件ではありません。本番依存（`--omit=dev`）は0件です。Java依存/Pluginは`backend/pom.xml`で管理します。Playwrightのブラウザー本体はnpm lockfile外なので、CIでChromiumをインストールします。
 
@@ -38,6 +39,10 @@ npm run test:mutation
 
 pwsh -File ./scripts/setup-formal-verification.ps1
 pwsh -File ./scripts/verify-formal.ps1
+
+node scripts/test-skill-scripts.mjs
+node .agents/skills/screen-quality-facts/scripts/check-skill-data.cjs --kind=case .agents/skills/pre-implementation/assets/test-cases-template.json
+node .agents/skills/screen-quality-facts/scripts/check-skill-data.cjs --kind=report .agents/skills/screen-quality-facts/assets/screen-quality-report-data.template.json
 ```
 
 JUnit単体テストは決まったクラス順で逐次実行します。テストへシステム時刻、未固定乱数、並列完了順、ネットワーク等の環境依存を持ち込まず、時計・seed・非同期応答を制御してください。JavaのプロパティテストはQuickTheoriesの固定seed、TypeScriptはfast-checkの固定seedを使います。プロパティテストの失敗時はseed・生成入力・縮小pathを保存して、反例を具体例の回帰ケースへ加えます。

@@ -23,7 +23,8 @@ const designFields = [
   "casesSource",
 ];
 const recordFields = ["cases", "mutation", "review", "issues"];
-const statuses = new Set(["未確認", "未収集", "未実施", "対象外"]);
+const { STATUSES } = require("./report-status-vocabulary.cjs");
+const statuses = new Set(STATUSES);
 const escapeHtml = (value) =>
   String(value)
     .replaceAll("&", "&amp;")

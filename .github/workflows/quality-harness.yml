@@ -236,3 +236,21 @@ jobs:
           name: formal-verification-evidence
           path: docs/設計書/テスト設計/ログイン/形式モデル検査/formal-verification.json
           if-no-files-found: warn
+
+  skill-scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+      - name: Test the skill scripts
+        run: node scripts/test-skill-scripts.mjs
+      - name: Check the shipped templates against the required fields and status vocabulary
+        run: |
+          node .agents/skills/screen-quality-facts/scripts/check-skill-data.cjs --kind=case .agents/skills/pre-implementation/assets/test-cases-template.json
+          node .agents/skills/screen-quality-facts/scripts/check-skill-data.cjs --kind=report .agents/skills/screen-quality-facts/assets/screen-quality-report-data.template.json
+

@@ -19,7 +19,7 @@
   "questions": [],
   "cases": [
     {
-      "id": "未入力",
+      "id": "C-000",
       "title": "未入力",
       "purpose": "未入力",
       "scope": "未入力",
@@ -47,7 +47,7 @@
       "agreement": "確認待ち",
       "execution": "未実行",
       "verdict": "未判定",
-      "selectionStatus": "未入力",
+      "selectionStatus": "対象",
       "removalReason": "未入力",
       "recheckCondition": "未入力",
       "decisionId": "未入力"

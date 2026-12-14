@@ -25,3 +25,20 @@
 - 管理JSONの実際の入力値・期待値は保持し、HTML/CSVで読むための表現だけを変える。
 - 書式に使うTAB/改行を除くC0制御文字、DEL、C1制御文字は、生の文字を埋め込まず`\u0000`・`\u007f`・`\u0085`等の可視表記にする。JSONのオブジェクト内で既にエスケープされている表記を重ねて変換しない。
 - HTMLの記号はHTMLとして実行されないようエスケープする。CSVは日本語4列と引用符の規則を維持する。表示用の変換を製品の入力正規化と混同しない。
+
+## 生成前の検査
+
+資料を生成する前に、状態語彙と必須項目を機械で確認する。次の2コマンドは違反があると終了コード1を返すので、生成スクリプトを実行する前に通す。
+
+| コマンド | 検査する内容 |
+| --- | --- |
+| `screen-quality-facts/scripts/check-skill-data.cjs --kind=case 入力JSON` | ケースIDの形式と重複、表示に必要な`title`・`scope`・`category`・`precondition`・`input`・`steps`・`expectedResult`の記入、ID参照の配列形式、`agreement`・`execution`・`verdict`・`selectionStatus`の語彙 |
+| `scripts/case-status-vocabulary.cjs`（内部） | 状態の語彙定義。生成スクリプト`render-test-cases.cjs`も生成前に同じ定義で検査する |
+
+- 状態の語彙は次のとおり。空文字は未記入として扱い、語彙外の自由記述は受け付けない。
+  - `agreement`：確認待ち／合意済み／却下／保留
+  - `execution`：未実行／実行済み／実行中／対象外
+  - `verdict`：未判定／合格／不合格／保留
+  - `selectionStatus`：対象／対象外／保留／未決
+- 語彙を増やす場合は、この表と`assets/test-cases-template.json`、`scripts/case-status-vocabulary.cjs`を同じ変更でそろえる。表だけを直しても検査は変わらない。
+- 同梱の`assets/test-cases-template.json`はCI（`skill-scripts`ジョブ）で検査している。テンプレートを編集したら、ローカルで`node .agents/skills/screen-quality-facts/scripts/check-skill-data.cjs --kind=case .agents/skills/pre-implementation/assets/test-cases-template.json`を実行する。

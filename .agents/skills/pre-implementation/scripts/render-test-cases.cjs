@@ -4,6 +4,7 @@
  */
 const fs = require("node:fs");
 const path = require("node:path");
+const { checkCases, describeViolation } = require("./case-status-vocabulary.cjs");
 const [inputPath, htmlPath, csvPath] = process.argv.slice(2);
 if (!inputPath || !htmlPath)
   throw new Error(
@@ -47,6 +48,10 @@ if (csvPath && sameFilePath(htmlPath, csvPath))
 const data = JSON.parse(fs.readFileSync(inputPath, "utf8"));
 if (!Array.isArray(data.cases) || !data.cases.length)
   throw new Error("casesにケースを指定してください。");
+// 合意・実行・判定・対象の状態は語彙で固定し、自由記述での揺れを生成前に止める。
+const statusViolations = checkCases(data);
+if (statusViolations.length)
+  throw new Error(statusViolations.map(describeViolation).join("\n"));
 // 資料の書式に使うTAB/改行は維持し、それ以外の制御文字を表示用に可視化する。
 const visibleControls = (value) =>
   String(value ?? "").replace(

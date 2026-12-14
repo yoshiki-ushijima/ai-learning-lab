@@ -156,8 +156,8 @@ for (const [name, count, mixed] of [
     const files = fixture(t, "普通の値");
     const first = files.data.cases[0];
     Object.assign(first, {
-      agreement: "確認待ち-ONE",
-      selectionStatus: "保留-ONE",
+      agreement: "確認待ち",
+      selectionStatus: "保留",
       recheckCondition: "再確認条件-ONE",
     });
     if (count === 2)
@@ -166,8 +166,8 @@ for (const [name, count, mixed] of [
         id: "AUDIT-002",
         ...(mixed
           ? {
-              agreement: "確認済み-TWO",
-              selectionStatus: "保留-TWO",
+              agreement: "合意済み",
+              selectionStatus: "対象外",
               recheckCondition: "再確認条件-TWO",
             }
           : {}),
@@ -186,6 +186,16 @@ for (const [name, count, mixed] of [
     assert.deepEqual(fs.readFileSync(files.source), before);
   });
 }
+
+test("a status outside the vocabulary stops generation before writing", (t) => {
+  const files = fixture(t, "普通の値");
+  files.data.cases[0].agreement = "OK";
+  fs.writeFileSync(files.source, JSON.stringify(files.data, null, 2));
+  const result = render(files);
+  assert.notEqual(result.status, 0);
+  assert.match(String(result.stderr), /agreement="OK"/u);
+  assert.equal(fs.existsSync(files.html), false);
+});
 
 test("prototype property names remain identifiable as dataset keys", (t) => {
   const files = fixture(t, "普通の値");
