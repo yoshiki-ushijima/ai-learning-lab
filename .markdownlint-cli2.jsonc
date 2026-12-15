@@ -1,5 +1,5 @@
 {
-  "ignores": ["**/node_modules/**"],
+  "ignores": ["**/node_modules/**", "external/pstack"],
   "config": {
     "default": true,
     // Japanese specification tables commonly exceed 80 characters.
