@@ -1,5 +1,10 @@
 {
-  "ignores": ["**/node_modules/**", "external/pstack"],
+  "ignores": [
+    "**/node_modules/**",
+    "external/pstack",
+    // Verbatim generated statechart test fixtures are source artifacts, not translation targets.
+    ".agents/skills/statechart/scripts/test/**"
+  ],
   "config": {
     "default": true,
     // Japanese specification tables commonly exceed 80 characters.
