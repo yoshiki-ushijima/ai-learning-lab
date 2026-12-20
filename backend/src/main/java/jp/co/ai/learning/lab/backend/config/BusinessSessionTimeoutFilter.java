@@ -13,12 +13,14 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+/** 業務セッションの有効期限を監視するフィルターです。 */
 public class BusinessSessionTimeoutFilter extends OncePerRequestFilter {
 
   static final String LAST_SUCCESSFUL_ACCESS = "LAST_SUCCESSFUL_BUSINESS_ACCESS";
   private static final Duration TIMEOUT = Duration.ofMinutes(30);
 
   @Override
+  /** フィルター対象外のリクエストか判定します。 */
   protected boolean shouldNotFilter(HttpServletRequest request) {
     String path = request.getRequestURI();
     return !path.startsWith("/api/")
@@ -29,6 +31,7 @@ public class BusinessSessionTimeoutFilter extends OncePerRequestFilter {
   }
 
   @Override
+  /** リクエストに対するフィルター処理を実行します。 */
   protected void doFilterInternal(
       HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
       throws ServletException, IOException {

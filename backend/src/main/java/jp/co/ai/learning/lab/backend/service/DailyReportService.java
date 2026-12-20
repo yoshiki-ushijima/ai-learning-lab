@@ -51,6 +51,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 @Service
+/** 日報の検索・登録・更新を提供します。 */
 public class DailyReportService {
 
   private final DailyReportRepository dailyReportRepository;
@@ -64,6 +65,7 @@ public class DailyReportService {
   private final WorkCategoryRepository workCategoryRepository;
   private final AuthorizationService authorizationService;
 
+  /** DailyReportServiceを初期化します。 */
   public DailyReportService(
       DailyReportRepository dailyReportRepository,
       DailyReportWorkItemRepository dailyReportWorkItemRepository,
@@ -87,6 +89,7 @@ public class DailyReportService {
     this.authorizationService = authorizationService;
   }
 
+  /** 条件と権限に基づいて日報を検索します。 */
   public List<DailyReportSummaryResponse> search(DailyReportSearchRequest request, AppPrincipal principal) {
     validateSearchRequest(request, principal);
     LocalDate[] range = resolveDateRange(request.month(), request.from(), request.to());
@@ -121,7 +124,7 @@ public class DailyReportService {
       }
       case ADMIN -> {
       }
-      default -> throw new AccessDeniedException("Unsupported role");
+      default -> throw new AccessDeniedException("対応していないロールです");
     }
 
     Sort sort = Sort.by(
@@ -145,31 +148,34 @@ public class DailyReportService {
         .toList();
   }
 
+  /** 指定IDの日報を取得します。 */
   public DailyReportResponse getById(String reportId, AppPrincipal principal) {
     DailyReportEntity report = dailyReportRepository.findById(reportId)
-        .orElseThrow(() -> new ApiNotFoundException("Daily report not found"));
+        .orElseThrow(() -> new ApiNotFoundException("日報が見つかりません"));
     if (!authorizationService.canView(principal, report)) {
-      throw new AccessDeniedException("Daily report is out of permission scope");
+      throw new AccessDeniedException("日報は閲覧権限の範囲外です");
     }
     return mapToResponse(report, principal);
   }
 
+  /** 指定日付の利用者日報を取得します。 */
   public DailyReportResponse getByDate(LocalDate date, AppPrincipal principal) {
     if (principal.role() != UserRole.EMPLOYEE) {
-      throw new AccessDeniedException("Only employees can read report by date");
+      throw new AccessDeniedException("日付指定で日報を参照できるのは社員のみです");
     }
     DailyReportEntity report = dailyReportRepository.findByEmployeeUserIdAndReportDate(principal.userId(), date)
-        .orElseThrow(() -> new ApiNotFoundException("Daily report not found"));
+        .orElseThrow(() -> new ApiNotFoundException("日報が見つかりません"));
     return mapToResponse(report, principal);
   }
 
   @Transactional
+  /** 入力内容を検証して日報を登録します。 */
   public DailyReportResponse create(DailyReportUpsertRequest request, AppPrincipal principal) {
     authorizationService.requireEmployee(principal);
     UserEntity employee = userRepository.findById(principal.userId())
-        .orElseThrow(() -> new ApiNotFoundException("User not found"));
+        .orElseThrow(() -> new ApiNotFoundException("利用者が見つかりません"));
     if (dailyReportRepository.findByEmployeeUserIdAndReportDate(principal.userId(), request.reportDate()).isPresent()) {
-      throw new ApiConflictException("A report for the same employee and date already exists");
+      throw new ApiConflictException("同じ社員・同じ日付の日報は既に登録されています");
     }
 
     ReportCalculation calculation = validateAndCalculate(request, employee);
@@ -191,23 +197,24 @@ public class DailyReportService {
   }
 
   @Transactional
+  /** 入力内容を検証して日報を更新します。 */
   public DailyReportResponse update(String reportId, DailyReportUpsertRequest request, AppPrincipal principal) {
     DailyReportEntity entity = dailyReportRepository.findById(reportId)
-        .orElseThrow(() -> new ApiNotFoundException("Daily report not found"));
+        .orElseThrow(() -> new ApiNotFoundException("日報が見つかりません"));
 
     if (principal.role() != UserRole.EMPLOYEE || !principal.userId().equals(entity.getEmployeeUserId())) {
-      throw new AccessDeniedException("Only the owner employee can update");
+      throw new AccessDeniedException("更新できるのは本人の社員のみです");
     }
     if (!entity.getApprovalStatus().editableByEmployee()) {
-      throw new ApiConflictException("Only DRAFT/REJECTED reports can be edited");
+      throw new ApiConflictException("編集できるのは下書きまたは差戻しの日報のみです");
     }
     if (dailyReportRepository.existsByEmployeeUserIdAndReportDateAndReportIdNot(
         principal.userId(), request.reportDate(), reportId)) {
-      throw new ApiConflictException("A report for the same employee and date already exists");
+      throw new ApiConflictException("同じ社員・同じ日付の日報は既に登録されています");
     }
 
     UserEntity employee = userRepository.findById(principal.userId())
-        .orElseThrow(() -> new ApiNotFoundException("User not found"));
+        .orElseThrow(() -> new ApiNotFoundException("利用者が見つかりません"));
     ReportCalculation calculation = validateAndCalculate(request, employee);
 
     entity.setReportDate(request.reportDate());
@@ -219,6 +226,7 @@ public class DailyReportService {
     return mapToResponse(entity, principal);
   }
 
+  /** 日報検索に利用可能な選択肢を取得します。 */
   public SearchOptionsResponse getSearchOptions(AppPrincipal principal) {
     List<SearchOptionsResponse.Option> statuses = List.of(
         new SearchOptionsResponse.Option(ApprovalStatus.DRAFT.name(), "下書き"),
@@ -236,7 +244,7 @@ public class DailyReportService {
         .toList();
 
     if (principal.role() == UserRole.EMPLOYEE) {
-      throw new AccessDeniedException("Group and employee search options are unavailable to employees");
+      throw new AccessDeniedException("社員ロールではグループ・社員の検索候補を取得できません");
     }
 
     Set<String> targetGroups = new HashSet<>();
@@ -274,6 +282,7 @@ public class DailyReportService {
     return new SearchOptionsResponse(statuses, holidayTypes, groups, employees);
   }
 
+  /** 計算結果を日報エンティティへ反映します。 */
   private void applyCalculation(DailyReportEntity entity, ReportCalculation calculation) {
     entity.setBreakTypeId(calculation.breakTypeId());
     entity.setBreakTypeName(calculation.breakTypeName());
@@ -288,6 +297,7 @@ public class DailyReportService {
     entity.setNightWorkMinutes(calculation.nightMinutes());
   }
 
+  /** 日報の作業項目を置き換えます。 */
   private void replaceWorkItems(String reportId, List<DailyReportWorkItemRequest> workItems) {
     dailyReportWorkItemRepository.deleteByReportId(reportId);
     List<DailyReportWorkItemRequest> safeItems = workItems == null ? List.of() : workItems;
@@ -304,6 +314,7 @@ public class DailyReportService {
     }
   }
 
+  /** 日報エンティティをAPIレスポンスへ変換します。 */
   private DailyReportResponse mapToResponse(DailyReportEntity entity, AppPrincipal principal) {
     Map<String, String> projectNames = projectRepository.findAll().stream()
         .collect(java.util.stream.Collectors.toMap(ProjectEntity::getProjectId, ProjectEntity::getProjectName));
@@ -358,32 +369,34 @@ public class DailyReportService {
         items);
   }
 
+  /** 利用者が日報を編集可能か判定します。 */
   private boolean isEditableByPrincipal(AppPrincipal principal, DailyReportEntity report) {
     return principal.role() == UserRole.EMPLOYEE
         && principal.userId().equals(report.getEmployeeUserId())
         && report.getApprovalStatus().editableByEmployee();
   }
 
+  /** 検索条件と利用者権限を検証します。 */
   private void validateSearchRequest(DailyReportSearchRequest request, AppPrincipal principal) {
     List<ApiFieldError> errors = new ArrayList<>();
     if ((request.from() == null) != (request.to() == null)) {
-      errors.add(new ApiFieldError("from", "from and to must be supplied together"));
-      errors.add(new ApiFieldError("to", "from and to must be supplied together"));
+      errors.add(new ApiFieldError("from", "開始日と終了日は両方指定してください"));
+      errors.add(new ApiFieldError("to", "開始日と終了日は両方指定してください"));
     }
     if (request.from() != null && request.to() != null && request.from().isAfter(request.to())) {
-      errors.add(new ApiFieldError("from", "from must be before or equal to to"));
+      errors.add(new ApiFieldError("from", "開始日は終了日以前にしてください"));
     }
     if (request.from() != null && request.to() != null
         && ChronoUnit.DAYS.between(request.from(), request.to()) > 365) {
-      errors.add(new ApiFieldError("to", "date range must be 366 days or less inclusive"));
+      errors.add(new ApiFieldError("to", "検索期間は両端を含めて366日以内にしてください"));
     }
     if (request.month() == null && (request.from() == null || request.to() == null)) {
-      errors.add(new ApiFieldError("month", "month or a complete from/to range is required"));
+      errors.add(new ApiFieldError("month", "表示月、または開始日と終了日の組み合わせを指定してください"));
     }
     if (request.employeeId() != null && !request.employeeId().isBlank()) {
       UserEntity employee = userRepository.findByEmployeeId(request.employeeId()).orElse(null);
       if (employee == null || employee.getUserRole() != UserRole.EMPLOYEE) {
-        throw new AccessDeniedException("employeeId is not selectable");
+        throw new AccessDeniedException("社員IDが選択可能な値ではありません");
       }
       if (principal.role() == UserRole.MANAGER) {
         Set<String> groups = authorizationService.managerGroupIds(principal);
@@ -391,7 +404,7 @@ public class DailyReportService {
             || dailyReportRepository.findAll().stream().anyMatch(report ->
                 request.employeeId().equals(report.getEmployeeId()) && groups.contains(report.getGroupId()));
         if (!currentOrHistoricalAccess) {
-          throw new AccessDeniedException("employeeId is out of permission scope");
+          throw new AccessDeniedException("社員IDが閲覧権限の範囲外です");
         }
       }
     }
@@ -399,28 +412,29 @@ public class DailyReportService {
       boolean groupExists = userRepository.findAll().stream().anyMatch(user -> request.groupId().equals(user.getGroupId()))
           || dailyReportRepository.findAll().stream().anyMatch(report -> request.groupId().equals(report.getGroupId()));
       if (!groupExists) {
-        throw new AccessDeniedException("groupId does not exist");
+        throw new AccessDeniedException("グループIDが存在しません");
       }
     }
     if (request.holidayType() != null && holidayTypeRepository.findById(request.holidayType()).filter(HolidayTypeEntity::isEnabled).isEmpty()) {
-      errors.add(new ApiFieldError("holidayType", "holidayType is unknown"));
+      errors.add(new ApiFieldError("holidayType", "休日区分が不明です"));
     }
     if (principal.role() == UserRole.EMPLOYEE && request.employeeId() != null && !request.employeeId().isBlank()) {
-      errors.add(new ApiFieldError("employeeId", "employeeId filter is not allowed for employee role"));
+      errors.add(new ApiFieldError("employeeId", "社員ロールでは社員IDによる絞り込みは指定できません"));
     }
     if (principal.role() == UserRole.EMPLOYEE && request.groupId() != null && !request.groupId().isBlank()) {
-      errors.add(new ApiFieldError("groupId", "groupId filter is not allowed for employee role"));
+      errors.add(new ApiFieldError("groupId", "社員ロールではグループIDによる絞り込みは指定できません"));
     }
     if (principal.role() == UserRole.MANAGER && request.groupId() != null && !request.groupId().isBlank()) {
       if (!authorizationService.managerGroupIds(principal).contains(request.groupId())) {
-        throw new AccessDeniedException("groupId is out of permission scope");
+        throw new AccessDeniedException("グループIDが閲覧権限の範囲外です");
       }
     }
     if (!errors.isEmpty()) {
-      throw new ApiValidationException("Request validation failed", errors);
+      throw new ApiValidationException("入力内容に誤りがあります", errors);
     }
   }
 
+  /** 検索月・開始日・終了日から期間を解決します。 */
   private LocalDate[] resolveDateRange(YearMonth month, LocalDate from, LocalDate to) {
     if (from != null || to != null) {
       return new LocalDate[] {from, to};
@@ -431,14 +445,15 @@ public class DailyReportService {
     return new LocalDate[] {null, null};
   }
 
+  /** 日報入力を検証し勤務時間を計算します。 */
   private ReportCalculation validateAndCalculate(DailyReportUpsertRequest request, UserEntity employee) {
     List<ApiFieldError> errors = new ArrayList<>();
     HolidayTypeEntity holidayType = holidayTypeRepository.findById(request.holidayType()).orElse(null);
     if (holidayType == null || !holidayType.isEnabled()) {
-      errors.add(new ApiFieldError("holidayType", "holidayType must be an enabled master value"));
+      errors.add(new ApiFieldError("holidayType", "休日区分は有効なマスタ値を指定してください"));
     }
     if (request.remarks() != null && request.remarks().length() > 1000) {
-      errors.add(new ApiFieldError("remarks", "remarks must be 1000 characters or less"));
+      errors.add(new ApiFieldError("remarks", "備考は1000文字以内にしてください"));
     }
 
     Integer startMinutes = TimeFormat.parseToMinutes(request.startTime(), "startTime");
@@ -448,70 +463,70 @@ public class DailyReportService {
 
     if (holidayType != null) {
       if (holidayType.isRequiresWorkTime()) {
-        if (startMinutes == null) { errors.add(new ApiFieldError("startTime", "startTime is required")); }
-        if (endMinutes == null) { errors.add(new ApiFieldError("endTime", "endTime is required")); }
-        if (workItems.isEmpty()) { errors.add(new ApiFieldError("workItems", "workItems must contain at least one item")); }
+        if (startMinutes == null) { errors.add(new ApiFieldError("startTime", "開始時刻は必須です")); }
+        if (endMinutes == null) { errors.add(new ApiFieldError("endTime", "終了時刻は必須です")); }
+        if (workItems.isEmpty()) { errors.add(new ApiFieldError("workItems", "作業明細を1件以上指定してください")); }
       } else if (!holidayType.isAllowsWorkItems() && hasAnyWorkInput) {
-        errors.add(new ApiFieldError("workItems", "work items and work time are not allowed for this holidayType"));
+        errors.add(new ApiFieldError("workItems", "この休日区分では勤務時刻と作業明細を指定できません"));
       } else if (holidayType.isAllowsWorkItems() && hasAnyWorkInput) {
-        if (startMinutes == null) { errors.add(new ApiFieldError("startTime", "startTime is required when work is recorded")); }
-        if (endMinutes == null) { errors.add(new ApiFieldError("endTime", "endTime is required when work is recorded")); }
-        if (workItems.isEmpty()) { errors.add(new ApiFieldError("workItems", "workItems must contain at least one item")); }
+        if (startMinutes == null) { errors.add(new ApiFieldError("startTime", "勤務を記録する場合は開始時刻が必須です")); }
+        if (endMinutes == null) { errors.add(new ApiFieldError("endTime", "勤務を記録する場合は終了時刻が必須です")); }
+        if (workItems.isEmpty()) { errors.add(new ApiFieldError("workItems", "作業明細を1件以上指定してください")); }
       } else if (holidayType.isAllowsWorkItems() && !hasAnyWorkInput) {
         if (!errors.isEmpty()) {
-          throw new ApiValidationException("Request validation failed", errors);
+          throw new ApiValidationException("入力内容に誤りがあります", errors);
         }
         return ReportCalculation.nonWorkday(holidayType);
       }
     }
 
     if (startMinutes != null && endMinutes != null && endMinutes <= startMinutes) {
-      errors.add(new ApiFieldError("endTime", "endTime must be later than startTime"));
+      errors.add(new ApiFieldError("endTime", "終了時刻は開始時刻より後にしてください"));
     }
     if (!errors.isEmpty()) {
-      throw new ApiValidationException("Request validation failed", errors);
+      throw new ApiValidationException("入力内容に誤りがあります", errors);
     }
 
     for (int i = 0; i < workItems.size(); i++) {
       DailyReportWorkItemRequest workItem = workItems.get(i);
       if (projectRepository.findById(workItem.projectId()).filter(ProjectEntity::isEnabled).isEmpty()) {
-        errors.add(new ApiFieldError("workItems[" + i + "].projectId", "projectId must be an enabled master value"));
+        errors.add(new ApiFieldError("workItems[" + i + "].projectId", "案件は有効なマスタ値を指定してください"));
       }
       if (workCategoryRepository.findById(workItem.workCategoryId()).filter(WorkCategoryEntity::isEnabled).isEmpty()) {
-        errors.add(new ApiFieldError("workItems[" + i + "].workCategoryId", "workCategoryId must be an enabled master value"));
+        errors.add(new ApiFieldError("workItems[" + i + "].workCategoryId", "作業分類は有効なマスタ値を指定してください"));
       }
     }
     if (!errors.isEmpty()) {
-      throw new ApiValidationException("Request validation failed", errors);
+      throw new ApiValidationException("入力内容に誤りがあります", errors);
     }
 
     String breakTypeId = required(employee.getBreakTypeId(), "breakTypeId");
     BreakTypeEntity breakType = breakTypeRepository.findByBreakTypeIdAndEnabledTrue(breakTypeId)
-        .orElseThrow(() -> new ApiValidationException("Request validation failed",
-            List.of(new ApiFieldError("breakTypeId", "enabled break type is not configured for employee"))));
+        .orElseThrow(() -> new ApiValidationException("入力内容に誤りがあります",
+            List.of(new ApiFieldError("breakTypeId", "社員に有効な休憩区分が設定されていません"))));
     List<BreakTypePeriodEntity> periods = breakTypePeriodRepository.findByIdBreakTypeIdOrderByIdDisplayOrderAsc(breakTypeId);
     String workTimeTypeId = required(employee.getWorkTimeTypeId(), "workTimeTypeId");
     WorkTimeTypeEntity workTimeType = workTimeTypeRepository.findByWorkTimeTypeIdAndEnabledTrue(workTimeTypeId)
-        .orElseThrow(() -> new ApiValidationException("Request validation failed",
-            List.of(new ApiFieldError("workTimeTypeId", "enabled work time type is not configured for employee"))));
+        .orElseThrow(() -> new ApiValidationException("入力内容に誤りがあります",
+            List.of(new ApiFieldError("workTimeTypeId", "社員に有効な勤務区分が設定されていません"))));
 
     int breakMinutes = calculateBreakMinutes(startMinutes, endMinutes, periods);
     int totalMinutes = endMinutes - startMinutes;
     if (breakMinutes >= totalMinutes) {
-      throw new ApiValidationException("Request validation failed",
-          List.of(new ApiFieldError("startTime", "break time must be less than work duration")));
+      throw new ApiValidationException("入力内容に誤りがあります",
+          List.of(new ApiFieldError("startTime", "休憩時間は勤務時間より短くしてください")));
     }
     int workMinutes = totalMinutes - breakMinutes;
     if (workMinutes < 1) {
-      throw new ApiValidationException("Request validation failed",
-          List.of(new ApiFieldError("startTime", "workMinutes must be at least 1")));
+      throw new ApiValidationException("入力内容に誤りがあります",
+          List.of(new ApiFieldError("startTime", "作業時間は1分以上にしてください")));
     }
 
     WorkBreakdown breakdown = calculateBreakdown(startMinutes, endMinutes, periods, workTimeType);
     int workItemSum = workItems.stream().mapToInt(DailyReportWorkItemRequest::workMinutes).sum();
     if (workItemSum != breakdown.workMinutes()) {
-      throw new ApiValidationException("Request validation failed",
-          List.of(new ApiFieldError("workItems", "sum of workMinutes must match calculated work minutes")));
+      throw new ApiValidationException("入力内容に誤りがあります",
+          List.of(new ApiFieldError("workItems", "作業明細の合計時間は実勤務時間と一致させてください")));
     }
 
     return new ReportCalculation(
@@ -529,6 +544,7 @@ public class DailyReportService {
         workTimeType.getWorkTimeTypeName());
   }
 
+  /** 勤務時間帯に含まれる休憩時間を計算します。 */
   private int calculateBreakMinutes(int start, int end, List<BreakTypePeriodEntity> periods) {
     int total = 0;
     for (BreakTypePeriodEntity period : periods) {
@@ -541,6 +557,7 @@ public class DailyReportService {
     return total;
   }
 
+  /** 勤務時間を通常・時間外・深夜へ分類します。 */
   private WorkBreakdown calculateBreakdown(
       int start,
       int end,
@@ -572,11 +589,12 @@ public class DailyReportService {
       }
     }
     if (work != regular + overtime + night) {
-      throw new IllegalStateException("Work breakdown calculation must be deterministic and consistent");
+      throw new IllegalStateException("勤務時間内訳の計算結果が一致しません");
     }
     return new WorkBreakdown(work, regular, overtime, night);
   }
 
+  /** 指定時刻が深夜勤務時間か判定します。 */
   private boolean isNight(int minute, WorkTimeTypeEntity type) {
     int nightStart = type.getNightStartMinutes();
     int nightEnd = type.getNightEndMinutes();
@@ -586,15 +604,17 @@ public class DailyReportService {
     return minute >= nightStart || minute < nightEnd;
   }
 
+  /** 必須の文字列を検証して返します。 */
   private String required(String value, String fieldName) {
     if (value == null || value.isBlank()) {
       throw new ApiValidationException(
-          "Request validation failed",
-          List.of(new ApiFieldError(fieldName, fieldName + " is not configured")));
+          "入力内容に誤りがあります",
+          List.of(new ApiFieldError(fieldName, "現在の利用者設定が不足しています")));
     }
     return value;
   }
 
+  /** 備考の改行と空白を正規化します。 */
   private String normalizeRemarks(String remarks) {
     if (remarks == null || remarks.isBlank()) {
       return null;
@@ -602,8 +622,10 @@ public class DailyReportService {
     return remarks;
   }
 
+  /** 勤務時間の内訳計算結果を保持します。 */
   private record WorkBreakdown(int workMinutes, int regularMinutes, int overtimeMinutes, int nightMinutes) {}
 
+  /** 日報登録前の検証・計算結果を保持します。 */
   private record ReportCalculation(
       HolidayTypeEntity holidayType,
       Integer startMinutes,
@@ -618,6 +640,7 @@ public class DailyReportService {
       String workTimeTypeId,
       String workTimeTypeName) {
 
+    /** 休暇日の計算結果を初期値で生成します。 */
     static ReportCalculation nonWorkday(HolidayTypeEntity holidayType) {
       return new ReportCalculation(holidayType, null, null, 0, 0, 0, 0, 0, null, null, null, null);
     }

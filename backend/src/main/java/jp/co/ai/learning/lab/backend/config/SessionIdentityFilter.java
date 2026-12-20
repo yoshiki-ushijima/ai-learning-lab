@@ -13,16 +13,19 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+/** セッションと認証主体の整合性を検証します。 */
 public class SessionIdentityFilter extends OncePerRequestFilter {
 
   public static final String EXPECTED_USER_HEADER = "X-Expected-User-Id";
   private final UserRepository userRepository;
 
+  /** SessionIdentityFilterを初期化します。 */
   public SessionIdentityFilter(UserRepository userRepository) {
     this.userRepository = userRepository;
   }
 
   @Override
+  /** フィルター対象外のリクエストか判定します。 */
   protected boolean shouldNotFilter(HttpServletRequest request) {
     String path = request.getRequestURI();
     return !path.startsWith("/api/")
@@ -32,6 +35,7 @@ public class SessionIdentityFilter extends OncePerRequestFilter {
   }
 
   @Override
+  /** リクエストに対するフィルター処理を実行します。 */
   protected void doFilterInternal(
       HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
       throws ServletException, IOException {
@@ -57,6 +61,7 @@ public class SessionIdentityFilter extends OncePerRequestFilter {
     filterChain.doFilter(request, response);
   }
 
+  /** セッション不整合をエラー応答で拒否します。 */
   private void reject(HttpServletRequest request, HttpServletResponse response, int status, String code, String message)
       throws IOException {
     HttpSession session = request.getSession(false);

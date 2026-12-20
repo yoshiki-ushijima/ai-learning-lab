@@ -10,12 +10,14 @@ import jp.co.ai.learning.lab.backend.web.dto.master.MasterDataResponse;
 import org.springframework.stereotype.Service;
 
 @Service
+/** 画面用マスターデータを組み立てます。 */
 public class MasterDataService {
 
   private final ProjectRepository projectRepository;
   private final WorkCategoryRepository workCategoryRepository;
   private final HolidayTypeRepository holidayTypeRepository;
 
+  /** MasterDataServiceを初期化します。 */
   public MasterDataService(
       ProjectRepository projectRepository,
       WorkCategoryRepository workCategoryRepository,
@@ -25,6 +27,7 @@ public class MasterDataService {
     this.holidayTypeRepository = holidayTypeRepository;
   }
 
+  /** 画面用マスターデータを取得します。 */
   public MasterDataResponse getMasterData() {
     List<MasterDataOption> projects = projectRepository.findByEnabledTrueOrderByDisplayOrderAscProjectIdAsc().stream()
         .map(row -> new MasterDataOption(row.getProjectId(), row.getProjectName(), row.getDisplayOrder()))

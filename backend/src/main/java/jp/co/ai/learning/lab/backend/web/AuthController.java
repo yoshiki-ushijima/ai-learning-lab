@@ -30,6 +30,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/auth")
+/** 認証関連のAPIを提供します。 */
 public class AuthController {
 
   private static final Pattern LOGIN_ID_PATTERN = Pattern.compile("^[A-Za-z0-9._-]+$");
@@ -39,17 +40,20 @@ public class AuthController {
   private final AuthenticationManager authenticationManager;
   private final UserRepository userRepository;
 
+  /** AuthControllerを初期化します。 */
   public AuthController(AuthenticationManager authenticationManager, UserRepository userRepository) {
     this.authenticationManager = authenticationManager;
     this.userRepository = userRepository;
   }
 
   @GetMapping("/csrf")
+  /** CSRFトークンを返します。 */
   public CsrfResponse csrf(CsrfToken csrfToken) {
     return new CsrfResponse(csrfToken.getToken(), csrfToken.getHeaderName(), csrfToken.getParameterName());
   }
 
   @PostMapping("/login")
+  /** 認証を行い利用者セッションを開始します。 */
   public AuthUserResponse login(@Valid @RequestBody LoginRequest request, HttpServletRequest httpRequest) {
     validateLoginInput(request);
     try {
@@ -65,18 +69,20 @@ public class AuthController {
       return authUserResponse(principal);
     } catch (BadCredentialsException ex) {
       throw new ApiValidationException(
-          "Authentication failed",
-          List.of(new ApiFieldError("loginId", "loginId or password is invalid")));
+          "認証に失敗しました",
+          List.of(new ApiFieldError("loginId", "ログインIDまたはパスワードが正しくありません")));
     }
   }
 
   @GetMapping("/me")
+  /** 現在認証中の利用者情報を返します。 */
   public AuthUserResponse me(Authentication authentication) {
     AppPrincipal principal = (AppPrincipal) authentication.getPrincipal();
     return authUserResponse(principal);
   }
 
   @PostMapping("/logout")
+  /** 認証セッションを終了します。 */
   public ResponseEntity<Void> logout(HttpServletRequest request, HttpServletResponse response) {
     HttpSession session = request.getSession(false);
     if (session != null) {
@@ -86,28 +92,30 @@ public class AuthController {
     return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
   }
 
+  /** ログイン入力の形式と長さを検証します。 */
   private void validateLoginInput(LoginRequest request) {
     List<ApiFieldError> errors = new java.util.ArrayList<>();
     if (!LOGIN_ID_PATTERN.matcher(request.loginId()).matches()) {
-      errors.add(new ApiFieldError("loginId", "loginId contains invalid characters"));
+      errors.add(new ApiFieldError("loginId", "ログインIDに使用できない文字が含まれています"));
     }
     if (FORBIDDEN_PASSWORD_CHARS.matcher(request.password()).find()) {
-      errors.add(new ApiFieldError("password", "password contains forbidden control characters"));
+      errors.add(new ApiFieldError("password", "パスワードに使用できない制御文字が含まれています"));
     }
     if (request.password().codePointCount(0, request.password().length()) > 72) {
-      errors.add(new ApiFieldError("password", "password must be 72 Unicode characters or less"));
+      errors.add(new ApiFieldError("password", "パスワードは72文字以内にしてください"));
     }
     if (request.password().getBytes(StandardCharsets.UTF_8).length > 72) {
-      errors.add(new ApiFieldError("password", "password must be 72 UTF-8 bytes or less"));
+      errors.add(new ApiFieldError("password", "パスワードはUTF-8で72バイト以内にしてください"));
     }
     if (!errors.isEmpty()) {
-      throw new ApiValidationException("Request validation failed", errors);
+      throw new ApiValidationException("入力内容に誤りがあります", errors);
     }
   }
 
+  /** 認証主体からAPIレスポンスを生成します。 */
   private AuthUserResponse authUserResponse(AppPrincipal principal) {
     var user = userRepository.findById(principal.userId())
-        .orElseThrow(() -> new IllegalStateException("Authenticated user does not exist"));
+        .orElseThrow(() -> new IllegalStateException("認証済み利用者が存在しません"));
     return new AuthUserResponse(
         user.getUserId(),
         user.getEmployeeId(),

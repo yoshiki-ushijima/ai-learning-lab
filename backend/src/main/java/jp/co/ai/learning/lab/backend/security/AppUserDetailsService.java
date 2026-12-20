@@ -8,18 +8,21 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
+/** 利用者情報から認証主体を構築します。 */
 public class AppUserDetailsService implements UserDetailsService {
 
   private final UserRepository userRepository;
 
+  /** AppUserDetailsServiceを初期化します。 */
   public AppUserDetailsService(UserRepository userRepository) {
     this.userRepository = userRepository;
   }
 
   @Override
+  /** ログインIDから認証利用者情報を読み込みます。 */
   public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
     UserEntity user = userRepository.findByLoginId(username)
-        .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        .orElseThrow(() -> new UsernameNotFoundException("利用者が見つかりません"));
     return new AppPrincipal(
         user.getUserId(),
         user.getLoginId(),

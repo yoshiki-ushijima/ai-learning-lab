@@ -16,27 +16,48 @@ let master: MasterData | null = null;
 let rendering = 0;
 
 const STATUS_NAMES = { DRAFT: '下書き', PENDING: '承認待ち', REJECTED: '差戻し', APPROVED: '承認済み' };
+const FIELD_NAMES: Record<string, string> = {
+  body: 'リクエスト内容', loginId: 'ログインID', password: 'パスワード',
+  reportDate: '日付', holidayType: '休日区分', startTime: '開始時刻', endTime: '終了時刻',
+  remarks: '備考', workItems: '作業明細', projectId: '案件', workCategoryId: '作業分類',
+  workMinutes: '作業時間', month: '表示月', from: '開始日', to: '終了日',
+  employeeId: '社員', groupId: 'グループ', status: '承認状態', breakTypeId: '休憩区分',
+  workTimeTypeId: '勤務区分',
+};
 
+/** HTMLへ安全に挿入できるよう特殊文字をエスケープする。 */
 function escapeHtml(value: unknown): string {
   return String(value ?? '').replace(/[&<>"']/g, (character) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   }[character]!));
 }
 
+/** 画面表示用のエラーメッセージを返す。 */
 function errorText(error: unknown): string {
   return error instanceof api.ApiError ? error.message : '通信または処理に失敗しました。再度お試しください。';
 }
 
+/** API項目名を画面表示用の日本語名へ変換する。 */
+function fieldName(field: string): string {
+  if (field.startsWith('workItems[')) {
+    const suffix = field.replace(/^workItems\[\d+\]\./, '');
+    return `作業明細（${fieldName(suffix)}）`;
+  }
+  return FIELD_NAMES[field] ?? field;
+}
+
+/** APIの項目別検証エラーを表示文字列にする。 */
 function fieldError(message: unknown): string {
   if (!(message instanceof api.ApiError)) return '';
   if (message.body.errors?.length) {
-    return message.body.errors.map((error) => `${error.field}: ${error.message}`).join('\n');
+    return message.body.errors.map((error) => `${fieldName(error.field)}: ${error.message}`).join('\n');
   }
   return message.body.fields
-    ? Object.entries(message.body.fields).map(([field, text]) => `${field}: ${text}`).join('\n')
+    ? Object.entries(message.body.fields).map(([field, text]) => `${fieldName(field)}: ${text}`).join('\n')
     : '';
 }
 
+/** 共通ヘッダーと画面内容からページHTMLを構築する。 */
 function layout(title: string, content: string, back = ''): string {
   return `
     <header class="site-header">
@@ -50,10 +71,12 @@ function layout(title: string, content: string, back = ''): string {
     </main>`;
 }
 
+/** 利用者の権限を日本語名称に変換する。 */
 function roleName(): string {
   return user?.role === 'EMPLOYEE' ? '社員' : user?.role === 'MANAGER' ? '上長' : user?.role === 'ADMIN' ? '管理者' : '';
 }
 
+/** 共通ヘッダーのログアウト操作を関連付ける。 */
 function bindHeader(): void {
   document.querySelector('#logout-button')?.addEventListener('click', async () => {
     const button = document.querySelector<HTMLButtonElement>('#logout-button')!;
@@ -73,6 +96,7 @@ function bindHeader(): void {
   });
 }
 
+/** 認証情報を破棄してログイン画面へ戻す。 */
 function expireSession(showMessage = true, customMessage = ''): void {
   rendering += 1;
   user = null;
@@ -86,6 +110,7 @@ function expireSession(showMessage = true, customMessage = ''): void {
 
 api.onSessionExpired((message) => expireSession(true, message));
 
+/** 認証状態を初期化して最初の画面へ遷移する。 */
 async function initialize(): Promise<void> {
   try {
     await api.initializeCsrf();
@@ -101,6 +126,7 @@ async function initialize(): Promise<void> {
   await route();
 }
 
+/** 現在の利用者と権限の変更を確認する。 */
 async function refreshIdentity(): Promise<void> {
   if (!user) return;
   try {
@@ -115,11 +141,13 @@ async function refreshIdentity(): Promise<void> {
   }
 }
 
+/** 指定した画面へハッシュ遷移する。 */
 function navigate(path: string): void {
   if (location.hash === `#${path}`) void route();
   else location.hash = path;
 }
 
+/** URLハッシュに応じた画面を表示する。 */
 async function route(): Promise<void> {
   api.invalidateRequests();
   rendering += 1;
@@ -136,6 +164,7 @@ async function route(): Promise<void> {
   navigate('/search');
 }
 
+/** ログイン画面を表示して認証操作を関連付ける。 */
 function renderLogin(message = ''): void {
   app.innerHTML = `
     <main class="login-shell">
@@ -175,11 +204,13 @@ function renderLogin(message = ''): void {
   idInput.focus();
 }
 
+/** マスターデータを取得して再利用する。 */
 async function loadMaster(): Promise<MasterData> {
   master ??= await api.masterData();
   return master;
 }
 
+/** 検索条件と日報カレンダーまたは一覧を表示する。 */
 async function renderSearch(): Promise<void> {
   const generation = ++rendering;
   const saved = loadSearchState();
@@ -226,6 +257,7 @@ async function renderSearch(): Promise<void> {
   }
 }
 
+/** 指定月の日報カレンダーHTMLを生成する。 */
 function calendarMarkup(month: string, reports: ReportSummary[], unfilteredSearch: boolean): string {
   const { from, to } = monthBounds(month);
   const reportByDate = new Map(reports.map((report) => [report.reportDate, report]));
@@ -245,15 +277,18 @@ function calendarMarkup(month: string, reports: ReportSummary[], unfilteredSearc
   return `<h2>${month.replace('-', '年')}月</h2><div class="calendar"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>${'<div class="day-blank"></div>'.repeat(blank)}${cells.join('')}</div>`;
 }
 
+/** 日報一覧の表HTMLを生成する。 */
 function listMarkup(reports: ReportSummary[]): string {
   if (!reports.length) return '<h2>日報一覧</h2><p class="empty-state">条件に一致する日報はありません。</p>';
   return `<h2>日報一覧</h2><div class="table-scroll"><table><thead><tr><th>日付</th><th>社員</th><th>グループ</th><th>休日区分</th><th>実勤務</th><th>明細合計</th><th>状態</th></tr></thead><tbody>${reports.map((report) => `
     <tr><td><a href="#/reports/${encodeURIComponent(report.reportId)}">${formatDate(report.reportDate)}</a></td><td>${escapeHtml(report.employeeName)}</td><td>${escapeHtml(report.groupName)}</td><td>${escapeHtml(report.holidayTypeName ?? report.holidayType)}</td><td class="numeric">${minutesToDuration(report.workMinutes)}</td><td class="numeric">${minutesToDuration(report.workItems?.reduce((sum, item) => sum + item.workMinutes, 0) ?? report.workMinutes)}</td><td>${escapeHtml(STATUS_NAMES[report.approvalStatus])}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
+/** 検索画面の表示切替、遷移、送信処理を関連付ける。 */
 function bindSearch(criteria: SearchCriteria, initialView: 'calendar' | 'list'): void {
   const form = document.querySelector<HTMLFormElement>('#search-form')!;
   let currentView = initialView;
+  /** カレンダーと一覧の表示を切り替えて状態を保存する。 */
   const setView = (view: 'calendar' | 'list') => {
     currentView = view;
     document.querySelector('#report-calendar')!.classList.toggle('hidden', view !== 'calendar');
@@ -283,6 +318,7 @@ function bindSearch(criteria: SearchCriteria, initialView: 'calendar' | 'list'):
   });
 }
 
+/** 指定した日報の詳細画面を表示する。 */
 async function renderDetail(reportId: string): Promise<void> {
   const generation = ++rendering;
   app.innerHTML = layout('日報詳細', '<div class="loading">読み込み中...</div>', '#/search'); bindHeader();
@@ -316,11 +352,13 @@ async function renderDetail(reportId: string): Promise<void> {
   }
 }
 
+/** 作業明細の表HTMLを生成する。 */
 function itemsMarkup(items: WorkItem[], readOnly: boolean): string {
   if (!items.length) return '<p class="empty-state">作業明細はありません。</p>';
   return `<div class="table-scroll"><table><thead><tr><th>案件</th><th>作業分類</th><th>作業時間</th>${readOnly ? '' : '<th>操作</th>'}</tr></thead><tbody>${items.map((item) => `<tr><td>${escapeHtml(item.projectName ?? item.projectId)}</td><td>${escapeHtml(item.workCategoryName ?? item.workCategoryId)}</td><td>${minutesToDuration(item.workMinutes)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
+/** 日報の登録または編集画面を表示する。 */
 async function renderReportForm(reportId: string | null): Promise<void> {
   if (!user || user.role !== 'EMPLOYEE') { navigate('/search'); return; }
   const generation = ++rendering;
@@ -357,10 +395,12 @@ async function renderReportForm(reportId: string | null): Promise<void> {
   }
 }
 
+/** 複数の作業明細入力欄を生成する。 */
 function workItemEditors(items: WorkItem[], data: MasterData): string {
   return items.map((item, index) => workItemEditor(item, index + 1, data)).join('');
 }
 
+/** 単一の作業明細入力欄を生成する。 */
 function workItemEditor(item: WorkItem, order: number, data: MasterData): string {
   return `<fieldset class="work-item" data-order="${order}"><legend>作業明細 ${order}</legend><div class="item-grid">
     <label>案件<select name="projectId" required><option value="">選択してください</option>${data.projects.map((project) => `<option value="${escapeHtml(project.id)}" ${item.projectId === project.id ? 'selected' : ''}>${escapeHtml(project.name)}</option>`).join('')}</select></label>
@@ -370,10 +410,12 @@ function workItemEditor(item: WorkItem, order: number, data: MasterData): string
   </div></fieldset>`;
 }
 
+/** 日報入力フォームの動的制御と保存処理を関連付ける。 */
 function bindReportForm(data: MasterData, existing: DailyReport | null): void {
   const form = document.querySelector<HTMLFormElement>('#report-form')!;
   const itemsContainer = document.querySelector<HTMLDivElement>('#work-items')!;
   let nextOrder = itemsContainer.querySelectorAll('.work-item').length + 1;
+  /** 休日区分に応じて入力欄の有効状態を更新する。 */
   const updateRules = () => {
     const selected = document.querySelector<HTMLSelectElement>('#holiday-type')!.selectedOptions[0];
     const requires = selected.dataset.requires === 'true';
@@ -390,6 +432,7 @@ function bindReportForm(data: MasterData, existing: DailyReport | null): void {
     itemsContainer.insertAdjacentHTML('beforeend', workItemEditor({ projectId: '', workCategoryId: '', workMinutes: 0, displayOrder: nextOrder }, nextOrder, data));
     nextOrder += 1; bindRemoveButtons();
   });
+  /** 作業明細の削除ボタンに削除処理を関連付ける。 */
   const bindRemoveButtons = () => itemsContainer.querySelectorAll<HTMLButtonElement>('.remove-item').forEach((button) => {
     button.onclick = () => { button.closest('fieldset')?.remove(); };
   });

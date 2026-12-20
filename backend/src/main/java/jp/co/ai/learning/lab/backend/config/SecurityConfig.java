@@ -17,9 +17,11 @@ import org.springframework.security.web.context.SecurityContextHolderFilter;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 
 @Configuration
+/** 認証および認可のセキュリティ設定を提供します。 */
 public class SecurityConfig {
 
   @Bean
+  /** HTTPセキュリティのフィルターチェーンを構成します。 */
   public SecurityFilterChain filterChain(
       HttpSecurity http,
       SecurityErrorHandlers securityErrorHandlers,
@@ -43,11 +45,13 @@ public class SecurityConfig {
   }
 
   @Bean
+  /** 認証用のパスワードエンコーダーを生成します。 */
   public PasswordEncoder passwordEncoder() {
     return new BCryptPasswordEncoder();
   }
 
   @Bean
+  /** 利用者情報を用いる認証プロバイダーを構成します。 */
   public DaoAuthenticationProvider daoAuthenticationProvider(
       UserDetailsService userDetailsService,
       PasswordEncoder passwordEncoder) {
@@ -58,6 +62,7 @@ public class SecurityConfig {
   }
 
   @Bean
+  /** 認証処理に使用する認証マネージャーを取得します。 */
   public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration)
       throws Exception {
     return authenticationConfiguration.getAuthenticationManager();

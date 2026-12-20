@@ -4,13 +4,14 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+/** 日報作業項目の要求を表します。 */
 public record DailyReportWorkItemRequest(
-    @NotBlank(message = "projectId is required")
+    @NotBlank(message = "案件は必須です")
     String projectId,
-    @NotBlank(message = "workCategoryId is required")
+    @NotBlank(message = "作業分類は必須です")
     String workCategoryId,
-    @NotNull(message = "workMinutes is required")
-    @Min(value = 1, message = "workMinutes must be at least 1")
+    @NotNull(message = "作業時間は必須です")
+    @Min(value = 1, message = "作業時間は1分以上にしてください")
     Integer workMinutes
 ) {
 }

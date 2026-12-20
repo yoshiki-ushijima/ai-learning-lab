@@ -5,6 +5,7 @@ import java.time.OffsetDateTime;
 import java.util.List;
 import jp.co.ai.learning.lab.backend.domain.ApprovalStatus;
 
+/** 日報詳細のレスポンスを表します。 */
 public record DailyReportResponse(
     String reportId,
     String employeeUserId,

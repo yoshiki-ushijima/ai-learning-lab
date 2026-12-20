@@ -17,6 +17,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+/** 日報閲覧権限の判定を検証します。 */
 @ExtendWith(MockitoExtension.class)
 class AuthorizationServiceTest {
 
@@ -25,11 +26,13 @@ class AuthorizationServiceTest {
 
   private AuthorizationService authorizationService;
 
+  /** テスト対象とモックを初期化します。 */
   @BeforeEach
   void setUp() {
     authorizationService = new AuthorizationService(managerGroupPermissionRepository);
   }
 
+  /** 社員が本人の日報だけ閲覧できることを検証します。 */
   @Test
   void employeeCanOnlyViewOwnReport() {
     AppPrincipal employee = new AppPrincipal("USER-EMP-001", "employee001", "EMP001", "社員", "x", UserRole.EMPLOYEE);
@@ -42,6 +45,7 @@ class AuthorizationServiceTest {
     assertFalse(authorizationService.canView(employee, otherReport));
   }
 
+  /** 上長が許可グループの日報だけ閲覧できることを検証します。 */
   @Test
   void managerCanViewPermittedGroup() {
     AppPrincipal manager = new AppPrincipal("USER-MGR-001", "manager001", "MGR001", "上長", "x", UserRole.MANAGER);

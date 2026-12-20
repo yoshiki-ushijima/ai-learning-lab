@@ -6,10 +6,11 @@ import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.util.List;
 
+/** 日報登録・更新要求を表します。 */
 public record DailyReportUpsertRequest(
-    @NotNull(message = "reportDate is required")
+    @NotNull(message = "日付は必須です")
     LocalDate reportDate,
-    @NotBlank(message = "holidayType is required")
+    @NotBlank(message = "休日区分は必須です")
     String holidayType,
     String startTime,
     String endTime,
