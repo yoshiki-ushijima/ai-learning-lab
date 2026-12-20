@@ -15,6 +15,20 @@ secrets.json
 /secrets/
 /.credentials/
 
+# Java / Maven
+backend/target/
+backend/logs/
+
+# Node.js / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/*.tsbuildinfo
+
+# IDE files
+.idea/
+.vscode/
+
 # Operating system files
 .DS_Store
 Thumbs.db
