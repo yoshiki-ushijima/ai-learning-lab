@@ -101,7 +101,6 @@ export interface ReportSave {
     projectId: string;
     workCategoryId: string;
     workMinutes: number;
-    displayOrder: number;
   }>;
 }
 
@@ -109,4 +108,5 @@ export interface ApiErrorBody {
   code: string;
   message: string;
   fields?: Record<string, string>;
+  errors?: Array<{ field: string; message: string }>;
 }

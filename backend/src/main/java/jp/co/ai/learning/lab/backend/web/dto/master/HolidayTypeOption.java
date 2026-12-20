@@ -1,8 +1,8 @@
 package jp.co.ai.learning.lab.backend.web.dto.master;
 
 public record HolidayTypeOption(
-    String holidayType,
-    String holidayTypeName,
+    String id,
+    String name,
     Integer displayOrder,
     boolean requiresWorkTime,
     boolean allowsWorkItems,

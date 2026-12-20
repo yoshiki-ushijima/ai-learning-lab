@@ -28,7 +28,11 @@ function errorText(error: unknown): string {
 }
 
 function fieldError(message: unknown): string {
-  return message instanceof api.ApiError && message.body.fields
+  if (!(message instanceof api.ApiError)) return '';
+  if (message.body.errors?.length) {
+    return message.body.errors.map((error) => `${error.field}: ${error.message}`).join('\n');
+  }
+  return message.body.fields
     ? Object.entries(message.body.fields).map(([field, text]) => `${field}: ${text}`).join('\n')
     : '';
 }
@@ -401,11 +405,11 @@ function bindReportForm(data: MasterData, existing: DailyReport | null): void {
       const selectedHoliday = document.querySelector<HTMLSelectElement>('#holiday-type')!.selectedOptions[0];
       const workItems = selectedHoliday.dataset.allows === 'false'
         ? []
-        : Array.from(itemsContainer.querySelectorAll<HTMLFieldSetElement>('.work-item')).map((fieldset, index) => {
+        : Array.from(itemsContainer.querySelectorAll<HTMLFieldSetElement>('.work-item')).map((fieldset) => {
           const durationInput = fieldset.querySelector<HTMLInputElement>('[name="workDuration"]')!;
           const minutes = durationToMinutes(durationInput.value);
           if (minutes == null) throw new api.ApiError(400, { code: 'INVALID_DURATION', message: '作業時間はH:mm形式、または時間分形式で1分以上を入力してください。' });
-          return { projectId: String(fieldset.querySelector<HTMLSelectElement>('[name="projectId"]')!.value), workCategoryId: String(fieldset.querySelector<HTMLSelectElement>('[name="workCategoryId"]')!.value), workMinutes: minutes, displayOrder: index + 1 };
+          return { projectId: String(fieldset.querySelector<HTMLSelectElement>('[name="projectId"]')!.value), workCategoryId: String(fieldset.querySelector<HTMLSelectElement>('[name="workCategoryId"]')!.value), workMinutes: minutes };
         });
       const startTime = String(formData.get('startTime') ?? '') || null;
       const endTime = String(formData.get('endTime') ?? '') || null;

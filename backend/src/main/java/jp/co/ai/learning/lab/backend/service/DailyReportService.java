@@ -305,12 +305,19 @@ public class DailyReportService {
   }
 
   private DailyReportResponse mapToResponse(DailyReportEntity entity, AppPrincipal principal) {
+    Map<String, String> projectNames = projectRepository.findAll().stream()
+        .collect(java.util.stream.Collectors.toMap(ProjectEntity::getProjectId, ProjectEntity::getProjectName));
+    Map<String, String> categoryNames = workCategoryRepository.findAll().stream()
+        .collect(java.util.stream.Collectors.toMap(
+            WorkCategoryEntity::getWorkCategoryId, WorkCategoryEntity::getWorkCategoryName));
     List<DailyReportWorkItemResponse> items = dailyReportWorkItemRepository.findByReportIdOrderByDisplayOrderAsc(entity.getReportId())
         .stream()
         .map(item -> new DailyReportWorkItemResponse(
             item.getWorkItemId(),
             item.getProjectId(),
+            projectNames.get(item.getProjectId()),
             item.getWorkCategoryId(),
+            categoryNames.get(item.getWorkCategoryId()),
             item.getWorkMinutes(),
             item.getDisplayOrder()))
         .toList();
@@ -323,12 +330,15 @@ public class DailyReportService {
         entity.getGroupName(),
         entity.getReportDate(),
         entity.getHolidayType(),
+        holidayTypeRepository.findById(entity.getHolidayType()).map(HolidayTypeEntity::getHolidayTypeName).orElse(null),
         entity.getBreakTypeId(),
         entity.getBreakTypeName(),
         entity.getWorkTimeTypeId(),
         entity.getWorkTimeTypeName(),
         TimeFormat.format(entity.getStartTimeMinutes()),
         TimeFormat.format(entity.getEndTimeMinutes()),
+        entity.getStartTimeMinutes(),
+        entity.getEndTimeMinutes(),
         entity.getBreakMinutes(),
         entity.getWorkMinutes(),
         entity.getRegularWorkMinutes(),
