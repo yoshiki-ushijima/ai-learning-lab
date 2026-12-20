@@ -30,7 +30,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   if (generation !== requestGeneration) throw new DOMException('Aborted by navigation', 'AbortError');
   if (!response.ok) {
     const body = await response.json().catch(() => ({ code: 'API_ERROR', message: '要求を処理できませんでした。' }));
-    if (response.status === 401 && !path.endsWith('/api/auth/login')) sessionExpiredHandler?.(body.message);
+    if (response.status === 401 && !path.endsWith('/api/auth/login') && !path.endsWith('/api/auth/me')) sessionExpiredHandler?.(body.message);
     if (response.status === 409 && body.code === 'SESSION_USER_CHANGED') sessionExpiredHandler?.(body.message);
     throw new ApiError(response.status, body);
   }
