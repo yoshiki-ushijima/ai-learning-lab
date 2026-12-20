@@ -192,6 +192,7 @@ function renderLogin(message = ''): void {
     const messageElement = document.querySelector<HTMLDivElement>('#login-message')!;
     messageElement.classList.add('hidden');
     try {
+      await api.initializeCsrf();
       user = await api.login(idInput.value, passwordInput.value);
       navigate('/search');
     } catch (error) {
