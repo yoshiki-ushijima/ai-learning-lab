@@ -4,19 +4,19 @@ INSERT INTO users (
 ) VALUES
 (
   'USER-EMP-001', 'EMP001', 'employee001',
-  '$2a$10$7EqJtq98hPqEX7fNZaFWoOHiwA4lPjk6HoydxHDBPPfQtbDNRsTaW',
+  '$2a$10$nwwCzGs7Vf7cSRFSz9qkue/wMv42vqLfQ8yuAPLJWa/8X4uPpfmNu',
   '社員サンプル', 'EMPLOYEE', 'GROUP-001', '第一開発グループ',
   'BREAK-001', '標準休憩', 'WORKTIME-001', '標準勤務', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
 ),
 (
   'USER-MGR-001', 'MGR001', 'manager001',
-  '$2a$10$7EqJtq98hPqEX7fNZaFWoOHiwA4lPjk6HoydxHDBPPfQtbDNRsTaW',
+  '$2a$10$nwwCzGs7Vf7cSRFSz9qkue/wMv42vqLfQ8yuAPLJWa/8X4uPpfmNu',
   '上長サンプル', 'MANAGER', 'GROUP-MGR', '管理グループ',
   NULL, NULL, NULL, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
 ),
 (
   'USER-ADM-001', 'ADM001', 'admin001',
-  '$2a$10$7EqJtq98hPqEX7fNZaFWoOHiwA4lPjk6HoydxHDBPPfQtbDNRsTaW',
+  '$2a$10$nwwCzGs7Vf7cSRFSz9qkue/wMv42vqLfQ8yuAPLJWa/8X4uPpfmNu',
   '管理者サンプル', 'ADMIN', 'GROUP-ADM', '管理者グループ',
   NULL, NULL, NULL, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
 )
