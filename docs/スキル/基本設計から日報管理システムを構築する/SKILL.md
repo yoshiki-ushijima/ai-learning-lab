@@ -175,9 +175,8 @@ APIの共通ルールは次のとおりとする。
 cd backend
 mvn test
 
-# フロントエンド
+# フロントエンド（単体テストは必ずカバレッジ付きで実行）
 cd ..\frontend
-npm run test:run
 npm run test:coverage
 npm run build
 npm audit --audit-level=high
@@ -189,7 +188,9 @@ npx --yes markdownlint-cli2@0.24.0 "**/*.md"
 
 さらに次を確認する。
 
+- 単体テストを実行するときは、通常のテストだけで終了せず、必ずカバレッジ測定を同時に実行する。バックエンドはJaCoCo付きの `mvn test`、フロントエンドは `npm run test:coverage` を使う。
 - バックエンドのJaCoCo結果とフロントエンドのV8結果を `docs/単体テスト` へ集計し、測定日、テスト件数、カバレッジ率を記録する。
+- 単体テストを実行するたびに、最新データで `docs/単体テスト/backend/jacoco.csv`、`docs/単体テスト/frontend/coverage-summary.json`、および `docs/単体テスト/カバレッジレポート.html` を上書きする。
 - 人向けの確認入口として、集計値とクラス・ファイル別明細を含む `docs/単体テスト/カバレッジレポート.html` を直下へ出力する。
 - カバレッジツールがローカルにない場合は、無償ツールの名称、ライセンス、用途、出力形式をユーザーへ事前提示して承認を得てから追加する。
 - CSVは `Import-Csv` などで読み込み可能で、列順を保持する。
