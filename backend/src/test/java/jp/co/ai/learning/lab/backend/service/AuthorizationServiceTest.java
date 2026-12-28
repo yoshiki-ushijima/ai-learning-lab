@@ -1,10 +1,13 @@
 package jp.co.ai.learning.lab.backend.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
 import java.util.List;
+import java.util.Set;
 import jp.co.ai.learning.lab.backend.domain.UserRole;
 import jp.co.ai.learning.lab.backend.persistence.entity.DailyReportEntity;
 import jp.co.ai.learning.lab.backend.persistence.entity.ManagerGroupPermissionEntity;
@@ -16,6 +19,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.access.AccessDeniedException;
 
 /** 日報閲覧権限の判定を検証します。 */
 @ExtendWith(MockitoExtension.class)
@@ -64,5 +68,21 @@ class AuthorizationServiceTest {
 
     assertTrue(authorizationService.canView(manager, inGroup));
     assertFalse(authorizationService.canView(manager, outGroup));
+  }
+
+  /** requireEmployeeが社員以外を拒否することを検証します。 */
+  @Test
+  void requireEmployee_rejectsNonEmployee() {
+    AppPrincipal admin = new AppPrincipal("ADMIN-001", "admin001", "ADM001", "管理者", "x", UserRole.ADMIN);
+
+    assertThrows(AccessDeniedException.class, () -> authorizationService.requireEmployee(admin));
+  }
+
+  /** managerGroupIdsが上長以外では空集合を返すことを検証します。 */
+  @Test
+  void managerGroupIds_returnsEmptyForNonManager() {
+    AppPrincipal employee = new AppPrincipal("USER-EMP-001", "employee001", "EMP001", "社員", "x", UserRole.EMPLOYEE);
+
+    assertEquals(Set.of(), authorizationService.managerGroupIds(employee));
   }
 }

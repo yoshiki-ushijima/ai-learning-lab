@@ -1,8 +1,10 @@
 package jp.co.ai.learning.lab.backend.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import jp.co.ai.learning.lab.backend.error.ApiFieldError;
 import jp.co.ai.learning.lab.backend.error.ApiValidationException;
 import org.junit.jupiter.api.Test;
 
@@ -18,8 +20,16 @@ class TimeFormatTest {
   /** 不正な時刻形式を拒否することを検証します。 */
   @Test
   void parseToMinutes_rejectsInvalidFormat() {
-    assertThrows(ApiValidationException.class, () -> TimeFormat.parseToMinutes("9:05", "startTime"));
+    ApiValidationException ex = assertThrows(
+        ApiValidationException.class, () -> TimeFormat.parseToMinutes("9:05", "startTime"));
+    assertEquals(new ApiFieldError("startTime", "HH:mm形式で指定してください"), ex.errors().getFirst());
     assertThrows(ApiValidationException.class, () -> TimeFormat.parseToMinutes("24:00", "startTime"));
+  }
+
+  /** nullの時刻は未入力として扱うことを検証します。 */
+  @Test
+  void parseToMinutes_returnsNullForNullValue() {
+    assertNull(TimeFormat.parseToMinutes(null, "startTime"));
   }
 
   /** 分数をHH:mmへ整形できることを検証します。 */
@@ -27,5 +37,11 @@ class TimeFormatTest {
   void format_formatsMinutes() {
     assertEquals("00:00", TimeFormat.format(0));
     assertEquals("23:59", TimeFormat.format(1439));
+  }
+
+  /** null分数は未入力として扱うことを検証します。 */
+  @Test
+  void format_returnsNullForNullMinutes() {
+    assertNull(TimeFormat.format(null));
   }
 }
