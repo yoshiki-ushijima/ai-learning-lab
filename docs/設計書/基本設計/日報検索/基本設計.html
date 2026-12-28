@@ -135,7 +135,7 @@ footer { border-top:1px solid var(--line); margin-top:32px; padding-top:16px; co
 <h2 id="input-0">検索条件</h2>
 
 <div class="table-scroll"><table><thead><tr><th scope="col">項目</th><th scope="col">チェック</th></tr></thead><tbody><tr><td>対象年月</td><td>yyyy-MM形式</td></tr>
-<tr><td>日付範囲</td><td>yyyy-MM-dd形式。開始・終了は両方指定または両方省略。開始日は終了日以前で、開始日と終了日を含めた日数が366日以内（2026-01-01〜2027-01-01は366日で許可、〜2027-01-02は367日で拒否）</td></tr>
+<tr><td>日付範囲</td><td>yyyy-MM-dd形式。開始日・終了日はそれぞれ任意に指定でき、片方のみの場合は指定した側だけで範囲を限定する。両方指定時は開始日を終了日以前とし、開始日と終了日を含めた日数が366日以内（2026-01-01〜2027-01-01は366日で許可、〜2027-01-02は367日で拒否）。条件に一致する日報がない場合は検索エラーではなく0件の結果とする</td></tr>
 <tr><td>社員</td><td>利用者の閲覧権限範囲内</td></tr>
 <tr><td>休日区分</td><td>定義済みの休日区分コード</td></tr></tbody></table></div>
 

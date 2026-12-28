@@ -379,10 +379,6 @@ public class DailyReportService {
   /** 検索条件と利用者権限を検証します。 */
   private void validateSearchRequest(DailyReportSearchRequest request, AppPrincipal principal) {
     List<ApiFieldError> errors = new ArrayList<>();
-    if ((request.from() == null) != (request.to() == null)) {
-      errors.add(new ApiFieldError("from", "開始日と終了日は両方指定してください"));
-      errors.add(new ApiFieldError("to", "開始日と終了日は両方指定してください"));
-    }
     if (request.from() != null && request.to() != null && request.from().isAfter(request.to())) {
       errors.add(new ApiFieldError("from", "開始日は終了日以前にしてください"));
     }
@@ -390,8 +386,8 @@ public class DailyReportService {
         && ChronoUnit.DAYS.between(request.from(), request.to()) > 365) {
       errors.add(new ApiFieldError("to", "検索期間は両端を含めて366日以内にしてください"));
     }
-    if (request.month() == null && (request.from() == null || request.to() == null)) {
-      errors.add(new ApiFieldError("month", "表示月、または開始日と終了日の組み合わせを指定してください"));
+    if (request.month() == null && request.from() == null && request.to() == null) {
+      errors.add(new ApiFieldError("month", "表示月、開始日、または終了日を指定してください"));
     }
     if (request.employeeId() != null && !request.employeeId().isBlank()) {
       UserEntity employee = userRepository.findByEmployeeId(request.employeeId()).orElse(null);
