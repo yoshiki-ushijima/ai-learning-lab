@@ -178,6 +178,7 @@ mvn test
 # フロントエンド
 cd ..\frontend
 npm run test:run
+npm run test:coverage
 npm run build
 npm audit --audit-level=high
 
@@ -188,6 +189,8 @@ npx --yes markdownlint-cli2@0.24.0 "**/*.md"
 
 さらに次を確認する。
 
+- バックエンドのJaCoCo結果とフロントエンドのV8結果を `docs/単体テスト` へ集計し、測定日、テスト件数、カバレッジ率を記録する。
+- カバレッジツールがローカルにない場合は、無償ツールの名称、ライセンス、用途、出力形式をユーザーへ事前提示して承認を得てから追加する。
 - CSVは `Import-Csv` などで読み込み可能で、列順を保持する。
 - `git diff --check` に問題がない。
 - 生成ファイルと秘密情報がステージされていない。
