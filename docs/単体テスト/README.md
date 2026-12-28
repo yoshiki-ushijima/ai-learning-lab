@@ -16,6 +16,7 @@
 
 ## 結果ファイル
 
+- [カバレッジレポート（HTML）](カバレッジレポート.html)
 - [バックエンド詳細CSV](backend/jacoco.csv)
 - [フロントエンド集計JSON](frontend/coverage-summary.json)
 
@@ -31,7 +32,7 @@ cd ..\frontend
 npm run test:coverage
 ```
 
-バックエンドの元レポートは `backend/target/site/jacoco`、フロントエンドの元レポートは `frontend/coverage` に生成される。これらの生成ディレクトリ自体はGit管理対象外とし、集計結果だけをこのディレクトリへ記録する。
+バックエンドの元レポートは `backend/target/site/jacoco`、フロントエンドの元レポートは `frontend/coverage` に生成される。これらの生成ディレクトリ自体はGit管理対象外とし、集計結果だけをこのディレクトリへ記録する。人が確認する入口は `docs/単体テスト/カバレッジレポート.html` とする。
 
 ## 現状の評価
 
