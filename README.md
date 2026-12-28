@@ -69,6 +69,7 @@ npm run build
 
 ## 関連資料
 
+- [構築スキル](docs/スキル/README.md)
 - [基本設計](docs/設計書/基本設計/README.md)
 - [DB設計](docs/設計書/基本設計/DB設計/README.md)
 - [バックエンド](backend/README.md)
