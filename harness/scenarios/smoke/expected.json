@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "allowedStatuses": [
+    "pass",
+    "warn"
+  ],
+  "requiredCheckIds": [
+    "task-definition",
+    "project-guidance",
+    "design-index",
+    "work-log",
+    "issue-list",
+    "csv-work-log",
+    "csv-issue-list",
+    "development-stack",
+    "markdownlint"
+  ]
+}

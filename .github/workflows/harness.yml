@@ -1,0 +1,27 @@
+name: AI development harness
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    name: Run harness smoke scenario
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Run harness
+        shell: pwsh
+        run: |
+          ./harness/run.ps1 `
+            -Mode all `
+            -TaskPath ./harness/scenarios/smoke/task.json `
+            -ExpectedPath ./harness/scenarios/smoke/expected.json

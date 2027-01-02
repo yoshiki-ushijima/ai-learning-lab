@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "HARNESS-SMOKE-001",
+  "mode": "review",
+  "objective": "Verify that the AI development harness can inspect repository contracts and execute available checks.",
+  "scope": [
+    "harness",
+    "AGENTS.md",
+    "docs/設計書/基本設計/README.md"
+  ],
+  "acceptanceCriteria": [
+    "The task definition is accepted.",
+    "Required repository contracts are present.",
+    "Markdown lint completes without errors.",
+    "Unavailable application test projects are reported as skipped."
+  ],
+  "constraints": [
+    "Do not modify application source files.",
+    "Report missing referenced documents as warnings."
+  ],
+  "references": [
+    "AGENTS.md",
+    "docs/設計書/基本設計/README.md"
+  ]
+}

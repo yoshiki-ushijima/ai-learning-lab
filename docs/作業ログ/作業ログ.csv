@@ -5,3 +5,5 @@
 2026-11-22,LOG-0004,Gitleaksワークフローと秘密情報向け.gitignoreの導入,".github/workflows/gitleaks.yml; .gitignore",10,推定,DeepAI,GPT-6 Luna,,,,取得不可,"全履歴と作業ディレクトリをGitleaks 8.30.1でスキャンし検出なし。推論・承認待ち・ユーザー入力待ちを除外。トークン利用量は取得不可。"
 2026-11-22,LOG-0005,Markdownlintの設定・CI導入,".markdownlint-cli2.jsonc; .github/workflows/markdownlint.yml; AGENTS.md",8,推定,DeepAI,GPT-6 Luna,,,,取得不可,"全18件のMarkdownをmarkdownlint-cli2 v0.24.0で検査し違反0件。推論・承認待ち・ユーザー入力待ちを除外。トークン利用量は取得不可。"
 2026-11-22,LOG-0006,確定した開発構成を基本設計に記載しAGENTS.mdから参照,"docs/設計書/基本設計/README.md; AGENTS.md",5,推定,DeepAI,GPT-6 Luna,,,,取得不可,"Java 21、Spring Boot+Maven、HTML+TypeScript・Vite・Vitest、PostgreSQLを採用構成として明記。未指定のバージョン・導入状況は断定せず。推論・承認待ち・ユーザー入力待ちを除外。トークン利用量は取得不可。"
+2027-01-02,LOG-0007,learning_19130_2ブランチの作成・切り替え,Gitローカルブランチ learning_19130_2,1,推定,GitHub Copilot,,,,,取得不可,"実作業のみの推定。推論・承認待ち・ユーザー入力待ちを除外。モデル名とトークン利用量は本実行で確認できないため記録不可。"
+2027-01-02,LOG-0008,AI開発ハーネスの基本構成を実装・検証,"harness; .github/workflows/harness.yml; AGENTS.md; docs/設計書/基本設計/README.md; docs/指摘一覧/指摘一覧.csv",20,推定,GitHub Copilot,,,,,取得不可,"タスク・結果JSON契約、事前検査、Markdownlint、将来のMaven/Vitest接続、スモークシナリオ、Windows用起動ラッパー、CIを追加。全検査は警告3件・失敗0件で終了し、不正入力は終了コード1を確認。モデル名とトークン利用量は本実行で確認できないため記録不可。"

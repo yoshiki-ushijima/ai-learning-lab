@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "requiredPaths": [
+    {
+      "id": "project-guidance",
+      "path": "AGENTS.md",
+      "kind": "file",
+      "description": "Project guidance is present."
+    },
+    {
+      "id": "design-index",
+      "path": "docs/設計書/基本設計/README.md",
+      "kind": "file",
+      "description": "Basic design index is present."
+    },
+    {
+      "id": "work-log",
+      "path": "docs/作業ログ/作業ログ.csv",
+      "kind": "file",
+      "description": "Work log is present."
+    },
+    {
+      "id": "issue-list",
+      "path": "docs/指摘一覧/指摘一覧.csv",
+      "kind": "file",
+      "description": "Issue list is present."
+    }
+  ],
+  "referencePaths": [
+    {
+      "id": "reference-development-constitution",
+      "path": "docs/開発/開発構成.md",
+      "referencedBy": "docs/設計書/基本設計/非機能要件.md"
+    },
+    {
+      "id": "reference-api-list",
+      "path": "docs/設計書/詳細設計/API一覧.md",
+      "referencedBy": "docs/設計書/基本設計/README.md"
+    },
+    {
+      "id": "reference-acceptance-criteria",
+      "path": "docs/設計書/詳細設計/受け入れ条件.md",
+      "referencedBy": "docs/設計書/基本設計/README.md"
+    }
+  ],
+  "csvFiles": [
+    {
+      "id": "csv-work-log",
+      "path": "docs/作業ログ/作業ログ.csv",
+      "expectedColumns": [
+        "日付",
+        "作業ID",
+        "作業内容・目的",
+        "主な成果・変更先",
+        "作業時間（分）",
+        "時間の区分",
+        "プロバイダー",
+        "モデル",
+        "入力トークン",
+        "出力トークン",
+        "合計トークン",
+        "トークン取得状況",
+        "備考"
+      ]
+    },
+    {
+      "id": "csv-issue-list",
+      "path": "docs/指摘一覧/指摘一覧.csv",
+      "expectedColumns": [
+        "ID",
+        "登録日",
+        "対象（ファイル・機能等）",
+        "指摘内容",
+        "期待する状態・影響",
+        "再現手順・根拠",
+        "重要度",
+        "状態",
+        "対応内容・備考",
+        "更新日"
+      ]
+    }
+  ],
+  "stackExpectations": [
+    {
+      "id": "development-stack",
+      "path": "docs/設計書/基本設計/README.md",
+      "expectedTerms": [
+        "Java 21",
+        "Spring Boot",
+        "Maven",
+        "TypeScript",
+        "Vite",
+        "Vitest",
+        "PostgreSQL"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "id": "markdownlint",
+      "title": "Markdown lint",
+      "enabled": true,
+      "required": true,
+      "workingDirectory": ".",
+      "executable": "npx",
+      "arguments": [
+        "--yes",
+        "markdownlint-cli2@0.24.0",
+        "**/*.md"
+      ]
+    },
+    {
+      "id": "maven-tests",
+      "title": "Maven tests",
+      "enabled": true,
+      "required": true,
+      "whenPath": "pom.xml",
+      "workingDirectory": ".",
+      "executable": "mvn",
+      "arguments": [
+        "test"
+      ]
+    },
+    {
+      "id": "vitest",
+      "title": "Vitest",
+      "enabled": true,
+      "required": true,
+      "whenJsonProperty": {
+        "path": "package.json",
+        "property": "scripts.test"
+      },
+      "workingDirectory": ".",
+      "executable": "npm",
+      "arguments": [
+        "test",
+        "--",
+        "--run"
+      ]
+    },
+    {
+      "id": "gitleaks",
+      "title": "Gitleaks",
+      "enabled": true,
+      "required": false,
+      "whenCommand": "gitleaks",
+      "workingDirectory": ".",
+      "executable": "gitleaks",
+      "arguments": [
+        "detect",
+        "--source",
+        ".",
+        "--no-banner",
+        "--redact"
+      ]
+    }
+  ]
+}
